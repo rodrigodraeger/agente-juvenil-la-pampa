@@ -402,3 +402,34 @@ body.ui-pulida #btn-mute {
   #hud-centro { top: 54px; }
   #hud-izq { top: 100px; }
 }
+
+/* ---------------- Resultado del finde, avisos y cierre --------------- */
+.gestion-resultado { text-align: left; }
+.gestion-tirada { display: flex; align-items: center; gap: 14px; }
+.gestion-dado-caja {
+  flex: none; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;
+  background: #222034; color: #FFFFFF; border-radius: 4px;
+  font-family: 'Saira Condensed', sans-serif; font-size: 34px; font-weight: 800; line-height: 1;
+}
+.gestion-tirada-txt strong { display: block; font-family: 'Saira Condensed', sans-serif; font-size: 24px; text-transform: uppercase; }
+.gestion-tirada-txt span { display: block; font-size: 14px; font-weight: 400; color: #222034; }
+.gestion-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+.gestion-chip {
+  font-size: 14px; font-weight: 600; color: #222034; background: #FFFFFF;
+  padding: 5px 10px; border-radius: 4px; border: 2px solid #3F3F74;
+}
+.gestion-chip.baja { border: 2px dashed #AC3232; color: #AC3232; }
+.gestion-aviso {
+  font-size: 14px; font-weight: 600; color: #222034; background: #FFFFFF;
+  padding: 8px 12px; border-radius: 4px; border: 2px solid #3F3F74;
+}
+.gestion-mas > summary {
+  cursor: pointer; font-size: 15px; font-weight: 700; color: #3F3F74; padding: 8px 0;
+}
+.gestion-mas-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.gestion-bitacora, .gestion-balance { margin: 0; padding: 0 0 0 4px; list-style: none; font-size: 15px; line-height: 1.5; color: #222034; }
+.gestion-bitacora li, .gestion-balance li { padding: 3px 0; border-bottom: 1px dashed #3F3F74; }
+.gestion-balance li.baja { color: #AC3232; }
+.gestion-bit-fracaso { color: #AC3232; }
+@media (max-width: 620px) { .gestion-mas-lista { grid-template-columns: 1fr; } }
+.gestion-elegiste { text-align: left; font-size: 14px; font-weight: 700; color: #3F3F74; margin: 0 0 8px; }

@@ -1,13 +1,13 @@
 /* =====================================================================
- * gestion/dilemas_banco.js — Banco de dilemas GENERICOS validados (G3)
+ * gestion/dilemas_banco.js — Banco de dilemas GENÉRICOS validados (G3)
  * -------------------------------------------------------------------
  * Contenido reskinable, NO sensible, generado con un workflow de escritores
- * + un critico-editor que aplico las restricciones del GDD (sin nombres
+ * + un crítico-editor que aplicó las restricciones del GDD (sin nombres
  * reales, sin plata real, sin temas sensibles, con trade-off real en cada
- * dilema), y re-validado por codigo (medidores validos, ids unicos, costo
+ * dilema), y re-validado por código (medidores válidos, ids únicos, costo
  * presente, scan de palabras sensibles/plata). Se registra en el motor.
  * Editable a mano como cualquier dato. El contenido SENSIBLE va aparte
- * (CONTENIDO_SENSIBLE.md), nunca aca.
+ * (CONTENIDO_SENSIBLE.md), nunca acá.
  * ===================================================================== */
 
 window.AJ = window.AJ || {};
@@ -18,11 +18,11 @@ window.AJ = window.AJ || {};
     {
       "id": "intendente_foto_inauguracion",
       "problematica": "intendente",
-      "situacion": "Venis trabajando hace meses con el grupo en un mural comunitario que sale de diez. El dia que lo terminan, te llama el secretario del intendente: quiere venir a 'inaugurarlo' con prensa, cinta y discurso, y que la agencia aparezca como 'una iniciativa del municipio'. El grupo lo sostuvo a pulmon y te pregunta que hacer.",
+      "situacion": "Venís trabajando hace meses con el grupo en un mural comunitario que sale de diez. El día que lo terminan, te llama el secretario del intendente: quiere venir a 'inaugurarlo' con prensa, cinta y discurso, y que la agencia aparezca como 'una iniciativa del municipio'. El grupo lo sostuvo a pulmón y te pregunta qué hacer.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Le decis que si, que venga con la cinta y la foto, total te abre puertas para los proximos proyectos.",
+          "texto": "Le decís que sí, que venga con la cinta y la foto, total te abre puertas para los próximos proyectos.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": -3,
@@ -30,12 +30,12 @@ window.AJ = window.AJ || {};
             "confianza": 12,
             "conviccion": -12
           },
-          "reaccion": "El intendente corta la cinta sonriente y al otro dia el mural sale en el portal del municipio como obra de gestion.",
+          "reaccion": "El intendente corta la cinta sonriente y al otro día el mural sale en el portal del municipio como obra de gestión.",
           "requiereTirada": false
         },
         {
           "id": "b",
-          "texto": "Le propones que venga pero que en el cartel y en la foto figure el grupo que lo pinto, no solo el municipio.",
+          "texto": "Le proponés que venga pero que en el cartel y en la foto figure el grupo que lo pintó, no solo el municipio.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 6,
@@ -48,7 +48,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Le decis que el mural lo hizo el grupo y que la foto la saca el grupo, sin acto oficial.",
+          "texto": "Le decís que el mural lo hizo el grupo y que la foto la saca el grupo, sin acto oficial.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 10,
@@ -64,11 +64,11 @@ window.AJ = window.AJ || {};
     {
       "id": "intendente_permiso_freezado",
       "problematica": "intendente",
-      "situacion": "Tenes todo listo para el festival juvenil en la plaza: bandas, feria, el sonido prestado. Falta solo la firma del intendente para usar el espacio publico, y la tenia prometida. Faltando tres dias te avisan que 'el expediente esta en revision' justo despues de que vos firmaras una nota publica pidiendo mas presupuesto para juventud. El mensaje es claro: te estan apretando.",
+      "situacion": "Tenés todo listo para el festival juvenil en la plaza: bandas, feria, el sonido prestado. Falta solo la firma del intendente para usar el espacio público, y la tenía prometida. Faltando tres días te avisan que 'el expediente está en revisión' justo después de que vos firmaras una nota pública pidiendo más presupuesto para juventud. El mensaje es claro: te están apretando.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Vas a la oficina, pedis disculpas por la nota y le decis que vos jugas para el mismo equipo.",
+          "texto": "Vas a la oficina, pedís disculpas por la nota y le decís que vos jugás para el mismo equipo.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 0,
@@ -89,12 +89,12 @@ window.AJ = window.AJ || {};
             "confianza": -6,
             "conviccion": 6
           },
-          "reaccion": "El club te abre las puertas y el festival sale igual, pero el intendente toma nota de que te las arreglaste sin el.",
+          "reaccion": "El club te abre las puertas y el festival sale igual, pero el intendente toma nota de que te las arreglaste sin él.",
           "requiereTirada": true
         },
         {
           "id": "c",
-          "texto": "Bancas el reclamo y contas en la radio que el permiso esta frenado por la nota que firmaste.",
+          "texto": "Bancás el reclamo y contás en la radio que el permiso está frenado por la nota que firmaste.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 8,
@@ -102,7 +102,7 @@ window.AJ = window.AJ || {};
             "confianza": -12,
             "conviccion": 11
           },
-          "reaccion": "Media localidad se entera del apriete y el grupo te apoya, pero la relacion con el municipio queda hecha pedazos.",
+          "reaccion": "Media localidad se entera del apriete y el grupo te apoya, pero la relación con el municipio queda hecha pedazos.",
           "requiereTirada": false
         }
       ]
@@ -110,11 +110,11 @@ window.AJ = window.AJ || {};
     {
       "id": "intendente_numeros_inflados",
       "problematica": "intendente",
-      "situacion": "El intendente quiere mostrar gestion ante Provincia y te pide los numeros de jovenes que pasaron por la agencia este año. Cuando le pasas la planilla real, el secretario te llama: 'esos numeros son flacos, ponele un cero atras, total nadie chequea'. Si inflas la cifra quedas bien para el año que viene; si no, te van a decir que no hacen falta tantos fondos.",
+      "situacion": "El intendente quiere mostrar gestión ante Provincia y te pide los números de jóvenes que pasaron por la agencia este año. Cuando le pasás la planilla real, el secretario te llama: 'esos números son flacos, ponele un cero atrás, total nadie chequea'. Si inflás la cifra quedás bien para el año que viene; si no, te van a decir que no hacen falta tantos fondos.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Inflas los numeros como te piden, total con eso aseguras los fondos del año que viene.",
+          "texto": "Inflás los números como te piden, total con eso asegurás los fondos del año que viene.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 0,
@@ -122,12 +122,12 @@ window.AJ = window.AJ || {};
             "confianza": 11,
             "conviccion": -14
           },
-          "reaccion": "Provincia felicita al intendente por la 'enorme cobertura juvenil' y vos sabes que la mitad de esos jovenes no existe.",
+          "reaccion": "Provincia felicita al intendente por la 'enorme cobertura juvenil' y vos sabés que la mitad de esos jóvenes no existe.",
           "requiereTirada": false
         },
         {
           "id": "b",
-          "texto": "Pasas los numeros reales pero los acompañas con fotos, testimonios y una carpeta que muestra el trabajo de verdad.",
+          "texto": "Pasás los números reales pero los acompañás con fotos, testimonios y una carpeta que muestra el trabajo de verdad.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 4,
@@ -135,12 +135,12 @@ window.AJ = window.AJ || {};
             "confianza": -4,
             "conviccion": 7
           },
-          "reaccion": "La carpeta impresiona mas que un numero inflado, pero el secretario queda picado porque le quedo chico su pedido.",
+          "reaccion": "La carpeta impresiona más que un número inflado, pero el secretario queda picado porque le quedó chico su pedido.",
           "requiereTirada": true
         },
         {
           "id": "c",
-          "texto": "Te plantas y le decis que no vas a falsear una planilla con tu firma, pase lo que pase.",
+          "texto": "Te plantás y le decís que no vas a falsear una planilla con tu firma, pase lo que pase.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 3,
@@ -148,7 +148,7 @@ window.AJ = window.AJ || {};
             "confianza": -11,
             "conviccion": 12
           },
-          "reaccion": "El secretario te trata de ingenuo y los fondos del año que viene quedan en veremos, pero dormis tranquilo.",
+          "reaccion": "El secretario te trata de ingenuo y los fondos del año que viene quedan en veremos, pero dormís tranquilo.",
           "requiereTirada": false
         }
       ]
@@ -180,7 +180,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Foto grupal con todos, él metido entre la banda, sin pasacalle.",
+          "texto": "Foto de todo el grupo, él metido entre la banda, sin pasacalle.",
           "impactos": {
             "confianza": 4,
             "conviccion": 1,
@@ -193,7 +193,7 @@ window.AJ = window.AJ || {};
     {
       "id": "concejal_voto_partida_juvenil",
       "problematica": "concejal",
-      "situacion": "En el Concejo se vota la partida para la agencia juvenil. Un concejal te avisa por lo bajo: la banca para si vos llevás al grupo a juntar firmas para un proyecto suyo el mes que viene. Sin ese voto, no hay plata.",
+      "situacion": "En el Concejo se vota la partida para la agencia juvenil. Un concejal te avisa por lo bajo: la apoya si vos llevás al grupo a juntar firmas para un proyecto suyo el mes que viene. Sin ese voto, no hay plata.",
       "opciones": [
         {
           "id": "a",
@@ -366,11 +366,11 @@ window.AJ = window.AJ || {};
     {
       "id": "rec_micro_compartido",
       "problematica": "logistica",
-      "situacion": "Tenes el evento del finde en un paraje a 40km y el unico micro de la localidad te lo cotizan carisimo. El club te ofrece el suyo gratis, pero solo si les colgas el cartel del club en la entrada del evento y lo nombras desde el escenario toda la tarde.",
+      "situacion": "Tenés el evento del finde en un paraje a 40 km y el único micro de la localidad te lo cotizan carísimo. El club te ofrece el suyo gratis, pero solo si les colgás el cartel del club en la entrada del evento y lo nombrás desde el escenario toda la tarde.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Agarras el micro del club y les das toda la pantalla que piden.",
+          "texto": "Agarrás el micro del club y les das toda la pantalla que piden.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 0,
@@ -382,7 +382,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "b",
-          "texto": "Pagas el micro caro de tu bolsillo y mantenes el evento limpio de logos.",
+          "texto": "Pagás el micro caro de tu bolsillo y mantenés el evento limpio de logos.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 0,
@@ -390,11 +390,11 @@ window.AJ = window.AJ || {};
             "confianza": -12,
             "conviccion": 8
           },
-          "reaccion": "El grupo llega al paraje en un micro que te dejo sin plata para los choris."
+          "reaccion": "El grupo llega al paraje en un micro que te dejó sin plata para los choris."
         },
         {
           "id": "c",
-          "texto": "Pedis a las familias que lleven jovenes en sus autos y armas una caravana solidaria.",
+          "texto": "Pedís a las familias que lleven jóvenes en sus autos y armás una caravana solidaria.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 8,
@@ -402,18 +402,18 @@ window.AJ = window.AJ || {};
             "confianza": 3,
             "conviccion": 2
           },
-          "reaccion": "Sale lindo pero se te quedan cinco jovenes esperando porque un auto no arranco."
+          "reaccion": "Sale lindo pero se te quedan cinco jóvenes esperando porque un auto no arrancó."
         }
       ]
     },
     {
       "id": "rec_fechas_chocan",
       "problematica": "logistica",
-      "situacion": "Reservaste el salon municipal para tu jornada juvenil, pero a ultimo momento te avisan que ese dia hay un acto oficial y te 'sugieren' que muevas la tuya. El unico otro espacio libre es el patio de la escuela, que te lo presta la directora pero quiere meter su charla de media hora en tu programa.",
+      "situacion": "Reservaste el salón municipal para tu jornada juvenil, pero a último momento te avisan que ese día hay un acto oficial y te 'sugieren' que muevas la tuya. El único otro espacio libre es el patio de la escuela, que te lo presta la directora pero quiere meter su charla de media hora en tu programa.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Cedes el salon sin chistar y agradeces la 'sugerencia' del municipio.",
+          "texto": "Cedés el salón sin chistar y agradecés la 'sugerencia' del municipio.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 0,
@@ -421,11 +421,11 @@ window.AJ = window.AJ || {};
             "confianza": 8,
             "conviccion": -9
           },
-          "reaccion": "Te corren la fecha tres veces mas en el mes y ya nadie sabe cuando es tu jornada."
+          "reaccion": "Te corren la fecha tres veces más en el mes y ya nadie sabe cuándo es tu jornada."
         },
         {
           "id": "b",
-          "texto": "Te plantas y exigis respetar tu reserva del salon como corresponde.",
+          "texto": "Te plantás y exigís respetar tu reserva del salón como corresponde.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 0,
@@ -433,11 +433,11 @@ window.AJ = window.AJ || {};
             "confianza": -12,
             "conviccion": 10
           },
-          "reaccion": "Conseguis el salon pero el encargado te lo entrega sin limpiar y con las luces que fallan."
+          "reaccion": "Conseguís el salón pero el encargado te lo entrega sin limpiar y con las luces que fallan."
         },
         {
           "id": "c",
-          "texto": "Te mudas al patio de la escuela y le das los treinta minutos a la directora.",
+          "texto": "Te mudás al patio de la escuela y le das los treinta minutos a la directora.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 12,
@@ -452,11 +452,11 @@ window.AJ = window.AJ || {};
     {
       "id": "rec_sonido_sillas",
       "problematica": "logistica",
-      "situacion": "Para el festival juvenil te falta sonido y sillas, y la plata alcanza para una sola cosa. El sonidista de la localidad te hace precio si despues le tocas un par de eventos privados gratis; las sillas te las presta la escuela si le firmas que se las devolves impecables aunque se rompa alguna.",
+      "situacion": "Para el festival juvenil te falta sonido y sillas, y la plata alcanza para una sola cosa. El sonidista de la localidad te hace precio si después le tocás un par de eventos privados gratis; las sillas te las presta la escuela si le firmás que se las devolvés impecables aunque se rompa alguna.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Pagas el sonido y le prometes al sonidista los eventos gratis a futuro.",
+          "texto": "Pagás el sonido y le prometés al sonidista los eventos gratis a futuro.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": -3,
@@ -464,11 +464,11 @@ window.AJ = window.AJ || {};
             "confianza": 6,
             "conviccion": -6
           },
-          "reaccion": "El finde siguiente el tipo ya te esta llamando para que le cumplas con un cumpleanios."
+          "reaccion": "El finde siguiente el tipo ya te está llamando para que le cumplas con un cumpleaños."
         },
         {
           "id": "b",
-          "texto": "Bancas las sillas de la escuela y armas el festival con un parlante prestado medio cascoteado.",
+          "texto": "Bancás las sillas de la escuela y armás el festival con un parlante prestado medio cascoteado.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 7,
@@ -476,11 +476,11 @@ window.AJ = window.AJ || {};
             "confianza": -5,
             "conviccion": 4
           },
-          "reaccion": "El parlante se corta en pleno cierre y todo el mundo termina cantando a pulmon."
+          "reaccion": "El parlante se corta en pleno cierre y todo el mundo termina cantando a pulmón."
         },
         {
           "id": "c",
-          "texto": "Achicas el festival a la mitad y haces algo chiquito que entre en el presupuesto.",
+          "texto": "Achicás el festival a la mitad y hacés algo chiquito que entre en el presupuesto.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": -6,
@@ -488,18 +488,18 @@ window.AJ = window.AJ || {};
             "confianza": 8,
             "conviccion": 0
           },
-          "reaccion": "Sale prolijo pero la mitad de quienes venian se queda afuera y se queja."
+          "reaccion": "Sale prolijo pero la mitad de quienes venían se queda afuera y se queja."
         }
       ]
     },
     {
       "id": "esp_sum_doble_turno",
       "problematica": "espacios",
-      "situacion": "El SUM de la sociedad de fomento es el unico techo grande del barrio, pero el cura lo usa para catequesis y un grupo de gente jubilada lo tiene los martes para la murga. Vos necesitas un lugar fijo para los talleres con jovenes y la encargada te dice: 'Arreglate vos con el resto, yo no quiero lios'.",
+      "situacion": "El SUM de la sociedad de fomento es el único techo grande del barrio, pero el cura lo usa para catequesis y un grupo de gente jubilada lo tiene los martes para la murga. Vos necesitás un lugar fijo para los talleres con jóvenes y la encargada te dice: 'Arreglate vos con el resto, yo no quiero líos'.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Te sentas con catequesis y la murga y armas una grilla compartida donde a cada uno le toca su franja sin pisarse.",
+          "texto": "Te sentás con catequesis y la murga y armás una grilla compartida donde cada grupo tiene su franja sin pisarse.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 0,
@@ -512,7 +512,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "b",
-          "texto": "Vas directo a la encargada y le pedis que te de a vos la prioridad porque 'la juventud es el futuro', aunque desplaces a la gente jubilada.",
+          "texto": "Vas directo a la encargada y le pedís que te dé a vos la prioridad porque 'la juventud es el futuro', aunque desplaces a la gente jubilada.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 0,
@@ -525,7 +525,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Dejas el SUM y mudas los talleres a la vereda y un par de garajes prestados para no pelearte con nadie.",
+          "texto": "Dejás el SUM y mudás los talleres a la vereda y un par de garajes prestados para no pelearte con nadie.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 3,
@@ -533,7 +533,7 @@ window.AJ = window.AJ || {};
             "confianza": 2,
             "conviccion": 6
           },
-          "reaccion": "Quedaste bien con todos, pero el primer dia de viento se te volo media actividad.",
+          "reaccion": "Quedaste bien con todo el mundo, pero el primer día de viento se te voló media actividad.",
           "requiereTirada": false
         }
       ]
@@ -541,11 +541,11 @@ window.AJ = window.AJ || {};
     {
       "id": "esp_poli_llave_club",
       "problematica": "espacios",
-      "situacion": "El polideportivo municipal esta cerrado a la tarde porque no hay quien lo abra, y el unico que tiene una copia de la llave es el presidente del club, que te la presta 'si despues le das una mano con la cantina los findes'. El grupo ya esta cansado de jugar en el descampado.",
+      "situacion": "El polideportivo municipal está cerrado a la tarde porque no hay quien lo abra, y el único que tiene una copia de la llave es el presidente del club, que te la presta 'si después le das una mano con la cantina los findes'. El grupo ya está cansado de jugar en el descampado.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Aceptas el trato con el club y te comprometes a poner gente tuya en la cantina a cambio de la llave.",
+          "texto": "Aceptás el trato con el club y te comprometés a poner gente tuya en la cantina a cambio de la llave.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 0,
@@ -553,12 +553,12 @@ window.AJ = window.AJ || {};
             "confianza": 6,
             "conviccion": -7
           },
-          "reaccion": "Ya tenes cancha techada, pero ahora parte de tu agencia trabaja gratis para la comision del club.",
+          "reaccion": "Ya tenés cancha techada, pero ahora parte de tu agencia trabaja gratis para la comisión del club.",
           "requiereTirada": false
         },
         {
           "id": "b",
-          "texto": "Vas al municipio y peleas para que pongan un sereno que abra el poli a la tarde, sin deberle nada al club.",
+          "texto": "Vas al municipio y peleás para que pongan un sereno que abra el poli a la tarde, sin deberle nada al club.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 0,
@@ -571,7 +571,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Organizas al grupo para que limpie y cuide el descampado y lo arme como cancha propia.",
+          "texto": "Organizás al grupo para que limpie y cuide el descampado y lo arme como cancha propia.",
           "impactos": {
             "agencia": 2,
             "vinculoEscolar": 2,
@@ -579,7 +579,7 @@ window.AJ = window.AJ || {};
             "confianza": -3,
             "conviccion": 5
           },
-          "reaccion": "El grupo se entusiasmo y siente el lugar como propio, aunque al primer aguacero queda un barrial.",
+          "reaccion": "El grupo se entusiasmó y siente el lugar como propio, aunque al primer aguacero queda un barrial.",
           "requiereTirada": false
         }
       ]
@@ -587,11 +587,11 @@ window.AJ = window.AJ || {};
     {
       "id": "esp_galpon_vacio_riesgo",
       "problematica": "espacios",
-      "situacion": "Atras de la estacion hay un galpon viejo del ferrocarril, enorme y vacio, que seria perfecto para hacer un centro juvenil. Esta abandonado hace anios, nadie sabe bien de quien es y el techo tiene un par de chapas flojas. Un concejal te ofrece 'gestionarlo' si le pones su nombre a la futura sala.",
+      "situacion": "Atrás de la estación hay un galpón viejo del ferrocarril, enorme y vacío, que sería perfecto para hacer un centro juvenil. Está abandonado hace años, nadie sabe bien de quién es y el techo tiene un par de chapas flojas. Un concejal te ofrece 'gestionarlo' si le ponés su nombre a la futura sala.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Aceptas la ayuda del concejal para destrabar los papeles y le concedes el cartel con su nombre en la sala.",
+          "texto": "Aceptás la ayuda del concejal para destrabar los papeles y le concedés el cartel con su nombre en la sala.",
           "impactos": {
             "agencia": 2,
             "vinculoEscolar": 0,
@@ -599,12 +599,12 @@ window.AJ = window.AJ || {};
             "confianza": 8,
             "conviccion": -9
           },
-          "reaccion": "El galpon va a ser tuyo en tiempo record, pero todo el barrio sabe a quien le quedaste debiendo.",
+          "reaccion": "El galpón va a ser tuyo en tiempo récord, pero todo el barrio sabe a quién le quedaste debiendo.",
           "requiereTirada": false
         },
         {
           "id": "b",
-          "texto": "Rechazas el padrinazgo y arrancas vos mismo el tramite del galpon, golpeando puertas en Provincia sin atajos.",
+          "texto": "Rechazás el padrinazgo y arrancás por tu cuenta el trámite del galpón, golpeando puertas en Provincia sin atajos.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 0,
@@ -617,7 +617,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Te metes igual sin permiso y empezas a usar el galpon de hecho mientras se aclara de quien es.",
+          "texto": "Te metés igual sin permiso y empezás a usar el galpón de hecho mientras se aclara de quién es.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": -3,
@@ -625,7 +625,7 @@ window.AJ = window.AJ || {};
             "confianza": -2,
             "conviccion": 3
           },
-          "reaccion": "El grupo ya pinto una pared, pero la escuela mira de reojo eso de ocupar un lugar que no es de nadie.",
+          "reaccion": "El grupo ya pintó una pared, pero la escuela mira de reojo eso de ocupar un lugar que no es de nadie.",
           "requiereTirada": true
         }
       ]
@@ -650,7 +650,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "b",
-          "texto": "Te plantás en la feria de la plaza y armás el puesto vos mismo cada sábado a las siete de la mañana.",
+          "texto": "Te plantás en la feria de la plaza y armás el puesto por tu cuenta cada sábado a las siete de la mañana.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 5,
@@ -679,7 +679,7 @@ window.AJ = window.AJ || {};
     {
       "id": "eco_primer_laburo_pasantia",
       "problematica": "economia",
-      "situacion": "Una empresa de servicios de la localidad te llama: necesitan dos jóvenes para una changa de tres meses cargando datos en la computadora. Pagan poco y en negro, pero es el primer trabajo casi formal que se le aparece a parte de la agencia. Le pedís al dueño que los anote en blanco y te dice que así no le cierran los números, que es tomar o dejar.",
+      "situacion": "Una empresa de servicios de la localidad te llama: necesitan dos jóvenes para una changa de tres meses cargando datos en la computadora. Pagan poco y en negro, pero es el primer trabajo casi formal que se le aparece a parte de la agencia. Le pedís al dueño que les haga contrato en blanco y te dice que así no le cierran los números, que es tomar o dejar.",
       "opciones": [
         {
           "id": "a",
@@ -742,7 +742,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "b",
-          "texto": "Rechazás el arreglo y sorteás los diez cupos que tenés a la vista de todos.",
+          "texto": "Rechazás el arreglo y sorteás los diez cupos que tenés a la vista de toda la localidad.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 8,
@@ -826,11 +826,11 @@ window.AJ = window.AJ || {};
             "confianza": -10,
             "conviccion": 4
           },
-          "reaccion": "El local se llena de jóvenes al lado del router y hay quien viene sólo por el WiFi, pero al menos vienen."
+          "reaccion": "El local se llena de jóvenes al lado del router y hay quien viene solo por el wifi, pero al menos vienen."
         },
         {
           "id": "b",
-          "texto": "Les pagás datos móviles a los referentes para que coordinen desde donde estén, sin atarlos al local.",
+          "texto": "Les pagás datos móviles a quienes coordinan para que lo hagan desde donde estén, sin atarse al local.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 5,

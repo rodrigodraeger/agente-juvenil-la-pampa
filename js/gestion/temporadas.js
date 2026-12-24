@@ -99,6 +99,7 @@ AJ.Gestion.Temporadas = (function () {
     const ep = E.actual(estado); if (!ep) return null; asegurar(ep);
     ep.finde = 1; ep.findePrep = 0; ep.sub = 'preparacion';
     ep.fase = 'gestion'; ep.perfil = null;
+    ep.bitacora = []; ep.medInicio = Object.assign({}, ep.medidores);
     ep.totalFindes = totalFindes(ep);
     ep.temporadasJugadas = (ep.temporadasJugadas || 1) + 1;
     return ep;

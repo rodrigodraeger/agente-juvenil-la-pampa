@@ -223,7 +223,7 @@ AJ.Gestion.CicloUI = (function () {
   const A = AJ.Gestion.Actividades;
   const M = AJ.Gestion.Dilemas;
 
-  let overlay = null, scene = null, estado = null;
+  let overlay = null, scene = null, estado = null, avisoPrep = '';
 
   function _el(tag, cls, txt) {
     const e = document.createElement(tag);
@@ -261,6 +261,13 @@ AJ.Gestion.CicloUI = (function () {
     document.body.appendChild(ov); overlay = ov;
   }
 
+  // Lo que se hizo cada finde, para el cierre. finde = el número ANTES de avanzar.
+  function _anotar(e, finde, titulo, resultado, impactos) {
+    if (!Array.isArray(e.bitacora)) e.bitacora = [];
+    e.bitacora.push({ finde: finde, titulo: titulo, resultado: resultado || null, impactos: impactos || {} });
+  }
+  const NOMBRE_RES = { critico: 'salió redondo', exito: 'salió bien', parcial: 'salió a medias', fracaso: 'no salió' };
+
   function _guardar() { if (scene && scene.guardar) { try { scene.guardar(); } catch (e) {} } }
   function _sonido(fn) { if (AJ.Sonido && AJ.Sonido[fn]) { try { AJ.Sonido[fn](); } catch (e) {} } }
 
@@ -275,7 +282,7 @@ AJ.Gestion.CicloUI = (function () {
       fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
       bar.appendChild(fill);
       row.appendChild(bar);
-      row.appendChild(_el('span', 'gestion-med-val', '' + v));
+      row.appendChild(_el('span', 'gestion-med-val', m.id === 'agencia' ? v + '/' + m.max : '' + v));
       row.title = m.nombre;
       cont.appendChild(row);
     });
@@ -296,7 +303,7 @@ AJ.Gestion.CicloUI = (function () {
     const chips = _el('div', 'gestion-com-chips');
     CM.delPueblo(estado).forEach((id) => {
       const c = D.comunidad(id); const vista = CM.conocida(estado, id);
-      const chip = _el('span', 'gestion-com-chip' + (vista ? ' vista' : ''), vista ? c.nombre : '???');
+      const chip = _el('span', 'gestion-com-chip' + (vista ? ' vista' : ''), vista ? c.nombre : 'sin descubrir');
       if (vista) chip.title = c.nota || '';
       chips.appendChild(chip);
     });
@@ -310,6 +317,7 @@ AJ.Gestion.CicloUI = (function () {
       try { AJ.Gestion.Comunidades.prepararPueblo(estado); } catch (e) {}
     }
     const e = C.ep(estado);
+    if (!e.medInicio) e.medInicio = Object.assign({}, e.medidores);
     const pueblo = D.pueblo(estado.gestion.actual);
     const ov = _el('div', 'modal-dom'); ov.id = 'gestion-ciclo';
     const panel = _el('div', 'modal-panel gestion-panel'); ov.appendChild(panel);
@@ -438,8 +446,7 @@ AJ.Gestion.CicloUI = (function () {
     // Dilemas elegibles (hasta 2).
     const dilemas = M ? M.elegibles(estado).slice(0, 2) : [];
     dilemas.forEach((d) => {
-      const pro = D.problematica(d.problematica);
-      _btn(cuerpo, 'Dilema: ' + (pro ? pro.nombre : d.problematica), d.situacion.slice(0, 70) + '…', () => {
+      _btn(cuerpo, 'Dilema: ' + _nombreDilema(d), _recorte(d.situacion, 120), () => {
         // Consumir la acción al ABRIR (como las actividades): así resolver y salir
         // con ESC no deja un dilema resuelto "gratis" (el efecto se materializa al elegir).
         if (!C.consumirAccion(estado)) return;
@@ -479,20 +486,49 @@ AJ.Gestion.CicloUI = (function () {
     _misionRegion(cuerpo, e, false);
   }
 
+  function _chips(reales) {
+    const cont = _el('div', 'gestion-chips');
+    Object.keys(reales || {}).forEach((k) => {
+      const m = D.medidor(k); if (!m || !reales[k]) return;
+      const sube = reales[k] > 0;
+      cont.appendChild(_el('span', 'gestion-chip ' + (sube ? 'sube' : 'baja'), (sube ? 'Sube ' : 'Baja ') + m.nombre + ' ' + (sube ? '+' : '') + reales[k]));
+    });
+    if (!cont.children.length) cont.appendChild(_el('span', 'gestion-chip', 'Los medidores quedaron igual'));
+    return cont;
+  }
+
+  function _dadoHTML(t) {
+    const fila = _el('div', 'gestion-tirada gestion-res-' + t.resultado);
+    fila.appendChild(_el('span', 'gestion-dado-caja', '' + t.dado));
+    const txt = _el('div', 'gestion-tirada-txt');
+    txt.appendChild(_el('strong', null, t.info ? t.info.nombre : t.resultado));
+    const mods = t.mods === 0 ? 'Tu gestión no suma ni resta' : (t.mods > 0 ? 'Tu gestión suma ' + t.mods : 'Tu gestión resta ' + Math.abs(t.mods));
+    txt.appendChild(_el('span', null, 'Sacaste ' + t.dado + ' en el dado de 20. ' + mods + ': ' + t.total + '. Hacía falta ' + t.dificultad + '.'));
+    fila.appendChild(txt);
+    return fila;
+  }
+
+  // res: { actividad:{nombre}, relatoId?, situacion?, infraOk, tirada, impactosReales }
   function renderResultadoActividad(res) {
     cerrar();
     const ov = _el('div', 'modal-dom'); ov.id = 'gestion-ciclo';
     const panel = _el('div', 'modal-panel gestion-panel'); ov.appendChild(panel);
     panel.appendChild(_el('h2', null, res.actividad.nombre));
+    const cuerpo = _el('div', 'gestion-resultado'); panel.appendChild(cuerpo);
+    if (res.situacion) cuerpo.appendChild(_el('p', 'gestion-situacion', res.situacion));
     const t = res.tirada;
-    const linea = 'Dado ' + t.dado + (t.mods >= 0 ? ' + ' + t.mods : ' − ' + Math.abs(t.mods)) +
-      ' = ' + t.total + '  vs  ' + t.dificultad + ':  ' + (t.info ? t.info.nombre : t.resultado);
-    panel.appendChild(_el('p', 'gestion-tirada gestion-res-' + t.resultado, linea));
-    if (!res.infraOk) panel.appendChild(_el('p', 'gestion-hint', 'Sin la infraestructura que pedía, salió más difícil.'));
-    panel.appendChild(_el('p', 'gestion-deltas', _fmtImpactos(res.impactosReales)));
+    if (t) {
+      cuerpo.appendChild(_dadoHTML(t));
+      cuerpo.appendChild(_el('p', 'gestion-reaccion', AJ.Gestion.Relatos.de(res.relatoId || res.actividad.id, t.resultado)));
+    }
+    if (!res.infraOk) cuerpo.appendChild(_el('p', 'gestion-hint', res.cooperacion
+      ? 'Se hizo con lugar prestado por la localidad vecina.'
+      : 'Sin el lugar que pedía, salió más difícil.'));
+    cuerpo.appendChild(_chips(res.impactosReales));
+    const pie = _el('div', 'creador-fila acciones'); panel.appendChild(pie);
     const seguir = _el('button', 'creador-btn primario', 'Seguir »'); seguir.type = 'button';
     seguir.addEventListener('click', () => { _guardar(); render(); });
-    panel.appendChild(seguir);
+    pie.appendChild(seguir);
     document.body.appendChild(ov); overlay = ov;
   }
 
@@ -504,7 +540,7 @@ AJ.Gestion.CicloUI = (function () {
     panel.appendChild(_el('p', 'gestion-sub', 'Segunda edición. 2.956 respuestas de jóvenes de 14 a 30 años.'));
     const cuerpo = _el('div', 'gestion-cuerpo'); panel.appendChild(cuerpo);
     res.lineas.forEach((l) => cuerpo.appendChild(_el('p', 'gestion-ayuda-txt', l)));
-    if (res.primera) panel.appendChild(_el('p', 'gestion-deltas', _fmtImpactos(res.impactosReales)));
+    if (res.primera) panel.appendChild(_chips(res.impactosReales));
     const seguir = _el('button', 'creador-btn primario', 'Volver a la semana'); seguir.type = 'button';
     seguir.addEventListener('click', () => { _guardar(); render(); });
     panel.appendChild(seguir);
@@ -573,14 +609,28 @@ AJ.Gestion.CicloUI = (function () {
         });
       }
       if (rest > 0) {
-        cuerpo.appendChild(_el('p', 'gestion-hint', 'Armás el finde (' + rest + ' gestiones esta semana):'));
+        if (avisoPrep) { cuerpo.appendChild(_el('p', 'gestion-aviso', avisoPrep)); avisoPrep = ''; }
+        cuerpo.appendChild(_el('p', 'gestion-hint', 'Armás el finde. Te ' + (rest === 1 ? 'queda 1 gestión' : 'quedan ' + rest + ' gestiones') + ' esta semana:'));
         T.PREP.forEach((p) => {
-          _btn(cuerpo, p.nombre, p.sub, () => { T.hacerPrep(estado, p.id); _sonido('click'); _guardar(); render(); });
+          _btn(cuerpo, p.nombre, p.sub, () => {
+            const hecho = T.hacerPrep(estado, p.id);
+            if (hecho) {
+              avisoPrep = p.nombre + ': ' + _fmtImpactos(hecho.impactosReales) + '.';
+              // Pasar por la escuela o juntar a la Agencia hace aparecer a un grupo que no conocías.
+              const CMp = AJ.Gestion.Comunidades;
+              if ((p.id === 'escuela' || p.id === 'agencia') && CMp && CMp.activo && CMp.activo() && !CMp.esIntegracion(estado)) {
+                const c = CMp.revelarUna(estado);
+                if (c) avisoPrep += ' Ahí conociste a un grupo: ' + c.nombre + '.';
+              }
+            }
+            _sonido('click'); _guardar(); render();
+          });
         });
       } else {
+        if (avisoPrep) { cuerpo.appendChild(_el('p', 'gestion-aviso', avisoPrep)); avisoPrep = ''; }
         cuerpo.appendChild(_el('p', 'gestion-hint', 'Ya hiciste la previa. Es hora del finde.'));
       }
-      _btn(cuerpo, 'Jugar el finde »', 'Ejecutás la actividad o resolvés lo que caiga (con el dado)', () => {
+      _btn(cuerpo, 'Pasar al finde »', 'Elegís qué se hace y se tira el dado', () => {
         T.pasarAEjecucion(estado); _sonido('click'); _guardar(); render();
       });
       return;
@@ -594,35 +644,48 @@ AJ.Gestion.CicloUI = (function () {
     } else {
       cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'El finde: elegí qué se hace'));
     }
+    const nFinde = e.finde;
     const Enc = AJ.Gestion.Encuesta;
     if (Enc && Enc.activo()) {
       const ped = Enc.pedidoDelFinde(e);
-      _btn(cuerpo, 'Lo que pidieron en la encuesta: ' + ped.titulo, ped.dato, () => {
+      _btn(cuerpo, ped.titulo, 'Lo pidieron en la encuesta. ' + ped.dato + (Enc.leida(e) ? ' Leíste el diagnóstico: +' + Enc.BONUS_LEIDA + ' al dado.' : ''), () => {
         const res = Enc.resolver(estado, ped.id);
         _sonido('mision');
+        _anotar(e, nFinde, ped.titulo, res.tirada.resultado, res.impactosReales);
         T.avanzarFinde(estado);
-        renderResultadoActividad({ actividad: { nombre: ped.titulo }, infraOk: true, tirada: res.tirada, impactosReales: res.impactosReales });
+        renderResultadoActividad({ actividad: { nombre: ped.titulo }, relatoId: ped.id, infraOk: true, tirada: res.tirada, impactosReales: res.impactosReales });
       });
     }
+    // N5: una misión de la REGIÓN (zona productiva) para este finde. Avanza el finde.
+    _misionRegion(cuerpo, e, true);
     const dilemas = M ? M.elegibles(estado).slice(0, 2) : [];
+    if (dilemas.length) cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'O atendés un problema que se cruzó'));
     dilemas.forEach((d) => {
-      const pro = D.problematica(d.problematica);
-      _btn(cuerpo, 'Dilema: ' + (pro ? pro.nombre : d.problematica), d.situacion.slice(0, 70) + '…', () => {
+      _btn(cuerpo, 'Dilema: ' + _nombreDilema(d), _recorte(d.situacion, 120), () => {
         cerrar();
-        AJ.Gestion.DilemasUI.abrir(scene, estado, d, () => { T.avanzarFinde(estado); _guardar(); render(); });
+        AJ.Gestion.DilemasUI.abrir(scene, estado, d, (res) => {
+          if (res) _anotar(e, nFinde, _nombreDilema(d) + '. Elegiste: "' + res.opcion.texto.replace(/\.$/, '') + '"', res.tirada ? res.tirada.resultado : null, res.impactosReales);
+          T.avanzarFinde(estado); _guardar(); render();
+        });
       });
     });
     const CM = AJ.Gestion.Comunidades;
     const conComunidades = !!(CM && CM.activo && CM.activo());
+    // Las cinco líneas de la agenda quedan plegadas: son muchas para leerlas todas cada finde.
+    const mas = _el('details', 'gestion-mas');
+    mas.appendChild(_el('summary', null, 'Otras actividades de la agenda (' + D.ACTIVIDADES.length + ')'));
+    const lista = _el('div', 'gestion-mas-lista'); mas.appendChild(lista);
+    cuerpo.appendChild(mas);
     D.ACTIVIDADES.forEach((act) => {
       const okInfra = A.infraOk(estado, act);
       const bonus = (A.bonusComunidad ? A.bonusComunidad(estado, act) : 0);
       const usarCoop = !okInfra && conComunidades;
-      let sub = okInfra ? 'Tirada normal' : (usarCoop ? 'Con cooperación regional (−3 Confianza)' : 'Sin la infra: cuesta más');
-      if (bonus > 0) sub += ', +' + bonus + ' por comunidad conocida';
-      _btn(cuerpo, 'Actividad: ' + act.nombre, sub, () => {
+      let sub = okInfra ? 'Hay dónde hacerla' : (usarCoop ? 'Falta lugar: se pide prestado a la localidad vecina (−3 Confianza)' : 'Falta lugar: sale más difícil');
+      if (bonus > 0) sub += '. +' + bonus + ' al dado por un grupo que ya conocés';
+      _btn(lista, 'Actividad: ' + act.nombre, sub, () => {
         const res = A.resolver(estado, act.id, { cooperacion: usarCoop });
         _sonido('mision');
+        _anotar(e, nFinde, act.nombre, res.tirada.resultado, res.impactosReales);
         T.avanzarFinde(estado);
         renderResultadoActividad(res);
       });
@@ -630,16 +693,25 @@ AJ.Gestion.CicloUI = (function () {
     if (conComunidades && CM.esIntegracion(estado) && A.resolverPuente) {
       const conoc = CM.delPueblo(estado).filter((id) => CM.conocida(estado, id));
       if (conoc.length >= 2) {
-        _btn(cuerpo, 'Actividad-puente', 'Junta ' + conoc.length + ' comunidades; vale más, más difícil', () => {
+        _btn(cuerpo, 'Actividad-puente', 'Junta ' + conoc.length + ' comunidades; vale más y es más difícil', () => {
           const res = A.resolverPuente(estado, conoc);
           _sonido('mision');
+          _anotar(e, nFinde, 'Actividad-puente', res.tirada.resultado, res.impactosReales);
           T.avanzarFinde(estado);
           renderResultadoActividad({ actividad: { nombre: 'Actividad-puente' }, infraOk: true, tirada: res.tirada, impactosReales: res.impactosReales });
         });
       }
     }
-    // N5: una misión de la REGIÓN (zona productiva) para este finde. Avanza el finde.
-    _misionRegion(cuerpo, e, true);
+  }
+
+  function _nombreDilema(d) {
+    const pro = D.problematica(d.problematica) || (D.MOTIVOS_PODER || []).filter((x) => x.id === d.problematica)[0];
+    return pro ? pro.nombre : 'un problema de ' + d.problematica;
+  }
+  // Corta en el último espacio antes del tope, sin partir palabras.
+  function _recorte(txt, tope) {
+    if (txt.length <= tope) return txt;
+    return txt.slice(0, txt.lastIndexOf(' ', tope)) + '...';
   }
 
   // Botón de misión de la región (N5). avanzaFinde=true → un finde; false → consume
@@ -650,17 +722,21 @@ AJ.Gestion.CicloUI = (function () {
     const m = R.misionDelFinde(estado, e);
     if (!m) return;
     const z = R.zona(estado);
-    _btn(cuerpo, 'Misión de la región: ' + m.titulo, (z ? z.nombre + ', ' : '') + m.situacion.slice(0, 56) + '…', () => {
+    _btn(cuerpo, m.titulo, (z ? 'Propio de la zona (' + z.nombre + '). ' : '') + m.situacion, () => {
       if (!avanzaFinde && !C.consumirAccion(estado)) return;
+      const nFinde = e.finde;
       const res = R.resolverMision(estado, m.id);
       _sonido('mision');
-      if (avanzaFinde) { try { AJ.Gestion.Temporadas.avanzarFinde(estado); } catch (err) {} }
-      renderResultadoActividad({ actividad: { nombre: m.titulo }, infraOk: true, tirada: res.tirada, impactosReales: res.impactosReales });
+      if (avanzaFinde) {
+        _anotar(e, nFinde, m.titulo, res.tirada ? res.tirada.resultado : null, res.impactosReales);
+        AJ.Gestion.Temporadas.avanzarFinde(estado);
+      }
+      renderResultadoActividad({ actividad: { nombre: m.titulo }, relatoId: m.id, situacion: m.situacion, infraOk: true, tirada: res.tirada, impactosReales: res.impactosReales });
     });
   }
 
   function renderFindeCierre(cuerpo, e) {
-    const p = e.perfil || C.calcularPerfil(e);
+    const p = (estado.modo === 'corta' && _perfilCorto(e)) || e.perfil || C.calcularPerfil(e);
     const An = AJ.Gestion.Anio;
     const anual = !!(An && An.activo && An.activo(estado));
     let titulo = 'Cierre de la temporada (' + (e.totalFindes || 12) + ' findes)';
@@ -673,6 +749,7 @@ AJ.Gestion.CicloUI = (function () {
     card.appendChild(_el('div', 'gestion-perfil-tit', p.titulo));
     card.appendChild(_el('div', 'gestion-perfil-desc', p.desc));
     cuerpo.appendChild(card);
+    _balance(cuerpo, e);
     if (estado.modo === 'corta') {
       _btn(cuerpo, 'Volver al inicio', 'Las otras dos duraciones siguen esta misma historia con más findes', () => {
         cerrar(); AJ.Guardado.borrar(); scene.scene.start('Titulo');
@@ -693,7 +770,60 @@ AJ.Gestion.CicloUI = (function () {
     renderMudanza(cuerpo, 'Mudarte a otra localidad o región y empezar otra temporada');
   }
 
-  return { abrir, cerrar, abierta, render, ayuda };
+  // En tres findes los umbrales del perfil de temporada no se alcanzan: el perfil
+  // corto sale de lo que más creció y nombra lo que más bajó.
+  const PERFIL_CORTO = {
+    agencia: ['Equipo en marcha', 'Lo que más creció fue la Agencia: sumaste integrantes en tres findes.'],
+    vinculoEscolar: ['Puerta abierta en la escuela', 'Lo que más creció fue el vínculo con la escuela. Ahí ya te conocen por el nombre.'],
+    conocimiento: ['Oído en la calle', 'Terminaste sabiendo qué quiere hacer la juventud de acá y con quién cuenta.'],
+    confianza: ['Llegada al municipio', 'Conseguiste recursos y que te atiendan el teléfono.'],
+    conviccion: ['Agenda propia', 'Sostuviste lo que pidió la juventud cuando convenía aflojar.'],
+    carisma: ['Buena convocatoria', 'Cuando llamás, la gente va.'],
+  };
+  function _perfilCorto(e) {
+    if (!e.medInicio) return null;
+    let mejor = null, peor = null;
+    D.MEDIDORES.forEach((m) => {
+      // La Agencia va de 0 a 20 y el resto de 0 a 100: se compara en proporción.
+      const dif = (e.medidores[m.id] - e.medInicio[m.id]) / (m.max - m.min);
+      if (dif > 0 && (!mejor || dif > mejor.dif)) mejor = { m: m, dif: dif };
+      if (dif < 0 && (!peor || dif < peor.dif)) peor = { m: m, dif: dif };
+    });
+    if (!mejor || !PERFIL_CORTO[mejor.m.id]) return null;
+    const t = PERFIL_CORTO[mejor.m.id];
+    return { id: 'corto_' + mejor.m.id, titulo: t[0], desc: t[1] + (peor ? ' Lo que quedó más flojo: ' + peor.m.nombre + '.' : '') };
+  }
+
+  // Qué se hizo cada finde y cómo quedó cada medidor contra el arranque.
+  function _balance(cuerpo, e) {
+    const bit = Array.isArray(e.bitacora) ? e.bitacora.slice(-(e.totalFindes || 12)) : [];
+    if (bit.length) {
+      cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'Lo que hiciste'));
+      const ol = _el('ol', 'gestion-bitacora');
+      bit.forEach((b) => {
+        const li = _el('li', b.resultado ? 'gestion-bit-' + b.resultado : null);
+        li.appendChild(_el('strong', null, 'Finde ' + b.finde + '. '));
+        li.appendChild(document.createTextNode(b.titulo + (b.resultado ? ': ' + NOMBRE_RES[b.resultado] : '') + '.'));
+        ol.appendChild(li);
+      });
+      cuerpo.appendChild(ol);
+    }
+    if (e.medInicio) {
+      cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'Cómo quedó la localidad'));
+      const ul = _el('ul', 'gestion-balance');
+      D.MEDIDORES.forEach((m) => {
+        const a = e.medInicio[m.id], b = e.medidores[m.id], dif = b - a;
+        const txt = dif === 0 ? 'quedó en ' + b : 'pasó de ' + a + ' a ' + b + ' (' + (dif > 0 ? 'sube ' : 'baja ') + Math.abs(dif) + ')';
+        const li = _el('li', dif > 0 ? 'sube' : (dif < 0 ? 'baja' : null));
+        li.appendChild(_el('strong', null, m.nombre + ' '));
+        li.appendChild(document.createTextNode(txt));
+        ul.appendChild(li);
+      });
+      cuerpo.appendChild(ul);
+    }
+  }
+
+  return { abrir, cerrar, abierta, render, ayuda, chips: _chips, dadoHTML: _dadoHTML };
 })();
 
 // modalAbierta() ahora cubre TODOS los modales de gestión (ciclo + onboarding +
