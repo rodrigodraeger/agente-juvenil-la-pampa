@@ -103,28 +103,18 @@ AJ.Agente = (function () {
     }
 
     // Pronombre
-    const lblP = document.createElement('label'); lblP.textContent = 'Pronombre:'; panel.appendChild(lblP);
-    const filaP = document.createElement('div'); filaP.className = 'creador-fila'; panel.appendChild(filaP);
-    let pron = data.pronombre;
-    const botonesP = [];
-    [['el', 'él'], ['ella', 'ella'], ['elle', 'elle']].forEach(([val, txt]) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.className = 'creador-opt';
-      const pintar = () => { b.classList.toggle('sel', pron === val); };
-      pintar();
-      b.addEventListener('click', () => { pron = val; botonesP.forEach((x) => x.pintar()); });
-      filaP.appendChild(b); botonesP.push({ pintar });
-    });
+    // Ningún texto del juego usa el pronombre: se conserva el guardado y no se pregunta.
+    const pron = data.pronombre;
 
     // Variante visual
-    const lblV = document.createElement('label'); lblV.textContent = 'Variante visual:'; panel.appendChild(lblV);
+    const lblV = document.createElement('label'); lblV.textContent = 'Color de la camisa:'; panel.appendChild(lblV);
     const filaV = document.createElement('div'); filaV.className = 'creador-fila'; panel.appendChild(filaV);
     let varSel = data.variante;
     const botonesV = [];
     VARIANTES.forEach((v, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'creador-swatch';
-      b.title = v.nombre;
-      b.style.background = _hex(v.camisa);
-      b.style.borderColor = _hex(v.gorra);
+      b.textContent = v.nombre;
+      b.style.borderTopColor = _hex(v.camisa);
       const pintar = () => { b.classList.toggle('sel', varSel === i); };
       pintar();
       b.addEventListener('click', () => { varSel = i; botonesV.forEach((x) => x.pintar()); });

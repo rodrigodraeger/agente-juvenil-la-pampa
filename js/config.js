@@ -71,7 +71,8 @@ AJ.CONFIG = {
   encuestaJoven:    true,  // la Encuesta Joven 2026 como diagnóstico y fuente de actividades (js/gestion/encuesta.js)
 
   // --- Modo desarrollo: corre el smoke-test y muestra logs ---
-  dev: true,
+  // El autotest juega solo al entrar: en la página publicada ensucia la pantalla.
+  dev: /^(localhost|127\.0\.0\.1)$/.test(location.hostname),
   // Verificador de cobertura de arte (js/verificar_assets.js). OFF por defecto:
   // probar PNGs inexistentes genera 404s en consola. Prendelo (o llamá a mano
   // AJ.VerificarAssets.correr()) cuando empieces a meter PNGs en /assets.

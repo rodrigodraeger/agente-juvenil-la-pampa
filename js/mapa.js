@@ -149,7 +149,7 @@ AJ.Mapa = (function () {
     // FASE D: salida al este hacia la Colonia.
     poner(37, 20, T.TIERRA);
     meta.salidas = [{ x: 37, y: 20, destino: 2, llegada: { x: 4, y: 15 } }];
-    meta.carteles.push({ x: 37, y: 19, texto: '→ Colonia' });
+    meta.carteles.push({ x: 37, y: 19, texto: 'Salida a la Colonia' });
     meta.conNPCs = true;
     meta.nombre = 'La localidad';
     SPAWN.x = 19; SPAWN.y = 19;
@@ -181,8 +181,8 @@ AJ.Mapa = (function () {
       [24, 25], [31, 12], [6, 25], [14, 6], [34, 18], [25, 5]]);
 
     // Carteles de la colonia.
-    meta.carteles.push({ x: 4, y: 13, texto: 'Colonia La Esperanza' });
-    meta.carteles.push({ x: 2, y: 13, texto: '← A la localidad' });
+    meta.carteles.push({ x: 5, y: 12, texto: 'Colonia La Esperanza' });
+    meta.carteles.push({ x: 2, y: 13, texto: 'Salida a la localidad' });
 
     // FASE D: salida al oeste de vuelta al pueblo.
     poner(2, 15, T.TIERRA);
@@ -191,7 +191,7 @@ AJ.Mapa = (function () {
     if (window.AJ && AJ.CONFIG && AJ.CONFIG.tercerPueblo) {
       poner(37, 15, T.TIERRA);
       meta.salidas.push({ x: 37, y: 15, destino: 3, llegada: { x: 4, y: 15 } });
-      meta.carteles.push({ x: 37, y: 13, texto: '→ El Puesto' });
+      meta.carteles.push({ x: 37, y: 13, texto: 'Salida a El Puesto' });
     }
     // C1.1: la Colonia tiene NPCs sólo si el flag npcsColonia está en true.
     meta.conNPCs = !!(window.AJ && AJ.CONFIG && AJ.CONFIG.npcsColonia);
@@ -226,8 +226,8 @@ AJ.Mapa = (function () {
       [5, 11], [35, 18], [18, 11], [21, 25]]);
 
     // Carteles.
-    meta.carteles.push({ x: 4, y: 13, texto: 'El Puesto del Monte' });
-    meta.carteles.push({ x: 2, y: 13, texto: '← A la Colonia' });
+    meta.carteles.push({ x: 5, y: 12, texto: 'El Puesto del Monte' });
+    meta.carteles.push({ x: 2, y: 13, texto: 'Salida a la Colonia' });
 
     // Salida de vuelta a la Colonia.
     poner(2, 15, T.TIERRA);

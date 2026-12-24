@@ -94,7 +94,8 @@ html, body {
 /* Lo elegido cambia de fondo y además lleva una raya roja abajo. */
 .creador-opt.sel { background: #3F3F74; color: #FFFFFF; font-weight: 700; box-shadow: inset 0 -5px 0 #AC3232; }
 .creador-swatch {
-  width: 56px; height: 56px; border-radius: 4px; border: 3px solid #222034; cursor: pointer;
+  flex: 1; padding: 6px 2px; border-radius: 4px; border: 2px solid #222034; border-top-width: 26px; cursor: pointer;
+  background: #FFFFFF; color: #222034; font-family: 'Chivo', sans-serif; font-size: 12px; font-weight: 700;
 }
 .creador-swatch.sel { outline: 4px solid #AC3232; outline-offset: 2px; }
 .creador-btn {
@@ -400,7 +401,9 @@ body.ui-pulida #btn-mute {
 #hud-cuaderno::first-line { font-size: 12px; font-weight: 700; color: #CBDBFC; }
 @media (max-width: 620px) {
   #hud-centro { top: 54px; }
-  #hud-izq { top: 100px; }
+  /* En vertical el HUD se acomoda arriba del lienzo: monedas junto a los botones, cuaderno a lo ancho. */
+  #hud-izq { top: 10px; right: 10px; max-width: none; }
+  #hud-cuaderno { align-self: stretch; margin-top: 26px; font-size: 12px; padding: 6px 10px; }
 }
 
 /* ---------------- Resultado del finde, avisos y cierre --------------- */

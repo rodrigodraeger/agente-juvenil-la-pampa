@@ -92,7 +92,7 @@ AJ.EscenaApertura = class extends Phaser.Scene {
       fontStyle: 'bold', stroke: '#222034', strokeThickness: 4,
     }).setOrigin(0.5).setDepth(60);
     this._sub = this.add.text(W / 2, H - 22,
-      'La ruta es larga y derecha…  (Espacio / tap para seguir)', {
+      'La ruta es larga y derecha. Espacio o un toque para seguir', {
         fontFamily: 'Chivo', fontSize: '13px', color: '#FFFFFF',
         backgroundColor: '#000a', padding: { x: 6, y: 3 },
       }).setOrigin(0.5).setDepth(60);
@@ -192,7 +192,7 @@ AJ.EscenaApertura = class extends Phaser.Scene {
       'La Mesa Provincial de Agentes Juveniles está reunida. Te corren la silla con una sonrisa.',
       'Una agente del Norte alza el mate: «Te damos la bienvenida. Acá se junta quien representa a cada localidad para poner en común lo que funciona.»',
       'El del Monte te ceba uno: «Soy de un puesto donde somos poca gente, pero hacemos ruido. Vas a ver que en esto tenés compañía.»',
-      'La del Sur sonríe: «Antes de arrancar… contanos quién sos. Acá cada historia suma.»',
+      'La del Sur sonríe: «Antes de arrancar, contanos quién sos.»',
     ];
     const mostrarBienvenida = () => {
       if (this._bienvenidaVista || this._terminando) return;
