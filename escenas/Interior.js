@@ -39,7 +39,7 @@ AJ.EscenaInterior = class extends Phaser.Scene {
   create() {
     const T = AJ.CONFIG.TILE;
     const s = this.sala;
-    this.cameras.main.setBackgroundColor('#1c1812');
+    this.cameras.main.setBackgroundColor('#222034');
     if (AJ.Juice) AJ.Juice.fadeIn(this, 240);
 
     // Ocultar botones DOM del pueblo mientras estás adentro.
@@ -105,10 +105,13 @@ AJ.EscenaInterior = class extends Phaser.Scene {
 
   _dibujar() {
     const T = AJ.CONFIG.TILE, s = this.sala;
+    // Los muebles tienen fondo transparente: abajo va el piso de la sala.
+    const piso = s.tex.flat().find((k) => k.indexOf('int_piso') === 0);
     for (let y = 0; y < s.alto; y++) {
       for (let x = 0; x < s.ancho; x++) {
         const clave = s.tex[y][x];
         if (!this.textures.exists(clave)) continue;
+        if (piso && !s.suelo.has(clave)) this.add.image(x * T + T / 2, y * T + T / 2, piso).setDisplaySize(T, T).setDepth(-1000);
         const img = this.add.image(x * T + T / 2, y * T + T / 2, clave).setDisplaySize(T, T);
         img.setDepth(s.suelo.has(clave) ? -1000 : (y * T + T));
       }

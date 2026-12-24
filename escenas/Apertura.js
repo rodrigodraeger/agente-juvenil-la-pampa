@@ -403,7 +403,7 @@ AJ.EscenaApertura = class extends Phaser.Scene {
       b = document.createElement('button');
       b.id = 'btn-saltear';
       b.textContent = 'Saltear intro';
-      b.style.cssText = 'position:absolute;top:10px;right:12px;z-index:50;' +
+      b.style.cssText = 'position:fixed;top:10px;right:96px;z-index:50;' +
         'background:#222034cc;color:#FFFFFF;border:2px solid #CBDBFC;border-radius:4px;' +
         'padding:6px 12px;font-family:Chivo;font-size:14px;cursor:pointer;';
       document.body.appendChild(b);

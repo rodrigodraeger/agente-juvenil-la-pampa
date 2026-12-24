@@ -37,9 +37,9 @@ AJ.Dialogo = class {
     // Panel
     this.panel = this.scene.add.graphics();
     this.panel.fillStyle(0x222034, 0.94);
-    this.panel.fillRoundedRect(margen, top, W - margen * 2, alto, pulida ? 16 : 12);
+    this.panel.fillRoundedRect(margen, top, W - margen * 2, alto, 4);
     this.panel.lineStyle(3, 0xCBDBFC, 1);
-    this.panel.strokeRoundedRect(margen, top, W - margen * 2, alto, pulida ? 16 : 12);
+    this.panel.strokeRoundedRect(margen, top, W - margen * 2, alto, 4);
 
     // P3: placa detrás del nombre del que habla.
     const elementos = [this.panel];
