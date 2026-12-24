@@ -436,3 +436,5 @@ body.ui-pulida #btn-mute {
 .gestion-bit-fracaso { color: #AC3232; }
 @media (max-width: 620px) { .gestion-mas-lista { grid-template-columns: 1fr; } }
 .gestion-elegiste { text-align: left; font-size: 14px; font-weight: 700; color: #3F3F74; margin: 0 0 8px; }
+/* Los paneles sin pie fijo (dilema, encuesta) no tienen que terminar pegados al borde. */
+.gestion-panel > :last-child:not(.acciones) { margin-bottom: 16px; }

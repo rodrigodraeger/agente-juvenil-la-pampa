@@ -92,7 +92,7 @@ La Pampa, pero **genérico y reskinable** (sin marcas reales hard-codeadas).
 | `encuestaJoven` | la Encuesta Joven 2026 como diagnóstico y fuente de actividades (`js/gestion/encuesta.js`) |
 
 `dev: true` hace que el **smoke-test corra solo** al cargar la escena Pueblo.
-Hoy: **Pueblo 1 153/153, Colonia 154/154, El Puesto 144/144 PASS**. 35 flags en true.
+Hoy: **Pueblo 1 155/155, Colonia 156/156, El Puesto 146/146 PASS**.
 **Balance** (números de ritmo) centralizado en `AJ.CONFIG.BALANCE` — ver P5/PLAYTEST.
 Joystick: `AJ.CONFIG.JOYSTICK` (radio + zona muerta).
 
@@ -175,7 +175,7 @@ Papel celeste `#CBDBFC`, tinta azul `#3F3F74`, tinta oscura `#222034`, sello roj
 cargadas antes de crear el juego (`js/main.js`). Radio fijo de 4 px. Los paneles DOM son el boleto
 (papel celeste, línea de troquel bajo el título); los paneles del canvas van en tinta oscura con
 letra blanca. Nada se distingue solo por color: el resultado del dado cambia el tipo de borde.
-Quedan tres listas en `monospace` (crafteo, progreso, vecindad) porque alinean columnas con espacios.
+Ya no queda nada en `monospace`: Vecindad usa tres columnas de texto.
 
 ## Arte del mapa y HUD (diciembre 2026)
 
@@ -189,6 +189,23 @@ Quedan tres listas en `monospace` (crafteo, progreso, vecindad) porque alinean c
 - El HUD fijo (monedas, Vecindad, cuaderno, reloj, estación) es texto de página (`#hud`), copiado
   cada 250 ms desde los textos del lienzo, que quedan ocultos (`Pueblo._hudPagina`).
 - `AJ.encajar` (`js/main.js`) achica los paneles del lienzo que no entran en la vista de 448x336.
+- `AJ.nitidez` (`js/main.js`) agranda el buffer del lienzo K veces (hasta 4, según pantalla) y multiplica
+  `gl.viewport` y `gl.scissor` cuando se dibuja a pantalla; los textos se crean con `setResolution(K)`.
+  La lógica sigue en 448x336. `renderer.drawingBufferHeight` queda fijo en el alto lógico: Phaser lo usa
+  para dar vuelta el eje Y del recorte y, si toma el alto agrandado, la escena siguiente sale en negro.
+  Con el renderer Canvas no hace nada. Un cambio acá se prueba en TODAS las escenas, no solo en el título.
+
+## El finde (diciembre 2026)
+
+- Cada finde se elige una sola cosa: pedido de la encuesta, misión de la zona, un dilema o una de las cinco
+  actividades (plegadas en "Otras actividades"). El resultado muestra el dado, un relato por actividad y
+  tono (`js/gestion/relatos.js`) y qué medidor subió o bajó.
+- `ep.bitacora` guarda lo hecho y `ep.medInicio` los medidores al aceptar el rol; el cierre arma con eso
+  "Lo que hiciste" y "Cómo quedó la localidad". Lo que ya salió bien en la temporada no se vuelve a ofrecer.
+- La versión media cierra a los 12 findes: volver al inicio o seguir la misma partida en el año entero.
+- Reconocimiento y semana de preparación avisan qué sumó cada gestión y a qué grupo conociste.
+- El autotest (`dev`) corre solo en localhost: en la página publicada jugaba solo y dejaba carteles sueltos.
+- Los botones de dilema conservan el prefijo "Dilema:" porque el autotest (G7) lo busca.
 
 ## Estructura
 
@@ -290,8 +307,7 @@ Sistema nuevo definido en `GDD_Agente_Juvenil_La_Pampa.md`, **detrás de flags**
   O server local: `node` con un static server (¡OJO! `python` en esta máquina es el
   stub de Windows Store, no Python real — usar Node).
 - **Smoke-test:** abrí la consola del navegador (F12). Con `dev:true` corre solo al
-  entrar al pueblo e imprime PASS/FAIL. Hoy: **Pueblo 1 123/123, Colonia 124/124, El Puesto
-  114/114 PASS**. Programáticamente: `AJ.SmokeTest.correr(AJ.juego.scene.getScene('Pueblo'))`.
+  entrar al pueblo e imprime PASS/FAIL (solo en localhost). Programáticamente: `AJ.SmokeTest.correr(AJ.juego.scene.getScene('Pueblo'))`.
 
 ## Dónde retomar
 
