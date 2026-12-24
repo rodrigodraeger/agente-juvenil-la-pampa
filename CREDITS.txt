@@ -62,11 +62,12 @@ banco de abajo está VACÍO: se completa a medida que entran PNGs reales.
 # (assets/paleta.hex, DawnBringer 32) con el pipeline Node (recolorear/recortar.js).
 # El resto del juego (personajes, cultivos, iconos) sigue dibujado por código.
 #
-# LOS 4 PACKS DE KENNEY usados/presentes en el proyecto (todos CC0, autor: Kenney):
+# LOS 5 PACKS DE KENNEY usados/presentes en el proyecto (todos CC0, autor: Kenney):
 #   1. Tiny Town          — https://kenney.nl/assets/tiny-town
 #   2. Roguelike/RPG pack  — https://kenney.nl/assets/roguelike-rpg-pack
 #   3. Pixel UI Pack       — https://kenney.nl/assets/pixel-ui-pack
 #   4. Mobile Controls     — https://kenney.nl/assets/mobile-controls
+#   5. RPG Urban Pack      — https://kenney.nl/assets/rpg-urban-pack (personajes, assets/urban/)
 # (Kenney libera todo como CC0: https://kenney.nl/ — "Support us by donating".)
 
 # autor | titulo | licencia | url | pieza

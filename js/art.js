@@ -252,6 +252,59 @@ AJ.Art = (function () {
     else if (dir === 'der') g.fillRect(10, 8, 1, 2);
   }
 
+  // Personajes del pack RPG Urban (Kenney, CC0): 16x16, cuatro direcciones y tres
+  // cuadros de caminata. fila0 es la fila del personaje base en la hoja de 27
+  // columnas. La ropa y el pelo se repintan con el color pedido, conservando las
+  // sombras, para sacar muchos vecinos distintos de seis bases. Devuelve false si
+  // la hoja no está cargada y entonces se dibuja por código.
+  const HOJA_COL = { der: 23, abajo: 24, arriba: 25, izq: 26 };
+  const HOJA_FILA = {
+    jugador: 0, npc_intendenta: 3, npc_maestra: 3, npc_maestrarural: 3, npc_abuela: 6, npc_partera: 6,
+    npc_chacarero: 9, npc_puestero: 9, npc_cura: 12, npc_pulpero: 12, npc_almacenero: 15,
+  };
+  function desdeHoja(scene, clave, colCamisa, colPelo) {
+    const fila0 = HOJA_FILA[clave];
+    if (fila0 == null || !scene.textures.exists('urban')) return false;
+    const src = scene.textures.get('urban').getSourceImage();
+    const tmp = document.createElement('canvas'); tmp.width = 16; tmp.height = 16;
+    const ctx = tmp.getContext('2d', { willReadFrequently: true });
+    const leer = (dir, paso) => {
+      ctx.clearRect(0, 0, 16, 16);
+      ctx.drawImage(src, HOJA_COL[dir] * 16, (fila0 + paso) * 16, 16, 16, 0, 0, 16, 16);
+      return ctx.getImageData(0, 0, 16, 16);
+    };
+    const en = (img, x, y) => { const i = (y * 16 + x) * 4; return [img.data[i], img.data[i + 1], img.data[i + 2]]; };
+    // Muestras del color original: la camisa en el pecho de frente, el pelo en la nuca.
+    const camisa0 = en(leer('abajo', 0), 8, 11), pelo0 = en(leer('arriba', 0), 8, 3);
+    const cambios = [];
+    if (colCamisa != null) cambios.push([camisa0, colCamisa]);
+    if (colPelo != null) cambios.push([pelo0, colPelo]);
+    const luz = (c) => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11;
+    ['abajo', 'arriba', 'izq', 'der'].forEach((dir) => {
+      for (let paso = 0; paso < 3; paso++) {
+        const k = clave + '_' + dir + '_' + paso;
+        if (scene.textures.exists(k)) continue;
+        const img = leer(dir, paso), d = img.data;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] === 0) continue;
+          for (const [de, a] of cambios) {
+            const dist = Math.abs(d[i] - de[0]) + Math.abs(d[i + 1] - de[1]) + Math.abs(d[i + 2] - de[2]);
+            if (dist > 30) continue;
+            const f = luz([d[i], d[i + 1], d[i + 2]]) / luz(de);
+            d[i] = Math.min(255, ((a >> 16) & 255) * f); d[i + 1] = Math.min(255, ((a >> 8) & 255) * f); d[i + 2] = Math.min(255, (a & 255) * f);
+            break;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+        // El lienzo del juego es de 16x24 con los pies abajo.
+        const t = scene.textures.createCanvas(k, PW, PH);
+        t.context.drawImage(tmp, 0, PH - 16);
+        t.refresh();
+      }
+    });
+    return true;
+  }
+
   function personaje(scene) {
     const dirs = ['abajo', 'arriba', 'izq', 'der'];
     // F1: si hay creador de agente, recolorear con la variante elegida. La
@@ -261,6 +314,7 @@ AJ.Art = (function () {
       try { usar = AJ.Agente.colores(); } catch (e) { usar = null; }
     }
     const camOld = PAL.camisa, camBOld = PAL.camisaB, gorraOld = PAL.gorra;
+    if (desdeHoja(scene, 'jugador', usar ? usar.camisa : PAL.camisa, null)) return;
     if (usar) { PAL.camisa = usar.camisa; PAL.camisaB = usar.camisaB; PAL.gorra = usar.gorra; }
     dirs.forEach((dir) => {
       for (let paso = 0; paso < 3; paso++) {
@@ -278,6 +332,8 @@ AJ.Art = (function () {
   // --- NPCs: variaciones simples de color sobre la base del agente -----
 
   function npc(scene, clave, colCamisa, colPelo) {
+    // Solo se repinta la ropa: repintar el pelo ensuciaba la cara y el contorno.
+    if (desdeHoja(scene, clave, colCamisa, null)) return;
     const dirs = ['abajo', 'arriba', 'izq', 'der'];
     const camOld = PAL.camisa, camBOld = PAL.camisaB, peloOld = PAL.pelo, gorraOld = PAL.gorra;
     PAL.camisa = colCamisa;
@@ -335,6 +391,7 @@ AJ.Art = (function () {
     try {
       tiles.forEach((k) => { if (!scene.textures.exists(k)) scene.load.image(k, 'assets/tiles/' + k + '.png'); });
       sprites.forEach((k) => { if (!scene.textures.exists(k)) scene.load.image(k, 'assets/sprites/' + k + '.png'); });
+      if (!scene.textures.exists('urban')) scene.load.image('urban', 'assets/urban/tilemap.png');
       scene.load.on('loaderror', function () {});
       scene.load.once('complete', function () {
         try { generarTodo(scene); } catch (e) { console.warn('[Art] generarTodo (capa)', e); }

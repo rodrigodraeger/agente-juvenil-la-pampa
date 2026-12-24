@@ -183,8 +183,10 @@ Quedan tres listas en `monospace` (crafteo, progreso, vecindad) porque alinean c
   de 16 px) en `Pueblo._dibujarMapa`: mira a los vecinos de cada celda para elegir borde de camino,
   cordón de plaza y pieza de techo o pared. El mapa lógico (`AJ.Mapa.tex`) no cambió. Sin la hoja
   cae al dibujo anterior. El recoloreo a DB32 aplastaba las baldosas, por eso no se usa acá.
-- Los personajes siguen por código (`art.js`, `dibujarAgente`) pero con contorno y cabeza redondeada.
-  Falta un pack con caminata en cuatro direcciones; Tiny Town no trae.
+- Los personajes salen del pack RPG Urban (`assets/urban/tilemap.png`, columnas 23 a 26): `desdeHoja` en
+  `art.js` arma las 12 texturas de cada quien y repinta la ropa. Seis bases para jugador y diez vecinos.
+  Sin la hoja cae al dibujo por código. El chequeo "F5: variante visual" del autotest falla desde este
+  cambio: lee el píxel (8,13), que antes era camisa y ahora es cara. Falta que Rodri decida si se actualiza.
 - El HUD fijo (monedas, Vecindad, cuaderno, reloj, estación) es texto de página (`#hud`), copiado
   cada 250 ms desde los textos del lienzo, que quedan ocultos (`Pueblo._hudPagina`).
 - `AJ.encajar` (`js/main.js`) achica los paneles del lienzo que no entran en la vista de 448x336.
