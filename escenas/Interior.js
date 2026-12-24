@@ -81,8 +81,8 @@ AJ.EscenaInterior = class extends Phaser.Scene {
     try { this.dialogo = new AJ.Dialogo(this); } catch (e) { this.dialogo = null; }
 
     // HUD.
-    this.hud = this.add.text(10, 10, s.nombre + '   (E: hablar/mirar · puerta o ESC: salir)', {
-      fontFamily: 'monospace', fontSize: '13px', color: '#fff',
+    this.hud = this.add.text(10, 10, s.nombre + '   (E: hablar o mirar. Puerta o ESC: salir)', {
+      fontFamily: 'Chivo', fontSize: '13px', color: '#fff',
       backgroundColor: '#000a', padding: { x: 6, y: 4 },
     }).setScrollFactor(0).setDepth(9000);
 

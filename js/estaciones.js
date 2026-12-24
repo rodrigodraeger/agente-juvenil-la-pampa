@@ -27,10 +27,10 @@ AJ.Estaciones = class {
 
   static get DATA() {
     return [
-      { nombre: 'Primavera', art: 'la', emoji: '🌱', tint: 0x86d96a, alpha: 0.10, factor: 1.2 },
-      { nombre: 'Verano',    art: 'el', emoji: '☀️', tint: 0xffe24a, alpha: 0.08, factor: 1.4 },
-      { nombre: 'Otoño',     art: 'el', emoji: '🍂', tint: 0xcf7a33, alpha: 0.16, factor: 0.9 },
-      { nombre: 'Invierno',  art: 'el', emoji: '❄️', tint: 0x9fc0e0, alpha: 0.22, factor: 0.5 },
+      { nombre: 'Primavera', art: 'la', tint: 0x86d96a, alpha: 0.10, factor: 1.2 },
+      { nombre: 'Verano',    art: 'el', tint: 0xffe24a, alpha: 0.08, factor: 1.4 },
+      { nombre: 'Otoño',     art: 'el', tint: 0xcf7a33, alpha: 0.16, factor: 0.9 },
+      { nombre: 'Invierno',  art: 'el', tint: 0x9fc0e0, alpha: 0.22, factor: 0.5 },
     ];
   }
 
@@ -41,8 +41,8 @@ AJ.Estaciones = class {
       .setOrigin(0, 0).setScrollFactor(0).setDepth(7990);
     // Cartel de estación (arriba al centro, debajo del reloj de diaNoche).
     this.cartel = this.scene.add.text(W / 2, 38, '', {
-      fontFamily: 'Georgia, serif', fontSize: '14px', color: '#fff7e6',
-      backgroundColor: '#2a4a2acc', padding: { x: 8, y: 3 },
+      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF',
+      backgroundColor: '#3F3F74cc', padding: { x: 8, y: 3 },
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(9000);
     this._aplicar();
   }
@@ -70,7 +70,7 @@ AJ.Estaciones = class {
     if (this.cartel) {
       const dia = this.diaActual();
       const diaEnEstacion = ((dia - 1) % this.DIAS_POR_ESTACION) + 1;
-      this.cartel.setText(e.emoji + ' ' + e.nombre + '  (día ' + diaEnEstacion + '/' + this.DIAS_POR_ESTACION + ')');
+      this.cartel.setText(e.nombre + '  (día ' + diaEnEstacion + '/' + this.DIAS_POR_ESTACION + ')');
     }
     // Aviso flotante si cambió la estación (no en el primer apply).
     if (this._idxActual !== -1 && this._idxActual !== idx) this._avisarCambio(e);
@@ -81,9 +81,9 @@ AJ.Estaciones = class {
     try {
       if (AJ.Juice) AJ.Juice.shake(this.scene, 0.004, 240);
       const W = this.scene.scale.width, H = this.scene.scale.height;
-      const t = this.scene.add.text(W / 2, H / 2, '¡Llegó ' + e.art + ' ' + e.nombre + '! ' + e.emoji, {
-        fontFamily: 'Georgia, serif', fontSize: '30px', color: '#fff7e6',
-        stroke: '#2a1f12', strokeThickness: 5,
+      const t = this.scene.add.text(W / 2, H / 2, '¡Llegó ' + e.art + ' ' + e.nombre + '!', {
+        fontFamily: 'Chivo', fontSize: '30px', color: '#FFFFFF',
+        stroke: '#222034', strokeThickness: 5,
       }).setOrigin(0.5).setScrollFactor(0).setDepth(11000);
       this.scene.tweens.add({ targets: t, alpha: 0, y: t.y - 40, duration: 2200,
         onComplete: () => t.destroy() });

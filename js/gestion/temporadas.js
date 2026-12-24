@@ -33,7 +33,7 @@ AJ.Gestion.Temporadas = (function () {
   const PREP = [
     { id: 'permisos', nombre: 'Conseguir permisos', sub: 'Papeles y habilitaciones para el finde.', impactos: { confianza: 3 } },
     { id: 'escuela', nombre: 'Pasar por la escuela', sub: 'Avisar, coordinar, sumar familias.', impactos: { vinculoEscolar: 4 } },
-    { id: 'agencia', nombre: 'Juntar a la Agencia', sub: 'Repartir tareas, darles protagonismo.', impactos: { conocimiento: 3 } },
+    { id: 'agencia', nombre: 'Juntar a la Agencia', sub: 'Repartir tareas, dar protagonismo.', impactos: { conocimiento: 3 } },
     { id: 'recursos', nombre: 'Gestionar recursos', sub: 'Conseguir lo que falta sin gastar de más.', impactos: { confianza: 2, carisma: 2 } },
   ];
 
@@ -43,8 +43,10 @@ AJ.Gestion.Temporadas = (function () {
 
   // Total de findes de la temporada para este pueblo (origen "urgencia" resta).
   function totalFindes(ep) {
+    // findesBase lo fija el modo de juego (js/modos.js); sin modo, la temporada entera.
+    const base = (ep && ep.findesBase) || FINDES_TEMPORADA;
     const menos = (ep && ep.findesMenos) || 0;
-    return Math.max(6, FINDES_TEMPORADA - menos);
+    return Math.max(Math.min(6, base), base - menos);
   }
 
   // Asegura los campos de finde en el EstadoPueblo (migración defensiva).

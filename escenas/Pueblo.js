@@ -181,6 +181,7 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
         } catch (e) { console.warn('[Pueblo] ciclo off', e); }
       };
       this.input.keyboard.on('keydown-G', abrirCiclo);
+      if (this.estado.modo === 'corta') this.time.delayedCall(600, abrirCiclo);
       // GP2: botón DOM visible (también en celular) para entrar al Modo Gestión.
       const bg = document.getElementById('btn-gestion');
       if (bg) {
@@ -289,7 +290,7 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
     // Carteles de landmarks (texto chico flotante).
     (M.meta.carteles || []).forEach((c) => {
       const t = this.add.text(c.x * T + T / 2, c.y * T - 4, c.texto, {
-        fontFamily: 'monospace', fontSize: '11px', color: '#fff',
+        fontFamily: 'Chivo', fontSize: '11px', color: '#fff',
         backgroundColor: '#000a', padding: { x: 3, y: 1 },
       }).setOrigin(0.5, 1).setDepth(5000);
       t.setAlpha(0.85);
@@ -298,7 +299,7 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
 
   _crearHUD() {
     this.hud = this.add.text(10, 10, '', {
-      fontFamily: 'monospace', fontSize: '14px', color: '#fff',
+      fontFamily: 'Chivo', fontSize: '14px', color: '#fff',
       backgroundColor: '#000a', padding: { x: 6, y: 4 },
     }).setScrollFactor(0).setDepth(9000);
     this._actualizarHUD();
@@ -306,8 +307,8 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
 
   _actualizarHUD() {
     if (!this.hud) return;
-    let txt = 'Agente Juvenil – La Pampa';
-    if (this.estado.inventario) txt += '   ¢ ' + (this.estado.inventario.monedas || 0);
+    let txt = '';
+    if (this.estado.inventario) txt = '¢ ' + (this.estado.inventario.monedas || 0);
     this.hud.setText(txt);
   }
 
@@ -437,7 +438,7 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
     const clave = (M.tex[frente.y] && M.tex[frente.y][frente.x]) || '';
     if (clave === 'monumento') {
       this.dialogo.mostrar('Monumento a los Pioneros',
-        ['Un busto de bronce gastado por el viento. Los que abrieron estos caminos a pala y caballo. El pueblo les debe la sombra de estos caldenes.']);
+        ['Un busto de bronce gastado por el viento. Quienes abrieron estos caminos a pala y caballo. La localidad les debe la sombra de estos caldenes.']);
       return true;
     }
     const cartel = (M.meta.carteles || []).find((c) => c.x === frente.x && c.y === frente.y);

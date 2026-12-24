@@ -74,7 +74,7 @@ AJ.Gestion.OrigenUI = (function () {
       .sort((a, b) => (b.v / b.m.max) - (a.v / a.m.max));
     const top = ranked.slice(0, 2).map((x) => '↑ ' + x.m.nombre);
     const low = ranked.slice(-1).map((x) => '↓ ' + x.m.nombre);
-    return top.concat(low).join('   ·   ');
+    return top.concat(low).join(', ');
   }
 
   // Abre la pantalla de elección de origen. onDone(origenId) al elegir.

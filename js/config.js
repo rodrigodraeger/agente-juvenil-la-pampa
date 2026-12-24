@@ -66,6 +66,9 @@ AJ.CONFIG = {
   aperturaCine:     true,  // O1: apertura cinematográfica (colectivo→Mesa→avatar→vida previa→pueblo)
   mundoInteractivo: true,  // O2: entrar a edificios (interiores), objetos y gente interactiva
   camaraCercana:    true,  // O-cam: cámara cercana estilo Pokémon/Stardew (resolución lógica reducida = más zoom)
+  // --- Duraciones y bajada institucional ---
+  modos:            true,  // tres duraciones desde el título (js/modos.js): corta / media / larga
+  encuestaJoven:    true,  // la Encuesta Joven 2026 como diagnóstico y fuente de actividades (js/gestion/encuesta.js)
 
   // --- Modo desarrollo: corre el smoke-test y muestra logs ---
   dev: true,

@@ -14,7 +14,7 @@ La Pampa, pero **genérico y reskinable** (sin marcas reales hard-codeadas).
 
 ## Stack y POR QUÉ (no cambiar sin entender esto)
 
-- **Phaser 3 por CDN**, JavaScript vanilla, **sin build, sin npm, sin bundler**.
+- **Phaser 3 local** (`vendor/phaser.min.js`), JavaScript vanilla, **sin build, sin npm, sin bundler**.
 - **NADA de ES modules** (`import`/`export`). Todo cuelga del **namespace global `AJ`**
   y se carga con `<script>` clásicos en `index.html`. **Por qué:** los módulos ES no
   cargan con `file://` (doble clic) por CORS; este enfoque abre con doble clic **y**
@@ -88,6 +88,8 @@ La Pampa, pero **genérico y reskinable** (sin marcas reales hard-codeadas).
 | `aperturaCine` | **O1**: apertura cinematográfica (colectivo→Mesa→avatar→vida previa→pueblo) |
 | `mundoInteractivo` | **O2**: entrar a edificios (interiores), objetos y gente interactiva |
 | `camaraCercana` | **O-cam**: cámara cercana estilo Pokémon/Stardew (resolución lógica reducida = más zoom) |
+| `modos` | tres duraciones desde el título: corta / media / larga (`js/modos.js`) |
+| `encuestaJoven` | la Encuesta Joven 2026 como diagnóstico y fuente de actividades (`js/gestion/encuesta.js`) |
 
 `dev: true` hace que el **smoke-test corra solo** al cargar la escena Pueblo.
 Hoy: **Pueblo 1 153/153, Colonia 154/154, El Puesto 144/144 PASS**. 35 flags en true.
@@ -142,16 +144,50 @@ Dos capas nuevas, detrás de flags, que **reusan** lo existente (no duplican sis
   la resolución lógica es fija (FIT adapta el canvas); los táctiles son DOM (no se afectan). Con
   el flag off → `800×600` (vista lejana de antes). El valor exacto es criterio humano (PLAYTEST).
 
+## Las tres duraciones (diciembre 2026)
+
+El motor es uno solo y el modo recorta cuánto se juega. Se elige en el título y vive en
+`estado.modo`; un guardado sin modo se trata como `larga`.
+
+| Modo | Dura | Qué incluye |
+|------|------|-------------|
+| `corta` "Tres findes" | 5 min | Sin apertura ni reconocimiento. Agencia armada, origen neutro, 3 findes y perfil. El menú del finde se abre solo. |
+| `media` "Una temporada" | 15 min | Apertura salteable, reconocimiento, 12 findes y perfil. Sin año. |
+| `larga` "El año entero" | sin tope | Todo lo anterior más las 4 temporadas, mudanzas y la localidad caminable. Arranca en la temporada del calendario real. |
+
+Cómo recorta: `ep.findesBase` (lo lee `Temporadas.totalFindes`) y `Anio.activo(estado)`.
+No hay nada en línea todavía: la versión larga comparte temporada por calendario y nada más.
+
+## Encuesta Joven 2026
+
+`js/gestion/encuesta.js` trae cifras del informe de resultados (2.956 respuestas, agregadas por
+provincia y por tamaño de localidad, sin nombres reales). En la semana de preparación se puede
+leer la encuesta (suma Conocimiento una vez por localidad y da +3 al dado) y cada finde ofrece una
+de las actividades que pidieron en la pregunta abierta. Los temas sensibles aparecen como dato del
+diagnóstico y nada más: los dilemas sensibles siguen siendo trabajo humano.
+
+Phaser ya no viene por CDN: está en `vendor/phaser.min.js` (3.80.1) y el juego abre sin internet.
+
+## Identidad visual: boleto de colectivo (diciembre 2026)
+
+Papel celeste `#CBDBFC`, tinta azul `#3F3F74`, tinta oscura `#222034`, sello rojo `#AC3232`, blanco
+`#FFFFFF`. Títulos en Saira Condensed ExtraBold y texto en Chivo, las dos en `assets/fuentes/` y
+cargadas antes de crear el juego (`js/main.js`). Radio fijo de 4 px. Los paneles DOM son el boleto
+(papel celeste, línea de troquel bajo el título); los paneles del canvas van en tinta oscura con
+letra blanca. Nada se distingue solo por color: el resultado del dado cambia el tipo de borde.
+Quedan tres listas en `monospace` (crafteo, progreso, vecindad) porque alinean columnas con espacios.
+
 ## Estructura
 
 ```
-index.html              Carga Phaser (CDN) + todos los scripts EN ORDEN
+index.html              Carga Phaser (vendor/) + todos los scripts EN ORDEN
 css/estilo.css          Layout, controles táctiles, mute, UI pulida (body.ui-pulida)
 js/config.js            CONFIG: flags + parámetros + BALANCE + AJ.bal()
 js/art.js               Genera TODO el arte por código
 js/mapa.js              Pueblos (AJ.Mapa.cargar(id) reconstruye in-place)
 js/jugador.js           Movimiento, animación, colisiones
 js/guardado.js          Persistencia (localStorage + fallback memoria)
+js/modos.js             Las tres duraciones (AJ.MODOS / AJ.Modo)
 js/dialogo.js           Cuadro de diálogo RPG
 js/npc.js               NPCs + NPCManager
 js/misiones.js          Cuaderno + 5 misiones (AJ.MISIONES = datos reskinables)
@@ -184,6 +220,7 @@ js/gestion/mesa.js       N2: Mesa Provincial (arranque narrativo + visitable) (A
 js/gestion/temporadas.js N3: reloj de findes (1 temporada = 12 findes) — lógica (AJ.Gestion.Temporadas)
 js/gestion/anio.js       N4: 4 temporadas del año + Mes de las Juventudes (AJ.Gestion.Anio)
 js/gestion/regiones.js   N5: misiones por zona productiva (AJ.Gestion.Regiones); contenido validado por workflow
+js/gestion/encuesta.js   Encuesta Joven 2026: diagnóstico + actividades pedidas (AJ.Gestion.Encuesta)
 js/vida_previa.js       Apertura O1: vida previa estilo Mount & Blade (reusa origen/medidores)
 js/interiores.js        Mundo interactivo O2: plantillas de interiores + arte procedural propio
 js/smoketest.js         Autotest de invariantes (corre en modo dev)
@@ -228,7 +265,7 @@ Sistema nuevo definido en `GDD_Agente_Juvenil_La_Pampa.md`, **detrás de flags**
   junta comunidades, vale más). Una actividad acierta más si apunta a una comunidad que existe **y
   conocés** (bonus de tirada). Sin la infra del pueblo → **cooperación regional** (−Confianza).
 - **GP (pulido de gestión, sin flags nuevos):** GP1 = más dilemas genéricos (banco **38**, en
-  `dilemas_banco2.js`); GP2 = entrada visible (botón **🗂 Modo Gestión** + tecla G) y ayuda
+  `dilemas_banco2.js`); GP2 = entrada visible (botón **Modo Gestión** + tecla G) y ayuda
   "¿cómo se juega?" en el menú del día. Sin tocar balance.
 - **Cierre G1–G7 + GP hecho.** Lo que sigue es bajada institucional + contenido a mano (ver abajo).
 - **Pendiente humano:** los dilemas **sensibles** (`CONTENIDO_SENSIBLE.md`, salud mental/consumos/
@@ -236,7 +273,7 @@ Sistema nuevo definido en `GDD_Agente_Juvenil_La_Pampa.md`, **detrás de flags**
 
 ## Cómo correr y testear
 
-- **Jugar:** doble clic en `index.html` (la 1ª vez necesita internet para Phaser CDN).
+- **Jugar:** doble clic en `index.html` (no necesita internet).
   O server local: `node` con un static server (¡OJO! `python` en esta máquina es el
   stub de Windows Store, no Python real — usar Node).
 - **Smoke-test:** abrí la consola del navegador (F12). Con `dev:true` corre solo al
@@ -251,8 +288,7 @@ Sistema nuevo definido en `GDD_Agente_Juvenil_La_Pampa.md`, **detrás de flags**
 2. **Pendientes técnicos** en `ROADMAP.md` (p. ej. NPCs propios de la Colonia,
    joystick analógico opcional, más recetas, arreglar el solape latente Muni/aguada
    en el mapa base).
-3. **Git:** no hay remote configurado. El `git push` lo hace el humano (crear repo en
-   GitHub y `git remote add origin ... && git push`). Ver README → GitHub Pages.
+3. **Git:** el remoto es `origin` (github.com/Juventudlapampa/agente-juvenil-la-pampa), rama `master`.
 
 ## Reglas que NO se negocian
 Sin ES modules. Sin descargas de assets. Sin apuestas/azar con plata. No romper la

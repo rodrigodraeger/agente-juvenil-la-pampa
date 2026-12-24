@@ -95,16 +95,16 @@ AJ.Registro = class {
     this.fondo = this.scene.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0, 0).setInteractive();
     const pw = 460, ph = 400;
     const g = this.scene.add.graphics();
-    g.fillStyle(0x1f2a14, 0.98); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 14);
-    g.lineStyle(3, 0xa8e063, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 14);
+    g.fillStyle(0x1f2a14, 0.98); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.lineStyle(3, 0xa8e063, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     this.titulo = this.scene.add.text(W / 2, (H - ph) / 2 + 16, 'REGISTRO DEL AGENTE', {
-      fontFamily: 'Georgia, serif', fontSize: '22px', color: '#cde9a0', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '22px', color: '#cde9a0', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
     this.cuerpo = this.scene.add.text((W - pw) / 2 + 26, (H - ph) / 2 + 56, '', {
-      fontFamily: 'monospace', fontSize: '15px', color: '#fff7e6', lineSpacing: 7,
+      fontFamily: 'Chivo', fontSize: '15px', color: '#FFFFFF', lineSpacing: 7,
     });
     this.btnVolver = this.scene.add.text(W / 2, (H + ph) / 2 - 28, '« Volver', {
-      fontFamily: 'Georgia, serif', fontSize: '18px', color: '#cde9a0',
+      fontFamily: 'Chivo', fontSize: '18px', color: '#cde9a0',
       backgroundColor: '#3a5a1f', padding: { x: 14, y: 6 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     this.btnVolver.on('pointerdown', () => {
@@ -125,15 +125,15 @@ AJ.Registro = class {
     const lineas = [
       'Avance global:  ' + d.porcentaje + '%   ' + this._barra(d.porcentaje, 100),
       '',
-      'Vecinos conocidos    ' + d.vecinos.de + ' / ' + d.vecinos.total + '   ' + this._barra(d.vecinos.de, d.vecinos.total),
-      'Pueblos visitados    ' + d.pueblos.de + ' / ' + d.pueblos.total + '   ' + this._barra(d.pueblos.de, d.pueblos.total),
+      'Vecindad conocida    ' + d.vecinos.de + ' / ' + d.vecinos.total + '   ' + this._barra(d.vecinos.de, d.vecinos.total),
+      'Localidades vistas   ' + d.pueblos.de + ' / ' + d.pueblos.total + '   ' + this._barra(d.pueblos.de, d.pueblos.total),
       'Misiones cumplidas   ' + d.misiones.de + ' / ' + d.misiones.total + '   ' + this._barra(d.misiones.de, d.misiones.total),
       'Logros desbloqueados ' + d.logros.de + ' / ' + d.logros.total + '   ' + this._barra(d.logros.de, d.logros.total),
       '',
       'Logros:',
     ];
     const logros = (this.estado.inventario && this.estado.inventario.logros) || [];
-    if (logros.length === 0) lineas.push('  (todavía ninguno — ¡a cumplir misiones!)');
+    if (logros.length === 0) lineas.push('  (todavía ninguno, ¡a cumplir misiones!)');
     else logros.slice(0, 9).forEach((l) => lineas.push('  ★ ' + l));
     if (logros.length > 9) lineas.push('  ...y ' + (logros.length - 9) + ' más');
     this.cuerpo.setText(lineas.join('\n'));

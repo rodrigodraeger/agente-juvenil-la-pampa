@@ -22,7 +22,7 @@ AJ.Creditos = (function () {
     'Cero descargas. Abre con doble clic.',
     '',
     'Sin apuestas ni azar con plata.',
-    'Hecho para jugar y cuidar tu pueblo.',
+    'Hecho para jugar y cuidar tu localidad.',
     '',
     '¡Gracias por ser Agente Juvenil!',
   ];
@@ -35,22 +35,22 @@ AJ.Creditos = (function () {
     const fondo = scene.add.rectangle(0, 0, W, H, 0x000000, 0.72).setOrigin(0, 0).setInteractive();
     const pw = 480, ph = 400;
     const g = scene.add.graphics();
-    g.fillStyle(0x2a1f12, 0.99); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 16);
-    g.lineStyle(3, 0xf3d9a0, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 16);
+    g.fillStyle(0x222034, 0.99); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.lineStyle(3, 0xCBDBFC, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     const titulo = scene.add.text(W / 2, (H - ph) / 2 + 18, 'AGENTE JUVENIL', {
-      fontFamily: 'Georgia, serif', fontSize: '28px', color: '#f5d020', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '28px', color: '#CBDBFC', fontStyle: 'bold',
       stroke: '#1c1a17', strokeThickness: 4,
     }).setOrigin(0.5, 0);
     const subt = scene.add.text(W / 2, (H - ph) / 2 + 54, 'La Pampa', {
-      fontFamily: 'Georgia, serif', fontSize: '20px', color: '#e98a4b', fontStyle: 'italic',
+      fontFamily: 'Chivo', fontSize: '20px', color: '#CBDBFC',
     }).setOrigin(0.5, 0);
     const cuerpo = scene.add.text(W / 2, (H - ph) / 2 + 92, LINEAS.join('\n'), {
-      fontFamily: 'Georgia, serif', fontSize: '15px', color: '#fff7e6',
+      fontFamily: 'Chivo', fontSize: '15px', color: '#FFFFFF',
       align: 'center', lineSpacing: 4,
     }).setOrigin(0.5, 0);
     const volver = scene.add.text(W / 2, (H + ph) / 2 - 28, '« Volver', {
-      fontFamily: 'Georgia, serif', fontSize: '18px', color: '#f3d9a0',
-      backgroundColor: '#5a3a1f', padding: { x: 14, y: 6 },
+      fontFamily: 'Chivo', fontSize: '18px', color: '#CBDBFC',
+      backgroundColor: '#3F3F74', padding: { x: 14, y: 6 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     volver.on('pointerdown', () => { if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} } cerrar(); });
     cont.add([fondo, g, titulo, subt, cuerpo, volver]);

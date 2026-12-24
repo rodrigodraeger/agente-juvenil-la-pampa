@@ -132,7 +132,7 @@ AJ.iniciarJuego = function () {
       height: vista.alto,
       pixelArt: true,       // nearest-neighbor, antialias off
       roundPixels: true,    // posiciones a píxel entero → pixel art nítido con la cámara cercana
-      backgroundColor: '#2d2a26',
+      backgroundColor: '#222034',
       scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
@@ -155,13 +155,15 @@ AJ.iniciarJuego = function () {
 // Esperar a que el DOM y Phaser estén listos.
 window.addEventListener('load', function () {
   if (typeof Phaser === 'undefined') {
-    console.error('[main] Phaser no cargó (revisá la conexión / CDN).');
+    console.error('[main] Phaser no cargó (falta vendor/phaser.min.js).');
     const cont = document.getElementById('juego');
     if (cont) cont.innerHTML =
       '<p style="color:#fff;padding:20px;font-family:sans-serif">' +
-      'No se pudo cargar Phaser desde el CDN. Necesitás conexión a internet ' +
-      'la primera vez.</p>';
+      'No se pudo cargar Phaser: falta el archivo vendor/phaser.min.js ' +
+      'en la carpeta del juego.</p>';
     return;
   }
-  AJ.iniciarJuego();
+  // El canvas no espera a las fuentes: se cargan antes de crear el juego.
+  Promise.all([document.fonts.load('bold 20px "Saira Condensed"'), document.fonts.load('16px Chivo'), document.fonts.load('bold 16px Chivo')])
+    .then(AJ.iniciarJuego, AJ.iniciarJuego);
 });

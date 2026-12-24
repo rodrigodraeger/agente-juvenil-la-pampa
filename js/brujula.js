@@ -21,11 +21,11 @@ AJ.Brujula = class {
     if (!this.scene.textures.exists('brujula_flecha')) {
       const g = this.scene.make.graphics({ x: 0, y: 0, add: false });
       // Flecha (punta hacia arriba) amarilla con borde.
-      g.fillStyle(0xf5d020, 1);
+      g.fillStyle(0xCBDBFC, 1);
       g.beginPath();
       g.moveTo(16, 2); g.lineTo(27, 24); g.lineTo(16, 18); g.lineTo(5, 24);
       g.closePath(); g.fillPath();
-      g.lineStyle(2, 0x2a1f12, 1); g.strokePath();
+      g.lineStyle(2, 0x222034, 1); g.strokePath();
       g.generateTexture('brujula_flecha', 32, 28);
       g.destroy();
     }

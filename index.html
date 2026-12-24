@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#2d2a26" />
+  <meta name="theme-color" content="#222034" />
   <title>Agente Juvenil – La Pampa</title>
   <link rel="stylesheet" href="css/estilo.css" />
-  <!-- Phaser 3 por CDN. Sin build, sin npm. -->
-  <script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+  <!-- Phaser 3 local. Sin build, sin npm. -->
+  <script src="vendor/phaser.min.js"></script>
 </head>
 <body>
   <div id="contenedor">
@@ -15,11 +15,11 @@
     <div id="juego"></div>
 
     <!-- Botón de mute (lo muestra/activa js/sonido.js si CONFIG.sonido) -->
-    <button id="btn-mute" aria-label="Silenciar" style="display:none">🔊</button>
+    <button id="btn-mute" aria-label="Silenciar" style="display:none">Sonido</button>
     <!-- Botón de menú/pausa (lo muestra la escena si CONFIG.menu) -->
-    <button id="btn-menu" aria-label="Menú" style="display:none">☰</button>
+    <button id="btn-menu" aria-label="Menú" style="display:none">Menú</button>
     <!-- Botón del Modo Gestión (lo muestra la escena si CONFIG.cicloGestion) -->
-    <button id="btn-gestion" aria-label="Modo Gestión" style="display:none">🗂 Modo Gestión</button>
+    <button id="btn-gestion" aria-label="Modo Gestión" style="display:none">Modo Gestión</button>
 
     <!-- Controles táctiles (se ocultan en escritorio vía CSS/JS) -->
     <div id="tactil" aria-hidden="true">
@@ -49,6 +49,7 @@
   <script src="js/art.js"></script>
   <script src="js/mapa.js"></script>
   <script src="js/guardado.js"></script>
+  <script src="js/modos.js"></script>
   <script src="js/jugador.js"></script>
   <!-- Sistemas de fases posteriores (gated por CONFIG; ver config.js) -->
   <script src="js/dialogo.js"></script>
@@ -86,6 +87,7 @@
   <script src="js/gestion/temporadas.js"></script>
   <script src="js/gestion/anio.js"></script>
   <script src="js/gestion/regiones.js"></script>
+  <script src="js/gestion/encuesta.js"></script>
   <script src="js/gestion/origen.js"></script>
   <script src="js/gestion/mesa.js"></script>
   <!-- Apertura cinematográfica (O1): vida previa estilo Mount & Blade -->

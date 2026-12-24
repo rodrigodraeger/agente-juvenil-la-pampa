@@ -30,11 +30,11 @@ AJ.Menu = class {
     // Panel.
     const pw = 380, ph = 360;
     this.panelG = this.scene.add.graphics();
-    this.panelG.fillStyle(0x2a1f12, 0.98); this.panelG.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 16);
-    this.panelG.lineStyle(3, 0xf3d9a0, 1); this.panelG.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 16);
+    this.panelG.fillStyle(0x222034, 0.98); this.panelG.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    this.panelG.lineStyle(3, 0xCBDBFC, 1); this.panelG.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
 
     this.titulo = this.scene.add.text(W / 2, (H - ph) / 2 + 20, 'PAUSA', {
-      fontFamily: 'Georgia, serif', fontSize: '26px', color: '#f5d020', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '26px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
 
     // Contenedor de filas (se rearma según la vista).
@@ -47,10 +47,10 @@ AJ.Menu = class {
   _boton(y, texto, onClick, color) {
     const W = this.scene.scale.width;
     const t = this.scene.add.text(W / 2, y, texto, {
-      fontFamily: 'Georgia, serif', fontSize: '20px', color: color || '#fff7e6',
+      fontFamily: 'Chivo', fontSize: '20px', color: color || '#FFFFFF',
       backgroundColor: '#00000000', padding: { x: 14, y: 8 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-    t.on('pointerover', () => t.setBackgroundColor('#5a3a1f'));
+    t.on('pointerover', () => t.setBackgroundColor('#3F3F74'));
     t.on('pointerout', () => t.setBackgroundColor('#00000000'));
     t.on('pointerdown', () => {
       if (AJ.Sonido) { try { AJ.Sonido.desbloquear(); AJ.Sonido.click(); } catch (e) {} }
@@ -76,7 +76,7 @@ AJ.Menu = class {
     const y0 = H / 2 - 70;
     if (this.vista === 'menu') {
       this.titulo.setText('PAUSA');
-      const muteTxt = (AJ.Sonido && AJ.Sonido.estaMuteado()) ? 'Sonido: 🔇 (apagado)' : 'Sonido: 🔊 (encendido)';
+      const muteTxt = (AJ.Sonido && AJ.Sonido.estaMuteado()) ? 'Sonido: apagado' : 'Sonido: encendido';
       this._boton(y0, 'Reanudar', () => this.cerrar());
       this._boton(y0 + 44, muteTxt, () => { if (AJ.Sonido) AJ.Sonido.toggleMute(); this._render(); });
       this._boton(y0 + 88, 'Controles / Ayuda', () => { this.vista = 'ayuda'; this._render(); });
@@ -90,10 +90,10 @@ AJ.Menu = class {
       let y = y0;
       const sc = this.scene;
       // Abren un sub-panel ARRIBA del menú: el menú queda abierto (juego en pausa).
-      if (sc.registro) { this._boton(y, '📋 Registro del Agente', () => sc.registro.abrir()); y += 44; }
-      if (sc.progreso) { this._boton(y, '📊 Progreso y estadísticas', () => sc.progreso.abrir()); y += 44; }
-      if (AJ.Accesibilidad && AJ.Accesibilidad.activo()) { this._boton(y, '⚙ Accesibilidad', () => AJ.Accesibilidad.abrirPanel(sc)); y += 44; }
-      if (AJ.CONFIG.creditos && AJ.Creditos) { this._boton(y, '📜 Créditos', () => AJ.Creditos.abrir(sc)); y += 44; }
+      if (sc.registro) { this._boton(y, 'Registro del Agente', () => sc.registro.abrir()); y += 44; }
+      if (sc.progreso) { this._boton(y, 'Progreso y estadísticas', () => sc.progreso.abrir()); y += 44; }
+      if (AJ.Accesibilidad && AJ.Accesibilidad.activo()) { this._boton(y, 'Accesibilidad', () => AJ.Accesibilidad.abrirPanel(sc)); y += 44; }
+      if (AJ.CONFIG.creditos && AJ.Creditos) { this._boton(y, 'Créditos', () => AJ.Creditos.abrir(sc)); y += 44; }
       this._boton(y + 16, '« Volver', () => { this.vista = 'menu'; this._render(); });
     } else if (this.vista === 'ayuda') {
       this.titulo.setText('CONTROLES');
@@ -103,11 +103,11 @@ AJ.Menu = class {
         '          o joystick / d-pad (celular)',
         'Interactuar:  Espacio / E / botón E',
         'Pausa:  P  (o el botón ☰)',
-        'Hablar con los vecinos para misiones',
-        'y amistad. Viajá entre los dos pueblos',
+        'Hablá con la vecindad para misiones',
+        'y amistad. Viajá entre localidades',
         'por los carteles de salida.',
       ].join('\n'), {
-        fontFamily: 'monospace', fontSize: '14px', color: '#fff7e6',
+        fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF',
         align: 'center', lineSpacing: 6,
       }).setOrigin(0.5, 0);
       this.filas.add(ayuda);
@@ -120,7 +120,7 @@ AJ.Menu = class {
         '(misiones, monedas, amistades, granja).',
         'No se puede deshacer.',
       ].join('\n'), {
-        fontFamily: 'Georgia, serif', fontSize: '15px', color: '#f3d9a0', align: 'center', lineSpacing: 5,
+        fontFamily: 'Chivo', fontSize: '15px', color: '#CBDBFC', align: 'center', lineSpacing: 5,
       }).setOrigin(0.5, 0);
       this.filas.add(aviso);
       // Doble confirmación: primero "Sí, quiero reiniciar", luego "CONFIRMAR".
@@ -130,7 +130,7 @@ AJ.Menu = class {
       this.titulo.setText('CONFIRMAR');
       const W = this.scene.scale.width;
       const aviso = this.scene.add.text(W / 2, y0, 'Última chance. ¿Borrar todo y empezar de nuevo?', {
-        fontFamily: 'Georgia, serif', fontSize: '15px', color: '#f3d9a0',
+        fontFamily: 'Chivo', fontSize: '15px', color: '#CBDBFC',
         align: 'center', wordWrap: { width: 320 },
       }).setOrigin(0.5, 0);
       this.filas.add(aviso);

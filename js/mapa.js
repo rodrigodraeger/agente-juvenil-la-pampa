@@ -127,7 +127,7 @@ AJ.Mapa = (function () {
     poner(19, 15, T.MONUMENTO);
     meta.carteles.push({ x: 19, y: 16, texto: 'Monumento a los Pioneros' });
 
-    edificio('iglesia', 'iglesia', 17, 4, 5, 5, 2, 'Iglesia del pueblo');
+    edificio('iglesia', 'iglesia', 17, 4, 5, 5, 2, 'Iglesia de la localidad');
     edificio('muni', 'muni', 5, 12, 5, 5, 2, 'Municipalidad');
     edificio('juventud', 'juventud', 30, 12, 5, 5, 2, 'Casa de la Juventud');
     edificio('almacen', 'almacen', 16, 23, 5, 4, 2, 'Almacén "La Estancia"');
@@ -151,7 +151,7 @@ AJ.Mapa = (function () {
     meta.salidas = [{ x: 37, y: 20, destino: 2, llegada: { x: 4, y: 15 } }];
     meta.carteles.push({ x: 37, y: 19, texto: '→ Colonia' });
     meta.conNPCs = true;
-    meta.nombre = 'El pueblo';
+    meta.nombre = 'La localidad';
     SPAWN.x = 19; SPAWN.y = 19;
   }
 
@@ -182,7 +182,7 @@ AJ.Mapa = (function () {
 
     // Carteles de la colonia.
     meta.carteles.push({ x: 4, y: 13, texto: 'Colonia La Esperanza' });
-    meta.carteles.push({ x: 2, y: 13, texto: '← Al pueblo' });
+    meta.carteles.push({ x: 2, y: 13, texto: '← A la localidad' });
 
     // FASE D: salida al oeste de vuelta al pueblo.
     poner(2, 15, T.TIERRA);

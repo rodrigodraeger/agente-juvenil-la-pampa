@@ -22,6 +22,8 @@ window.AJ = window.AJ || {};
 AJ.EscenaApertura = class extends Phaser.Scene {
   constructor() { super('Apertura'); }
 
+  init(data) { this._modo = (data && data.modo) || 'larga'; }
+
   preload() {
     // Sprites/NPCs del juego (idempotente y seguro) para la Mesa.
     try { (AJ.Art.preparar || AJ.Art.generarTodo)(this); }
@@ -86,12 +88,12 @@ AJ.EscenaApertura = class extends Phaser.Scene {
 
     // Textos de la escena.
     this._cap = this.add.text(W / 2, 28, 'Camino a la Mesa Provincial', {
-      fontFamily: 'Georgia, serif', fontSize: '26px', color: '#fff7e6',
-      fontStyle: 'bold', stroke: '#2a1f12', strokeThickness: 4,
+      fontFamily: 'Chivo', fontSize: '26px', color: '#FFFFFF',
+      fontStyle: 'bold', stroke: '#222034', strokeThickness: 4,
     }).setOrigin(0.5).setDepth(60);
     this._sub = this.add.text(W / 2, H - 22,
       'La ruta es larga y derecha…  (Espacio / tap para seguir)', {
-        fontFamily: 'monospace', fontSize: '13px', color: '#fff7e6',
+        fontFamily: 'Chivo', fontSize: '13px', color: '#FFFFFF',
         backgroundColor: '#000a', padding: { x: 6, y: 3 },
       }).setOrigin(0.5).setDepth(60);
 
@@ -116,9 +118,9 @@ AJ.EscenaApertura = class extends Phaser.Scene {
     g.fillRect(0, b - 3, W, 3); g.fillRect(0, H - b, W, 3);
     // Asiento + respaldo abajo a la izquierda.
     g.fillStyle(asiento, 1);
-    g.fillRoundedRect(30, H - 96, 150, 80, 10);
+    g.fillRoundedRect(30, H - 96, 150, 80, 4);
     g.fillStyle(0x4a3729, 1);
-    g.fillRoundedRect(30, H - 96, 150, 16, 8);
+    g.fillRoundedRect(30, H - 96, 150, 16, 4);
     // El agente sentado (mirando hacia adelante).
     if (this.textures.exists('jugador_abajo_0')) {
       this._busAvatar = this.add.image(105, H - 92, 'jugador_abajo_0')
@@ -170,7 +172,7 @@ AJ.EscenaApertura = class extends Phaser.Scene {
         this._mesaSprites.push(sp);
       }
       const t = this.add.text(x, y + 20, s.etq, {
-        fontFamily: 'monospace', fontSize: '10px', color: '#fff',
+        fontFamily: 'Chivo', fontSize: '10px', color: '#fff',
         backgroundColor: '#000a', padding: { x: 3, y: 1 },
       }).setOrigin(0.5).setDepth(9000);
       this._mesaSprites.push(t);
@@ -179,7 +181,7 @@ AJ.EscenaApertura = class extends Phaser.Scene {
     // Tu lugar (silla resaltada abajo, de frente a la mesa).
     this._tuSillaXY = { x: cx, y: Math.min(cy + ry + H * 0.10, H - 24) };
     const halo = this.add.graphics().setDepth(90);
-    halo.fillStyle(0xf4cd60, 0.25); halo.fillCircle(this._tuSillaXY.x, this._tuSillaXY.y, 26);
+    halo.fillStyle(0xFFFFFF, 0.25); halo.fillCircle(this._tuSillaXY.x, this._tuSillaXY.y, 26);
     this._tuHalo = halo;
     // Pulso suave del halo: que se note que ESE es tu lugar.
     try { this.tweens.add({ targets: halo, alpha: 0.55, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }); } catch (e) {}
@@ -188,8 +190,8 @@ AJ.EscenaApertura = class extends Phaser.Scene {
     this.dialogo = new AJ.Dialogo(this);
     const bienvenida = [
       'La Mesa Provincial de Agentes Juveniles está reunida. Te corren la silla con una sonrisa.',
-      'Una agente del Norte alza el mate: «Bienvenido/a, che. Acá nos juntamos los referentes de cada pueblo a poner en común lo que funciona.»',
-      'El del Monte te cebá uno: «Soy de un puesto donde somos cuatro gatos locos, pero hacemos ruido. Vas a ver que no estás solo/a en esto.»',
+      'Una agente del Norte alza el mate: «Te damos la bienvenida. Acá se junta quien representa a cada localidad para poner en común lo que funciona.»',
+      'El del Monte te ceba uno: «Soy de un puesto donde somos poca gente, pero hacemos ruido. Vas a ver que en esto tenés compañía.»',
       'La del Sur sonríe: «Antes de arrancar… contanos quién sos. Acá cada historia suma.»',
     ];
     const mostrarBienvenida = () => {
@@ -332,11 +334,11 @@ AJ.EscenaApertura = class extends Phaser.Scene {
     this._fase = 'cierre';
     this._camReset(); // volver a zoom 1 / centrado antes del diálogo (scrollFactor 0)
     const nom = (AJ.Agente && AJ.Agente.nombre && AJ.Agente.nombre()) || '';
-    const loc = (AJ.Agente && AJ.Agente.localidad && AJ.Agente.localidad()) || 'tu pueblo';
+    const loc = (AJ.Agente && AJ.Agente.localidad && AJ.Agente.localidad()) || 'tu localidad';
     if (!this.dialogo) { try { this.dialogo = new AJ.Dialogo(this); } catch (e) {} }
     const cierre = [
       (nom ? nom + ', ' : '') + 'te llevás la caja de herramientas de la Mesa: cinco líneas de trabajo (cultura, ferias, medios, prevención e intereses alternativos).',
-      'Te explican el oficio: vas a recorrer ' + loc + ', conocer a los pibes, armar tu Agencia y resolver dilemas. Cuando dudes, se tira el dado: la suerte al principio, la competencia después.',
+      'Te explican el oficio: vas a recorrer ' + loc + ', conocer a la juventud, armar tu Agencia y resolver dilemas. Cuando dudes, se tira el dado: la suerte al principio, la competencia después.',
       'La Mesa te queda como "piso de arriba": volvé cuando necesites respaldo. Ahora sí: a tu localidad, que la gestión empieza caminando.',
     ];
     if (this.dialogo) this.dialogo.mostrar('Mesa Provincial', cierre, () => this._finalizar());
@@ -369,6 +371,7 @@ AJ.EscenaApertura = class extends Phaser.Scene {
         AJ.Gestion.Estado.asegurar(this._estado, null);
         if (this._estado.gestion) this._estado.gestion.mesaVista = true;
       }
+      if (AJ.CONFIG.modos) AJ.Modo.iniciar(this._estado, this._modo);
       AJ.Guardado.guardar(this._estado);
     } catch (e) { console.warn('[Apertura] finalizar', e); }
     this._limpiar();
@@ -399,10 +402,10 @@ AJ.EscenaApertura = class extends Phaser.Scene {
     if (!b) {
       b = document.createElement('button');
       b.id = 'btn-saltear';
-      b.textContent = 'Saltear intro ⏭';
+      b.textContent = 'Saltear intro';
       b.style.cssText = 'position:absolute;top:10px;right:12px;z-index:50;' +
-        'background:#2a1f12cc;color:#fff7e6;border:2px solid #f3d9a0;border-radius:8px;' +
-        'padding:6px 12px;font-family:Georgia,serif;font-size:14px;cursor:pointer;';
+        'background:#222034cc;color:#FFFFFF;border:2px solid #CBDBFC;border-radius:4px;' +
+        'padding:6px 12px;font-family:Chivo;font-size:14px;cursor:pointer;';
       document.body.appendChild(b);
     }
     b.style.display = 'block';

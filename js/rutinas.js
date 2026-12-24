@@ -284,10 +284,10 @@ AJ.Afinidad = class {
   }
 
   _etiqueta(v) {
-    if (v >= 100) return 'Compañero del alma';
-    if (v >= 80) return 'Gran amigo';
-    if (v >= 60) return 'Amigo';
-    if (v >= 40) return 'Conocido';
+    if (v >= 100) return 'Amistad del alma';
+    if (v >= 80) return 'Gran amistad';
+    if (v >= 60) return 'Amistad';
+    if (v >= 40) return 'Trato conocido';
     if (v >= 20) return 'Saludo y vuelta';
     return 'Recién llegado';
   }
@@ -296,9 +296,9 @@ AJ.Afinidad = class {
     const W = this.scene.scale.width, H = this.scene.scale.height;
 
     // Botón "♥ Vecinos" (debajo del HUD básico).
-    this.boton = this.scene.add.text(10, 40, '♥ Vecinos', {
-      fontFamily: 'Georgia, serif', fontSize: '14px', color: '#fff7e6',
-      backgroundColor: '#8a4a2acc', padding: { x: 8, y: 4 },
+    this.boton = this.scene.add.text(10, 40, '♥ Vecindad', {
+      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF',
+      backgroundColor: '#AC3232cc', padding: { x: 8, y: 4 },
     }).setScrollFactor(0).setDepth(9000).setInteractive({ useHandCursor: true });
     this.boton.on('pointerdown', () => this.alternar());
 
@@ -311,16 +311,16 @@ AJ.Afinidad = class {
     this.panel = this.scene.add.container(W / 2, H / 2).setScrollFactor(0).setDepth(11000).setVisible(false);
     const pw = 460, ph = 320;
     const fondo = this.scene.add.graphics();
-    fondo.fillStyle(0x2a1f12, 0.96); fondo.fillRoundedRect(-pw / 2, -ph / 2, pw, ph, 14);
-    fondo.lineStyle(3, 0xf3d9a0, 1); fondo.strokeRoundedRect(-pw / 2, -ph / 2, pw, ph, 14);
-    const titulo = this.scene.add.text(0, -ph / 2 + 18, 'CUADERNO · Vecinos', {
-      fontFamily: 'Georgia, serif', fontSize: '20px', color: '#f5d020', fontStyle: 'bold',
+    fondo.fillStyle(0x222034, 0.96); fondo.fillRoundedRect(-pw / 2, -ph / 2, pw, ph, 4);
+    fondo.lineStyle(3, 0xCBDBFC, 1); fondo.strokeRoundedRect(-pw / 2, -ph / 2, pw, ph, 4);
+    const titulo = this.scene.add.text(0, -ph / 2 + 18, 'CUADERNO: Vecindad', {
+      fontFamily: 'Saira Condensed', fontSize: '20px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
     this.lista = this.scene.add.text(-pw / 2 + 24, -ph / 2 + 56, '', {
-      fontFamily: 'monospace', fontSize: '15px', color: '#fff7e6', lineSpacing: 8,
+      fontFamily: 'monospace', fontSize: '15px', color: '#FFFFFF', lineSpacing: 8,
     });
-    const ayuda = this.scene.add.text(0, ph / 2 - 22, 'Hablá con los vecinos para hacerte amigo · (C para cerrar)', {
-      fontFamily: 'Georgia, serif', fontSize: '12px', color: '#cdbfa0',
+    const ayuda = this.scene.add.text(0, ph / 2 - 22, 'Hablá con la vecindad para sumar amistad (C para cerrar)', {
+      fontFamily: 'Chivo', fontSize: '12px', color: '#CBDBFC',
     }).setOrigin(0.5, 0.5);
     this.panel.add([fondo, titulo, this.lista, ayuda]);
   }
@@ -341,7 +341,7 @@ AJ.Afinidad = class {
   _refrescar() {
     if (!this.lista) return;
     const mgr = this.scene.npcManager;
-    if (!mgr) { this.lista.setText('(sin vecinos)'); return; }
+    if (!mgr) { this.lista.setText('(sin vecindad)'); return; }
     const lineas = mgr.npcs.map((n) => {
       const v = this.nivel(n.id);
       const nombre = (n.nombre + '').padEnd(20, ' ').slice(0, 20);

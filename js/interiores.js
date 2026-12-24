@@ -52,12 +52,12 @@ AJ.Interiores = (function () {
         { x: 6, y: 0, t: 'afiche' }, { x: 1, y: 4, t: 'planta' },
       ],
       objetos: [
-        { x: 9, y: 2, nombre: 'Archivo municipal', texto: 'Expedientes, sellos y café frío. Acá duerme la mitad de los proyectos del pueblo.' },
-        { x: 6, y: 0, nombre: 'Cartelera oficial', texto: '"Atención al vecino: lunes a viernes de 8 a 13." Y, abajo, un afiche de la Agencia medio tapado.' },
+        { x: 9, y: 2, nombre: 'Archivo municipal', texto: 'Expedientes, sellos y café frío. Acá duerme la mitad de los proyectos de la localidad.' },
+        { x: 6, y: 0, nombre: 'Cartelera oficial', texto: '"Atención al público: lunes a viernes de 8 a 13." Y, abajo, un afiche de la Agencia medio tapado.' },
       ],
       npcs: [
         { id: 'int_muni_sec', nombre: 'Secretario Quiroga', tex: 'npc_cura', x: 4, y: 3, dir: 'abajo',
-          saludo: ['La Intendenta está en una reunión, pero algo te destrabo.', 'Consejo de amigo: si la Agencia presenta todo por nota, sale el triple de rápido.'] },
+          saludo: ['La Intendenta está en una reunión, pero algo te destrabo.', 'Un consejo: si la Agencia presenta todo por nota, sale el triple de rápido.'] },
       ],
     },
     juventud: {
@@ -68,14 +68,14 @@ AJ.Interiores = (function () {
         { x: 1, y: 5, t: 'planta' }, { x: 6, y: 5, t: 'alfombra' },
       ],
       objetos: [
-        { x: 10, y: 2, nombre: 'Radio comunitaria', texto: 'Una consola medio destartalada pero al aire. Acá los pibes pasan música y avisan las actividades.' },
+        { x: 10, y: 2, nombre: 'Radio comunitaria', texto: 'Una consola medio destartalada pero al aire. Acá el grupo pasa música y avisa las actividades.' },
         { x: 6, y: 0, nombre: 'Mural de proyectos', texto: 'Fotos de la última jornada, un cronograma a mano y mil ideas pegadas con cinta. Esto está vivo.' },
       ],
       npcs: [
         { id: 'int_juv_pibe', nombre: 'Tomi (referente)', tex: 'npc_chacarero', x: 3, y: 4, dir: 'der',
           saludo: ['¡Llegó la Agencia! Tenemos mil ideas y cero presupuesto, como siempre.', 'Si conseguís el SUM para el finde, armamos un festival que se habla todo el año.'] },
         { id: 'int_juv_piba', nombre: 'Sofi (la del taller)', tex: 'npc_maestra', x: 9, y: 4, dir: 'izq',
-          saludo: ['Vení que te muestro lo que estamos haciendo en el taller.', 'Lo importante es que los pibes sientan que el lugar es de ellos.'] },
+          saludo: ['Vení que te muestro lo que estamos haciendo en el taller.', 'Lo importante es que el grupo sienta el lugar como propio.'] },
       ],
     },
     almacen: {
@@ -87,16 +87,16 @@ AJ.Interiores = (function () {
         { x: 11, y: 4, t: 'planta' },
       ],
       objetos: [
-        { x: 3, y: 2, nombre: 'Estantería de ramos generales', texto: 'Yerba, clavos, fideos, pilas y un poco de todo. Si no está acá, no está en el pueblo.' },
+        { x: 3, y: 2, nombre: 'Estantería de ramos generales', texto: 'Yerba, clavos, fideos, pilas y un poco de todo. Si no está acá, no está en la localidad.' },
         { x: 9, y: 2, nombre: 'Vitrina de fiambres', texto: 'Salame casero, queso de la zona y aceitunas. El olor te abre el apetito.' },
       ],
       npcs: [
         { id: 'int_alm_pedro', nombre: 'Don Pedro', tex: 'npc_almacenero', x: 6, y: 6, dir: 'arriba',
-          saludo: ['Pasá, agente. ¿Te fío hasta la cosecha o pagás al contado?', 'Acá me entero de todo: si querés saber qué necesita el pueblo, preguntame a mí.'] },
+          saludo: ['Pasá, agente. ¿Te fío hasta la cosecha o pagás al contado?', 'Acá me entero de todo: si querés saber qué necesita la localidad, preguntame a mí.'] },
       ],
     },
     iglesia: {
-      nombre: 'Iglesia del pueblo', piso: 'piso_baldosa', w: 11, h: 9,
+      nombre: 'Iglesia de la localidad', piso: 'piso_baldosa', w: 11, h: 9,
       muebles: [
         { x: 5, y: 1, t: 'mesa' }, // altar
         { x: 2, y: 3, t: 'silla' }, { x: 3, y: 3, t: 'silla' }, { x: 7, y: 3, t: 'silla' }, { x: 8, y: 3, t: 'silla' },
@@ -108,7 +108,7 @@ AJ.Interiores = (function () {
       ],
       npcs: [
         { id: 'int_igl_cura', nombre: 'El Padre Antonio', tex: 'npc_cura', x: 5, y: 2, dir: 'abajo',
-          saludo: ['La campana suena para todos, hijo.', 'El salón parroquial está disponible para los chicos cuando lo necesiten.'] },
+          saludo: ['La campana suena para toda la localidad.', 'El salón parroquial está disponible para la juventud cuando lo necesite.'] },
       ],
     },
     // Plantilla genérica de CASA (para casa1..4, chacras, ranchos).
@@ -119,12 +119,12 @@ AJ.Interiores = (function () {
         { x: 8, y: 2, t: 'estanteria' }, { x: 9, y: 5, t: 'planta' }, { x: 4, y: 6, t: 'alfombra' },
       ],
       objetos: [
-        { x: 8, y: 2, nombre: 'Repisa familiar', texto: 'Fotos viejas, un trofeo de bochas y la radio que nunca se apaga. Una casa de pueblo, nomás.' },
+        { x: 8, y: 2, nombre: 'Repisa familiar', texto: 'Fotos viejas, un trofeo de bochas y la radio que nunca se apaga. Una casa de localidad chica, nomás.' },
         { x: 5, y: 3, nombre: 'Mesa de la cocina', texto: 'El mantel a cuadros, el mate listo y una silla siempre de más por si cae alguien.' },
       ],
       npcs: [
         { id: 'int_casa_vecino', nombre: 'Una vecina', tex: 'npc_abuela', x: 5, y: 5, dir: 'arriba',
-          saludo: ['Pasá, agente, ¿unos mates? La pava recién hierve.', 'Qué bueno que la juventud tenga quien la represente, m\'hijo.'] },
+          saludo: ['Pasá, agente, ¿unos mates? La pava recién hierve.', 'Qué bueno que la juventud tenga quien la represente.'] },
       ],
     },
   };

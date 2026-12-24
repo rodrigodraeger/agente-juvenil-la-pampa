@@ -67,17 +67,17 @@ AJ.Accesibilidad = (function () {
     const fondo = scene.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0, 0).setInteractive();
     const pw = 460, ph = 320;
     const g = scene.add.graphics();
-    g.fillStyle(0x231a10, 0.99); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 14);
-    g.lineStyle(3, 0xf3d9a0, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 14);
+    g.fillStyle(0x231a10, 0.99); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.lineStyle(3, 0xCBDBFC, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     const titulo = scene.add.text(W / 2, (H - ph) / 2 + 16, 'ACCESIBILIDAD', {
-      fontFamily: 'Georgia, serif', fontSize: '22px', color: '#f5d020', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '22px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
     cont.add([fondo, g, titulo]);
 
     const filas = [];
     const mkFila = (y, etiqueta, valorFn, onClick) => {
       const t = scene.add.text(W / 2, y, '', {
-        fontFamily: 'monospace', fontSize: '17px', color: '#fff7e6',
+        fontFamily: 'Chivo', fontSize: '17px', color: '#FFFFFF',
         backgroundColor: '#00000000', padding: { x: 12, y: 8 },
       }).setOrigin(0.5).setInteractive({ useHandCursor: true });
       const pintar = () => t.setText(etiqueta + ':  ‹ ' + valorFn() + ' ›');
@@ -98,12 +98,12 @@ AJ.Accesibilidad = (function () {
 
     const ayuda = scene.add.text(W / 2, y0 + 130,
       'Tocá cada opción para cambiarla. Se guarda para todas tus partidas.', {
-        fontFamily: 'Georgia, serif', fontSize: '12px', color: '#cdbfa0', align: 'center',
+        fontFamily: 'Chivo', fontSize: '12px', color: '#CBDBFC', align: 'center',
         wordWrap: { width: pw - 40 },
       }).setOrigin(0.5, 0);
     const volver = scene.add.text(W / 2, (H + ph) / 2 - 28, '« Volver', {
-      fontFamily: 'Georgia, serif', fontSize: '18px', color: '#f3d9a0',
-      backgroundColor: '#5a3a1f', padding: { x: 14, y: 6 },
+      fontFamily: 'Chivo', fontSize: '18px', color: '#CBDBFC',
+      backgroundColor: '#3F3F74', padding: { x: 14, y: 6 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     volver.on('pointerdown', () => { if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} } _cerrarPanel(); });
     cont.add([ayuda, volver]);

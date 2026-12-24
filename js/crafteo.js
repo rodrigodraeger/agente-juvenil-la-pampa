@@ -18,16 +18,16 @@
 window.AJ = window.AJ || {};
 
 AJ.RECETAS = [
-  { id: 'mermelada', nombre: 'Mermelada casera', emoji: '🍯',
+  { id: 'mermelada', nombre: 'Mermelada casera',
     cuesta: { verdura: 3 }, da: { monedas: 30 }, logro: 'Manos a la masa' },
-  { id: 'fardo', nombre: 'Fardo de leña', emoji: '🪵',
-    cuesta: { lena: 4 }, da: { monedas: 20 }, logro: 'Hachero' },
-  { id: 'guiso', nombre: 'Guiso criollo', emoji: '🍲',
-    cuesta: { verdura: 2, lena: 2 }, da: { monedas: 15, item: 'guiso' }, logro: 'Cocinero del pueblo' },
-  { id: 'canasta', nombre: 'Canasta de la huerta', emoji: '🧺',
-    cuesta: { verdura: 5 }, da: { item: 'canasta' }, logro: 'Canastero solidario' },
-  { id: 'adorno', nombre: 'Adorno de caldén', emoji: '🎋',
-    cuesta: { lena: 3 }, da: { item: 'adorno' }, logro: 'Artesano del pueblo' },
+  { id: 'fardo', nombre: 'Fardo de leña',
+    cuesta: { lena: 4 }, da: { monedas: 20 }, logro: 'Hacha en mano' },
+  { id: 'guiso', nombre: 'Guiso criollo',
+    cuesta: { verdura: 2, lena: 2 }, da: { monedas: 15, item: 'guiso' }, logro: 'Cocina de la localidad' },
+  { id: 'canasta', nombre: 'Canasta de la huerta',
+    cuesta: { verdura: 5 }, da: { item: 'canasta' }, logro: 'Canasta solidaria' },
+  { id: 'adorno', nombre: 'Adorno de caldén',
+    cuesta: { lena: 3 }, da: { item: 'adorno' }, logro: 'Artesanía de la localidad' },
 ];
 
 AJ.Crafteo = class {
@@ -86,7 +86,7 @@ AJ.Crafteo = class {
       .setDepth(elegido.y * T + T);
     // Cartelito.
     this.scene.add.text(elegido.x * T + T / 2, elegido.y * T - 4, 'Mesa de oficios', {
-      fontFamily: 'monospace', fontSize: '11px', color: '#fff',
+      fontFamily: 'Chivo', fontSize: '11px', color: '#fff',
       backgroundColor: '#000a', padding: { x: 3, y: 1 },
     }).setOrigin(0.5, 1).setDepth(5000).setAlpha(0.85);
   }
@@ -126,7 +126,7 @@ AJ.Crafteo = class {
     }
     this.lenaPorDia[key] = dia;
     this._agregar('lena', 1);
-    this._flotante('+1 🪵 leña', tx, ty, '#c8a05a');
+    this._flotante('+1 leña', tx, ty, '#c8a05a');
     this._guardar();
     if (this.menuAbierto) this._refrescarMenu();
   }
@@ -135,8 +135,8 @@ AJ.Crafteo = class {
     try {
       const T = AJ.CONFIG.TILE;
       const t = this.scene.add.text(tx * T + T / 2, ty * T, txt, {
-        fontFamily: 'Georgia, serif', fontSize: '14px', color: color || '#fff',
-        stroke: '#2a1f12', strokeThickness: 3,
+        fontFamily: 'Chivo', fontSize: '14px', color: color || '#fff',
+        stroke: '#222034', strokeThickness: 3,
       }).setOrigin(0.5, 1).setDepth(9500);
       this.scene.tweens.add({ targets: t, y: t.y - 22, alpha: 0, duration: 900,
         onComplete: () => t.destroy() });
@@ -159,7 +159,7 @@ AJ.Crafteo = class {
     if (AJ.Sonido) { try { AJ.Sonido.craft(); } catch (e) {} }
     this._guardar();
     if (this.scene._actualizarHUD) this.scene._actualizarHUD();
-    this._avisoMenu('¡Hiciste ' + receta.emoji + ' ' + receta.nombre + '!');
+    this._avisoMenu('¡Hiciste ' + receta.nombre + '!');
     this._refrescarMenu();
     return true;
   }
@@ -170,13 +170,13 @@ AJ.Crafteo = class {
     this.menu = this.scene.add.container(W / 2, H / 2).setScrollFactor(0).setDepth(11000).setVisible(false);
     const pw = 520, ph = 360;
     const fondo = this.scene.add.graphics();
-    fondo.fillStyle(0x2a1f12, 0.97); fondo.fillRoundedRect(-pw / 2, -ph / 2, pw, ph, 14);
-    fondo.lineStyle(3, 0xf3d9a0, 1); fondo.strokeRoundedRect(-pw / 2, -ph / 2, pw, ph, 14);
+    fondo.fillStyle(0x222034, 0.97); fondo.fillRoundedRect(-pw / 2, -ph / 2, pw, ph, 4);
+    fondo.lineStyle(3, 0xCBDBFC, 1); fondo.strokeRoundedRect(-pw / 2, -ph / 2, pw, ph, 4);
     this.titulo = this.scene.add.text(0, -ph / 2 + 14, 'MESA DE OFICIOS', {
-      fontFamily: 'Georgia, serif', fontSize: '20px', color: '#f5d020', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '20px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
     this.stock = this.scene.add.text(0, -ph / 2 + 44, '', {
-      fontFamily: 'monospace', fontSize: '14px', color: '#cfe8a0',
+      fontFamily: 'Chivo', fontSize: '14px', color: '#cfe8a0',
     }).setOrigin(0.5, 0);
     this.menu.add([fondo, this.titulo, this.stock]);
 
@@ -185,10 +185,10 @@ AJ.Crafteo = class {
     AJ.RECETAS.forEach((rec, i) => {
       const y = -ph / 2 + 80 + i * 48;
       const fila = this.scene.add.text(-pw / 2 + 24, y, '', {
-        fontFamily: 'monospace', fontSize: '15px', color: '#fff7e6',
+        fontFamily: 'monospace', fontSize: '15px', color: '#FFFFFF',
         backgroundColor: '#00000000', padding: { x: 6, y: 6 }, fixedWidth: pw - 48,
       }).setInteractive({ useHandCursor: true });
-      fila.on('pointerover', () => { if (this._alcanza(rec.cuesta)) fila.setBackgroundColor('#5a3a1f'); });
+      fila.on('pointerover', () => { if (this._alcanza(rec.cuesta)) fila.setBackgroundColor('#3F3F74'); });
       fila.on('pointerout', () => fila.setBackgroundColor('#00000000'));
       fila.on('pointerdown', () => this.craftear(rec));
       this.menu.add(fila);
@@ -196,11 +196,11 @@ AJ.Crafteo = class {
     });
 
     this.aviso = this.scene.add.text(0, ph / 2 - 40, '', {
-      fontFamily: 'Georgia, serif', fontSize: '15px', color: '#f5d020',
+      fontFamily: 'Chivo', fontSize: '15px', color: '#CBDBFC',
     }).setOrigin(0.5, 0.5);
     this.cerrar = this.scene.add.text(0, ph / 2 - 16,
-      'Tecla 1–5 para hacer · (acción/Esc para cerrar)', {
-        fontFamily: 'Georgia, serif', fontSize: '12px', color: '#cdbfa0',
+      'Tecla 1 a 5 para hacer (acción o Esc para cerrar)', {
+        fontFamily: 'Chivo', fontSize: '12px', color: '#CBDBFC',
       }).setOrigin(0.5, 0.5);
     this.menu.add([this.aviso, this.cerrar]);
 
@@ -221,21 +221,21 @@ AJ.Crafteo = class {
 
   _refrescarMenu() {
     if (!this.stock) return;
-    this.stock.setText('🥕 verdura: ' + this._cant('verdura') + '    🪵 leña: ' + this._cant('lena') +
+    this.stock.setText('verdura: ' + this._cant('verdura') + '    leña: ' + this._cant('lena') +
       '    ¢ ' + (this.estado.inventario.monedas || 0));
     this.filas.forEach(({ fila, rec, tecla }) => {
       const puede = this._alcanza(rec.cuesta);
       const costo = Object.keys(rec.cuesta).map((k) => rec.cuesta[k] + ' ' + this._icono(k)).join(' + ');
       const premio = [];
       if (rec.da.monedas) premio.push('+' + rec.da.monedas + '¢');
-      if (rec.da.item) premio.push(rec.emoji);
-      fila.setText('[' + tecla + '] ' + rec.emoji + ' ' + rec.nombre.padEnd(20, ' ') +
-        '  ' + costo + '  → ' + premio.join(' '));
-      fila.setColor(puede ? '#fff7e6' : '#8a8276');
+      if (rec.da.item) premio.push(rec.da.item);
+      fila.setText('[' + tecla + '] ' + rec.nombre.padEnd(20, ' ') +
+        '  ' + costo + '  da ' + premio.join(' '));
+      fila.setColor(puede ? '#FFFFFF' : '#8a8276');
     });
   }
 
-  _icono(k) { return k === 'verdura' ? '🥕' : k === 'lena' ? '🪵' : k; }
+  _icono(k) { return k === 'lena' ? 'leña' : k; }
 
   _guardar() { try { AJ.Guardado.guardar(this.estado); } catch (e) {} }
 };

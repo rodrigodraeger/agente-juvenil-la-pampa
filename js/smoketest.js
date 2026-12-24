@@ -1100,6 +1100,52 @@ AJ.SmokeTest = (function () {
           return true;
         });
       }
+      // Modos: las tres duraciones recortan el mismo motor.
+      if (AJ.CONFIG.modos && AJ.Modo && AJ.Gestion.Temporadas && AJ.Gestion.Anio) {
+        check('Modos: corta = 3 findes sin recon ni año; media = 12 sin año; larga = año; sin modo = larga', () => {
+          const An = AJ.Gestion.Anio, E = AJ.Gestion.Estado, T = AJ.Gestion.Temporadas;
+          const nueva = (id) => AJ.Modo.iniciar(AJ.Guardado.estadoNuevo(), id);
+          const c = nueva('corta'), epc = E.actual(c); T.asegurar(epc);
+          if (epc.fase !== 'gestion' || epc.totalFindes !== 3) return 'corta: fase=' + epc.fase + ' findes=' + epc.totalFindes;
+          if (epc.onboarding.referenteSolo || epc.medidores.agencia < 3) return 'corta arranca sin Agencia';
+          if (An.activo(c)) return 'corta no debería correr el año';
+          T.avanzarFinde(c); T.avanzarFinde(c);
+          if (!T.avanzarFinde(c).cerrado) return 'corta no cierra al tercer finde';
+          const m = nueva('media'), epm = E.actual(m); T.asegurar(epm);
+          if (epm.fase !== 'recon' || epm.totalFindes !== T.FINDES_TEMPORADA || An.activo(m)) return 'media mal armada';
+          const l = nueva('larga');
+          if (!An.activo(l)) return 'larga sin año';
+          if (!An.activo(AJ.Guardado.estadoNuevo())) return 'un guardado sin modo debe jugar el año';
+          const esperado = [0, 0, 1, 1, 1, 1, 2, 3, 3, 3, 3, 0];
+          for (let mes = 0; mes < 12; mes++) {
+            if (AJ.Modo.temporadaDeHoy(new Date(2026, mes, 15)) !== esperado[mes]) return 'temporada del mes ' + mes;
+          }
+          return true;
+        });
+      }
+      // Encuesta Joven 2026: diagnóstico y actividades pedidas.
+      if (AJ.CONFIG.encuestaJoven && AJ.Gestion.Encuesta) {
+        check('Encuesta: leer suma Conocimiento una sola vez, da ventaja y cada pedido resuelve con medidores válidos', () => {
+          const Enc = AJ.Gestion.Encuesta, E = AJ.Gestion.Estado, D = AJ.Gestion.Datos;
+          if (!Enc.activo()) return 'Encuesta no activa';
+          if (D.PUEBLOS.some((p) => !Enc.POR_NIVEL[p.nivel])) return 'hay una localidad sin datos para su nivel';
+          const est = {}; E.asegurar(est, D.puebloInicial().id);
+          const ep = E.actual(est), antes = ep.medidores.conocimiento;
+          if (Enc.resolver(est, Enc.PEDIDOS[0].id).bonus !== 0) return 'ventaja sin haber leído';
+          const r1 = Enc.leer(est), tras = ep.medidores.conocimiento;
+          Enc.leer(est);
+          if (!r1.primera || tras <= antes || ep.medidores.conocimiento !== tras) return 'leer dos veces suma dos veces';
+          if (r1.lineas.length < 5) return 'diagnóstico corto';
+          for (const p of Enc.PEDIDOS) {
+            if (Object.keys(p.impactos).some((k) => !D.medidor(k))) return 'medidor inválido en ' + p.id;
+            const res = Enc.resolver(est, p.id);
+            if (res.bonus !== Enc.BONUS_LEIDA || !res.tirada) return 'pedido ' + p.id + ' no resolvió con ventaja';
+          }
+          ep.finde = Enc.PEDIDOS.length + 1;
+          if (Enc.pedidoDelFinde(ep).id !== Enc.PEDIDOS[0].id) return 'los pedidos no rotan';
+          return true;
+        });
+      }
       // N5: misiones por región (zonas productivas con su set de misiones/recursos).
       if (AJ.CONFIG.misionesPorRegion && AJ.Gestion.Regiones) {
         check('N5: misiones por región — 6 zonas válidas, region→zona, resuelve con dado', () => {

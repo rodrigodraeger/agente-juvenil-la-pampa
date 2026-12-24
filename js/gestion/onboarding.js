@@ -29,10 +29,10 @@ AJ.Gestion.Onboarding = (function () {
 
   // Canales de convocatoria (GDD §3.1).
   const CANALES = [
-    { id: 'bocaAboca', nombre: 'Boca a boca', nota: 'En pueblo chico, gana.' },
+    { id: 'bocaAboca', nombre: 'Boca a boca', nota: 'En localidad chica, gana.' },
     { id: 'afiches', nombre: 'Afiches', nota: 'Clásico; llega parejo.' },
     { id: 'radio', nombre: 'Radio local', nota: 'Fuerte en el interior.' },
-    { id: 'redes', nombre: 'Redes sociales', nota: 'Gana en pueblos grandes.' },
+    { id: 'redes', nombre: 'Redes sociales', nota: 'Gana en localidades grandes.' },
   ];
   // Cuántos candidatos aporta cada canal, por nivel de pueblo.
   // (En nivel 1 manda el boca a boca; en nivel 3–4, las redes/radio.)
@@ -47,7 +47,7 @@ AJ.Gestion.Onboarding = (function () {
   const ROLES = [
     { id: 'promo', nombre: 'Llegada a la promo' },
     { id: 'redes', nombre: 'Redes y comunicación' },
-    { id: 'club', nombre: 'Club / deporte' },
+    { id: 'club', nombre: 'Club y deporte' },
     { id: 'escuela', nombre: 'Puente con la escuela' },
     { id: 'cultura', nombre: 'Cultura y eventos' },
     { id: 'logistica', nombre: 'Logística y armado' },
@@ -58,7 +58,7 @@ AJ.Gestion.Onboarding = (function () {
     { id: 'masEspacios', nombre: 'Más espacios para juntarse', actividades: ['culturaTurismo', 'interesesAlternativos'] },
     { id: 'vozJoven', nombre: 'Que la voz joven se escuche', actividades: ['mediosComunicacion'] },
     { id: 'prevencion', nombre: 'Prevención y cuidado', actividades: ['capacitacionesPrevencion'] },
-    { id: 'laburoJoven', nombre: 'Laburo y emprender', actividades: ['feriaMercado'] },
+    { id: 'laburoJoven', nombre: 'Trabajo y emprender', actividades: ['feriaMercado'] },
     { id: 'integrar', nombre: 'Integrar a las comunidades', actividades: ['interesesAlternativos', 'culturaTurismo'] },
   ];
 
@@ -219,16 +219,16 @@ AJ.Gestion.OnboardingUI = (function () {
     const bSig = _el('button', 'creador-btn primario', 'Siguiente »'); bSig.type = 'button';
     pie.appendChild(bVolver); pie.appendChild(bSig);
 
-    function nivelTxt() { const nv = D.nivel(pueblo.nivel); return 'Nivel ' + pueblo.nivel + ' · ' + (nv ? nv.sistema : ''); }
+    function nivelTxt() { const nv = D.nivel(pueblo.nivel); return 'Nivel ' + pueblo.nivel + ', ' + (nv ? nv.sistema : ''); }
 
     function render() {
       cuerpo.innerHTML = '';
-      sub.textContent = pueblo.nombre + ' — ' + nivelTxt() + '   (paso ' + paso + ' de 4)';
+      sub.textContent = pueblo.nombre + '. ' + nivelTxt() + '   (paso ' + paso + ' de 4)';
       bVolver.textContent = paso === 1 ? 'Cancelar' : '« Atrás';
-      bSig.textContent = paso === 4 ? '¡Listo!' : 'Siguiente »';
+      bSig.textContent = paso === 4 ? 'Terminar' : 'Siguiente »';
 
       if (paso === 1) {
-        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '1. Convocatoria — que la localidad se entere'));
+        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '1. Convocatoria: que la localidad se entere'));
         const ef = L.EFECT[pueblo.nivel] || L.EFECT[1];
         L.CANALES.forEach((c) => {
           const fila = _el('label', 'gestion-check');
@@ -248,12 +248,12 @@ AJ.Gestion.OnboardingUI = (function () {
         const cbM = _el('input'); cbM.type = 'checkbox'; cbM.checked = sel.conMate;
         cbM.addEventListener('change', () => { sel.conMate = cbM.checked; });
         mate.appendChild(cbM);
-        mate.appendChild(_el('span', 'gestion-check-nom', 'Con mate 🧉 (el mate no puede faltar)'));
+        mate.appendChild(_el('span', 'gestion-check-nom', 'Con mate (el mate no puede faltar)'));
         cuerpo.appendChild(mate);
         const cand = _el('p', 'gestion-candidatos', ''); cand.id = 'gestion-cand'; cuerpo.appendChild(cand);
         actualizarCandidatos();
       } else if (paso === 2) {
-        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '2. Diagnóstico — qué pasa con los jóvenes'));
+        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '2. Diagnóstico: qué pasa con la juventud'));
         [['charla', 'Charla abierta', 'Más profunda: +Conocimiento y +Vínculo escolar.'],
          ['encuesta', 'Encuesta rápida', 'Más rápida: +Conocimiento (menos profundidad).']]
           .forEach(([val, nom, nota]) => {
@@ -265,7 +265,7 @@ AJ.Gestion.OnboardingUI = (function () {
           });
         cuerpo.appendChild(_el('p', 'gestion-hint', 'Vas a descubrir las comunidades de ' + pueblo.nombre + '.'));
       } else if (paso === 3) {
-        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '3. Objetivos — a dónde queremos llegar'));
+        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '3. Objetivos: a dónde queremos llegar'));
         cuerpo.appendChild(_el('label', null, 'Nombre de la Agencia (máx. 24):'));
         const inp = _el('input', 'creador-input'); inp.type = 'text'; inp.maxLength = 24;
         inp.value = sel.nombre; inp.placeholder = 'La Juntada, El Galpón, etc.';
@@ -285,15 +285,15 @@ AJ.Gestion.OnboardingUI = (function () {
           cuerpo.appendChild(fila);
         });
       } else if (paso === 4) {
-        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '4. Organización — cómo nos organizamos'));
+        cuerpo.appendChild(_el('p', 'gestion-paso-tit', '4. Organización: cómo nos organizamos'));
         const cap = Math.min(20, ep.onboarding.candidatos || 0);
         if (sel.nMiembros > cap) sel.nMiembros = cap;
-        cuerpo.appendChild(_el('p', 'gestion-hint', 'Tu convocatoria juntó ' + (ep.onboarding.candidatos || 0) + ' candidatos (tope ' + cap + ').'));
+        cuerpo.appendChild(_el('p', 'gestion-hint', 'Tu convocatoria juntó ' + (ep.onboarding.candidatos || 0) + ' postulaciones (tope ' + cap + ').'));
         const filaR = _el('div', 'gestion-rango');
         const rango = _el('input'); rango.type = 'range'; rango.min = 0; rango.max = String(cap); rango.value = String(sel.nMiembros);
         const lbl = _el('span', 'gestion-rango-val', '');
         function pintarN() {
-          lbl.textContent = sel.nMiembros + (sel.nMiembros < 3 ? ' → Referente solo (todo cuesta el doble)' : ' miembros → Agencia');
+          lbl.textContent = sel.nMiembros + (sel.nMiembros < 3 ? ': Referente sin equipo (todo cuesta el doble)' : ' integrantes: Agencia');
           lbl.className = 'gestion-rango-val' + (sel.nMiembros < 3 ? ' solo' : '');
         }
         rango.addEventListener('input', () => { sel.nMiembros = parseInt(rango.value, 10) || 0; pintarN(); });
@@ -319,7 +319,7 @@ AJ.Gestion.OnboardingUI = (function () {
       const ef = L.EFECT[pueblo.nivel] || L.EFECT[1];
       let n = 0; sel.canales.forEach((c) => { n += (ef[c] || 0); });
       const el = document.getElementById('gestion-cand');
-      if (el) el.textContent = 'Candidatos estimados: ' + n + (n < 3 ? '  (cuidado: pocos para armar Agencia)' : '');
+      if (el) el.textContent = 'Postulaciones estimadas: ' + n + (n < 3 ? '  (cuidado: pocas para armar Agencia)' : '');
     }
 
     function avanzar() {

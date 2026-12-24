@@ -20,29 +20,29 @@ window.AJ = window.AJ || {};
 AJ.MISIONES = [
   {
     id: 'bienvenida',
-    titulo: 'Bienvenida al pueblo',
+    titulo: 'Bienvenida a la localidad',
     npcInicio: 'maestra',
     objetivoNpc: 'intendenta',
     npcFin: 'maestra',
     pista: 'Presentate ante la Intendenta Beba en la Municipalidad.',
     dialogoOferta: [
       '¡Por fin llegás, Agente! Te estábamos esperando en la Casa de la Juventud.',
-      'Tu trabajo es simple y enorme: dar una mano al pueblo.',
+      'Tu trabajo es simple y enorme: dar una mano a la localidad.',
       'Andá a presentarte ante la Intendenta Beba, en la Municipalidad.',
     ],
     dialogoObjetivo: [
-      'Así que vos sos el nuevo Agente Juvenil. ¡Bienvenido!',
+      'Así que vos llegás como Agente Juvenil. ¡Te doy la bienvenida!',
       'Decile a la Maestra Rosa que cuente conmigo para todo.',
     ],
     dialogoFin: [
-      '¿Viste que la Beba es un sol? Ya sos parte del pueblo.',
-      'Tomá unas monedas para los mates. ¡A laburar con ganas!',
+      '¿Viste que la Beba es un sol? Ya sos parte de la localidad.',
+      'Tomá unas monedas para los mates. ¡A trabajar con ganas!',
     ],
     recompensa: { monedas: 10, logro: 'Agente jurado' },
   },
   {
     id: 'plaza',
-    titulo: 'La plaza de todos',
+    titulo: 'La plaza compartida',
     npcInicio: 'intendenta',
     objetivoNpc: 'almacenero',
     npcFin: 'intendenta',
@@ -57,7 +57,7 @@ AJ.MISIONES = [
     ],
     dialogoFin: [
       '¡Bárbaro! Con esas bolsas dejamos la plaza impecable.',
-      'El monumento a los pioneros vuelve a lucir. ¡Gracias, Agente!',
+      'El monumento vuelve a lucir. ¡Gracias, Agente!',
     ],
     recompensa: { monedas: 15, logro: 'Plaza limpia' },
   },
@@ -67,21 +67,21 @@ AJ.MISIONES = [
     npcInicio: 'cura',
     objetivoNpc: 'abuela',
     npcFin: 'cura',
-    pista: 'Pedile a Doña Elsa que cuente la historia del pueblo para el acto.',
+    pista: 'Pedile a Doña Elsa que cuente la historia de la localidad para el acto.',
     dialogoOferta: [
-      'Hijo, preparamos el acto patrio en la iglesia.',
-      'Falta quien cuente cómo se fundó el pueblo. Doña Elsa lo sabe todo.',
+      'Agente, preparamos el acto patrio en la iglesia.',
+      'Falta quien cuente cómo se fundó la localidad. Doña Elsa lo sabe todo.',
       'Andá a la plaza y pedile a la Doña que nos comparta su memoria.',
     ],
     dialogoObjetivo: [
-      '¿La historia del pueblo? Uy, me encanta que me pregunten.',
+      '¿La historia de la localidad? Uy, me encanta que me pregunten.',
       'Decile al Padre Antonio que cuente conmigo para el acto.',
     ],
     dialogoFin: [
-      'Con Doña Elsa, el acto va a emocionar a todos.',
-      'Gracias, Agente. La memoria del pueblo está en buenas manos.',
+      'Con Doña Elsa, el acto va a emocionar a todo el mundo.',
+      'Gracias, Agente. La memoria de la localidad está en buenas manos.',
     ],
-    recompensa: { monedas: 15, logro: 'Guardián de la memoria' },
+    recompensa: { monedas: 15, logro: 'Custodia de la memoria' },
   },
   {
     id: 'aguada',
@@ -92,37 +92,37 @@ AJ.MISIONES = [
     pista: 'Pedile a la Maestra Rosa una charla escolar sobre el agua.',
     dialogoOferta: [
       'Agente, la aguada es la vida del campo y la están descuidando.',
-      'Si los chicos aprenden a cuidarla, cambia todo.',
+      'Si en la escuela aprenden a cuidarla, cambia todo.',
       'Pedile a la Maestra Rosa que dé una charla en la escuela.',
     ],
     dialogoObjetivo: [
-      '¿Una charla sobre el agua? ¡Justo lo que el pueblo necesita!',
+      '¿Una charla sobre el agua? ¡Justo lo que la localidad necesita!',
       'Decile al Tano que el martes la damos junto a la aguada.',
     ],
     dialogoFin: [
-      '¡Esa es la actitud! Con los pibes concientizados, la aguada se salva.',
-      'Sos un fenómeno, Agente. La tierra te lo agradece.',
+      '¡Esa es la actitud! Con la escuela concientizada, la aguada se salva.',
+      'Qué bien trabajás, Agente. La tierra te lo agradece.',
     ],
-    recompensa: { monedas: 20, logro: 'Defensor de la aguada' },
+    recompensa: { monedas: 20, logro: 'En defensa de la aguada' },
   },
   {
     id: 'fiesta',
-    titulo: 'La fiesta del pueblo',
+    titulo: 'La fiesta de la localidad',
     npcInicio: 'intendenta',
     objetivoNpc: 'abuela',
     npcFin: 'intendenta',
-    pista: 'Invitá a Doña Elsa a la gran fiesta del pueblo.',
+    pista: 'Invitá a Doña Elsa a la gran fiesta de la localidad.',
     dialogoOferta: [
-      'Agente, llegó la hora: organizamos la gran fiesta del pueblo.',
+      'Agente, llegó la hora: organizamos la gran fiesta de la localidad.',
       'Quiero que Doña Elsa sea la madrina de honor. Andá a invitarla.',
     ],
     dialogoObjetivo: [
-      '¿Madrina de la fiesta? ¡Qué emoción, m\'hijo! Ahí voy a estar.',
+      '¿Madrina de la fiesta? ¡Qué emoción! Ahí voy a estar.',
       'Decile a la Beba que llevo las tortas fritas.',
     ],
     dialogoFin: [
       '¡Todo listo para la fiesta! Lo lograste, Agente.',
-      'El pueblo entero te lo agradece. ¡Sos un orgullo!',
+      'Toda la localidad te lo agradece. ¡Sos un orgullo!',
     ],
     recompensa: { monedas: 30, logro: 'Alma de la fiesta' },
   },
@@ -145,14 +145,14 @@ AJ.MISIONES_COLONIA = [
       'Don Ramón el Puestero siempre tiene madera de sobra. ¿Le pedís unos tablones?',
     ],
     dialogoObjetivo: [
-      '¿Tablones para la escuela? Para los chicos, lo que haga falta.',
+      '¿Tablones para la escuela? Para la escuela, lo que haga falta.',
       'Decile a la Seño Marta que mañana se los acerco con el sulky.',
     ],
     dialogoFin: [
-      '¡Gracias, Agente! Con ese techo los chicos estudian secos.',
+      '¡Gracias, Agente! Con ese techo se estudia en seco.',
       'Acá en la Colonia la escuela es sagrada.',
     ],
-    recompensa: { monedas: 15, logro: 'Amigo de la escuelita' },
+    recompensa: { monedas: 15, logro: 'Amistad con la escuelita' },
   },
   {
     id: 'col_aguada',
@@ -167,14 +167,14 @@ AJ.MISIONES_COLONIA = [
       'Doña Anunciación conoce cada secreto del agua. Que nos dé una mano.',
     ],
     dialogoObjetivo: [
-      '¿Cuidar el agua? Hace 50 años que se lo digo a todos, m\'hijo.',
+      '¿Cuidar el agua? Hace 50 años que se lo digo a todo el mundo.',
       'Contale al Colorado que el sábado junto a las mujeres en el molino.',
     ],
     dialogoFin: [
       '¡Bárbaro! Con Doña Anunciación al frente, el agua está cuidada.',
       'La Colonia te lo agradece, Agente.',
     ],
-    recompensa: { monedas: 20, logro: 'Cuidador del molino' },
+    recompensa: { monedas: 20, logro: 'Cuidado del molino' },
   },
 ];
 
@@ -211,14 +211,14 @@ AJ.MISIONES_D2 = [
       'Estaría lindo que el Padre Antonio venga a bendecir el cuartel. ¿Lo invitás?',
     ],
     dialogoObjetivo: [
-      '¿Bendecir a los bomberos? Con todo gusto, hijo, que arriesgan el cuero por todos.',
+      '¿Bendecir el cuartel? Con todo gusto, que ahí arriesgan el cuero por la localidad.',
       'Decile al Lucho que llevo el agua bendita y unas facturas.',
     ],
     dialogoFin: [
       '¡El Padre dijo que sí! El sábado va a estar lleno de gente.',
-      'El pueblo va a dormir más tranquilo. Sos un grande, Agente.',
+      'La localidad va a dormir más tranquila. Qué bien lo tuyo, Agente.',
     ],
-    recompensa: { monedas: 20, logro: 'Padrino del cuartel' },
+    recompensa: { monedas: 20, logro: 'Apoyo del cuartel' },
   },
   {
     id: 'col_colmenas', pueblo: 2, titulo: 'Miel para la Colonia',
@@ -236,14 +236,14 @@ AJ.MISIONES_D2 = [
       '¡Gracias, Agente! Con el cerco las abejas trabajan tranquilas.',
       'Pasá cuando quieras, que te guardo un frasco de la primera miel.',
     ],
-    recompensa: { monedas: 15, logro: 'Amigo de las abejas' },
+    recompensa: { monedas: 15, logro: 'Amistad con las abejas' },
   },
   {
     id: 'col_boliche', pueblo: 2, titulo: 'El boliche de ramos generales',
     npcInicio: 'almacenera_rural', objetivoNpc: 'puestero', npcFin: 'almacenera_rural',
     pista: 'Pedile a Don Ramón que arrime la carga al boliche con el sulky.',
     dialogoOferta: [
-      'Querido, me llegó la mercadería a la estación y no tengo cómo traerla.',
+      'Agente, me llegó la mercadería a la estación y no tengo cómo traerla.',
       'Don Ramón el Puestero anda con el sulky liviano. ¿Le pedís que me dé una mano?',
     ],
     dialogoObjetivo: [
@@ -339,7 +339,7 @@ AJ.Misiones = class {
 
   _nombreDe(id) {
     const n = this.scene.npcManager && this.scene.npcManager.porId(id);
-    return n ? n.nombre : 'alguien del pueblo';
+    return n ? n.nombre : 'alguien de la localidad';
   }
 
   _mostrar(dialogo, npc, lineas, alCerrar) {
@@ -417,8 +417,8 @@ AJ.Misiones = class {
     const W = this.scene.scale.width;
     // y=62: deja lugar arriba-derecha para el botón de mute (P2).
     this.hud = this.scene.add.text(W - 12, 62, '', {
-      fontFamily: 'Georgia, serif', fontSize: '14px', color: '#fff7e6',
-      backgroundColor: '#2a1f12cc', padding: { x: 8, y: 6 },
+      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF',
+      backgroundColor: '#222034cc', padding: { x: 8, y: 6 },
       align: 'right', wordWrap: { width: 280 },
     }).setOrigin(1, 0).setScrollFactor(0).setDepth(9000);
   }

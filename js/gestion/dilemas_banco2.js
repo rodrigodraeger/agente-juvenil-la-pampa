@@ -22,7 +22,7 @@ window.AJ = window.AJ || {};
       situacion: 'Un evento grande es en dos días y el equipo está fundido. ¿Los exprimís o bajás la vara?',
       opciones: [
         { id: 'a', texto: 'Que metan toda la garra, sí o sí.', impactos: { confianza: 6, agencia: -2 },
-          reaccion: 'Sale el evento, pero dos pibes te avisan que se toman el palo.' },
+          reaccion: 'Sale el evento, pero dos integrantes te avisan que se van.' },
         { id: 'b', texto: 'Bajás expectativas: algo más chico, pero cuidás al equipo.', impactos: { agencia: 1, confianza: -4 },
           reaccion: 'El evento es modesto; el equipo te lo agradece y se queda.' },
         { id: 'c', texto: 'Repartís tareas y pedís una mano a la comunidad.', impactos: { agencia: 1, conocimiento: 3, confianza: -2 },
@@ -34,9 +34,9 @@ window.AJ = window.AJ || {};
       situacion: 'Un logro de la agencia sale en la radio. ¿Quién da la nota?',
       opciones: [
         { id: 'a', texto: 'Hablás vos, sos la cara visible.', impactos: { confianza: 5, agencia: -2 },
-          reaccion: 'Quedás bien parado; los pibes sienten que les corriste el momento.' },
-        { id: 'b', texto: 'Que hable un pibe del equipo.', impactos: { agencia: 2, confianza: -2 },
-          reaccion: 'El pibe se prende fuego de orgullo; vos quedás un escalón atrás.' },
+          reaccion: 'Quedás bien; el grupo siente que le corriste el momento.' },
+        { id: 'b', texto: 'Que hable alguien del equipo.', impactos: { agencia: 2, confianza: -2 },
+          reaccion: 'Habla con un orgullo enorme; vos quedás un escalón atrás.' },
         { id: 'c', texto: 'Nota coral, todos juntos.', impactos: { agencia: 1, vinculoEscolar: 2, confianza: -1 },
           reaccion: 'Sale desprolijo pero auténtico; nadie se queja.' },
       ],
@@ -47,7 +47,7 @@ window.AJ = window.AJ || {};
       opciones: [
         { id: 'a', texto: 'Aceptás sus condiciones con tal de tener el espacio.', impactos: { confianza: 4, conviccion: -5 },
           reaccion: 'Tenés cancha, pero bailás al ritmo del encargado.' },
-        { id: 'b', texto: 'Le decís que o es de los pibes o no es.', impactos: { conviccion: 6, confianza: -6 },
+        { id: 'b', texto: 'Le decís que o es del grupo o no es.', impactos: { conviccion: 6, confianza: -6 },
           reaccion: 'Te quedás sin cancha esta vez, pero sentaste una postura.' },
         { id: 'c', texto: 'Negociás un reglamento de uso compartido.', impactos: { confianza: 3, conocimiento: 3, conviccion: -1 },
           reaccion: 'Cuesta redactarlo y ceder algo, pero queda claro para todos.' },
@@ -55,7 +55,7 @@ window.AJ = window.AJ || {};
     },
     {
       id: 'eco_changa_o_proyecto', problematica: 'economia', fuente: 'generico',
-      situacion: 'Hay plata para UNA cosa: changas rápidas para varios pibes, o un proyecto más grande para pocos.',
+      situacion: 'Hay plata para UNA cosa: changas rápidas para mucha gente, o un proyecto más grande para poca.',
       opciones: [
         { id: 'a', texto: 'Changas para muchos, ya.', impactos: { confianza: 5, conocimiento: -3 },
           reaccion: 'Muchos se llevan algo; nada queda en pie para el mes que viene.' },
@@ -67,13 +67,13 @@ window.AJ = window.AJ || {};
     },
     {
       id: 'con_parajes', problematica: 'conectividad', fuente: 'generico',
-      situacion: 'Los pibes de los parajes vecinos quedan afuera de todo. Llegar cuesta plata y tiempo.',
+      situacion: 'La juventud de los parajes vecinos queda afuera de todo. Llegar cuesta plata y tiempo.',
       opciones: [
         { id: 'a', texto: 'Bancás la logística y los incluís.', impactos: { confianza: -7, vinculoEscolar: 5, conocimiento: 4 },
           reaccion: 'Los parajes te adoran; la caja sufre.' },
-        { id: 'b', texto: 'Hacés todo en el pueblo y que vengan ellos.', impactos: { confianza: 4, conocimiento: -4 },
+        { id: 'b', texto: 'Hacés todo en la localidad y que vengan.', impactos: { confianza: 4, conocimiento: -4 },
           reaccion: 'Más fácil para vos, pero los de afuera se sienten de segunda.' },
-        { id: 'c', texto: 'Armás una movida rotativa con el pueblo vecino.', impactos: { conocimiento: 5, confianza: -2, agencia: 1 },
+        { id: 'c', texto: 'Armás una movida rotativa con la localidad vecina.', impactos: { conocimiento: 5, confianza: -2, agencia: 1 },
           reaccion: 'Cooperación regional: cuesta coordinar, pero llega más lejos.' },
       ],
     },
@@ -81,10 +81,10 @@ window.AJ = window.AJ || {};
       id: 'poder_intendente_acto', problematica: 'intendente', fuente: 'poder',
       situacion: 'El intendente quiere que la juventud llene el palco en un acto oficial que no tiene nada que ver con ustedes.',
       opciones: [
-        { id: 'a', texto: 'Llevás a los pibes al acto para quedar bien.', impactos: { confianza: 8, conviccion: -9 },
-          reaccion: 'El intendente sonríe; los pibes preguntan qué hacían ahí.' },
+        { id: 'a', texto: 'Llevás al grupo al acto para quedar bien.', impactos: { confianza: 8, conviccion: -9 },
+          reaccion: 'El intendente sonríe; el grupo pregunta qué hacía ahí.' },
         { id: 'b', texto: 'Decís que no, que no son relleno de actos.', impactos: { conviccion: 8, confianza: -7 },
-          reaccion: 'Se ofende; los pibes te bancan la postura.' },
+          reaccion: 'Se ofende; el grupo apoya tu postura.' },
         { id: 'c', texto: 'Ofrecés una participación real, no de relleno.', impactos: { confianza: 3, conviccion: 2, conocimiento: -2 },
           reaccion: 'Negociás un espacio propio dentro del acto; te come tiempo armarlo.' },
       ],
@@ -98,18 +98,18 @@ window.AJ = window.AJ || {};
         { id: 'b', texto: 'Te corrés: la juventud no es ariete de nadie.', impactos: { conviccion: 9, confianza: -6 },
           reaccion: 'Quedás limpio; perdés un apoyo cómodo.' },
         { id: 'c', texto: 'Le ofrecés una agenda propia, sin grietas.', impactos: { conviccion: 3, confianza: -3, conocimiento: 2 },
-          reaccion: 'Lo dejás con cara rara y sin su favor, pero la agencia sigue siendo de los pibes.' },
+          reaccion: 'Lo dejás con cara rara y sin su favor, pero la agencia sigue siendo del grupo.' },
       ],
     },
     {
       id: 'provincia_capacitacion', problematica: 'provincia', fuente: 'poder',
-      situacion: 'Provincia ofrece una capacitación piola, pero es en la capital y a contraturno escolar.',
+      situacion: 'Provincia ofrece una buena capacitación, pero es en la capital y a contraturno escolar.',
       opciones: [
-        { id: 'a', texto: 'Mandás a los pibes aunque pierdan clases.', impactos: { conocimiento: 6, vinculoEscolar: -7 },
+        { id: 'a', texto: 'Mandás al grupo aunque pierda clases.', impactos: { conocimiento: 6, vinculoEscolar: -7 },
           reaccion: 'Vuelven con herramientas; la escuela te mira feo.' },
         { id: 'b', texto: 'La rechazás para no chocar con la escuela.', impactos: { vinculoEscolar: 5, conocimiento: -3 },
           reaccion: 'La directora te lo agradece; te perdés la formación.' },
-        { id: 'c', texto: 'Negociás que sea sábado o que la traigan al pueblo.', impactos: { conocimiento: 4, vinculoEscolar: 3, confianza: -2 },
+        { id: 'c', texto: 'Negociás que sea sábado o que la traigan a la localidad.', impactos: { conocimiento: 4, vinculoEscolar: 3, confianza: -2 },
           reaccion: 'Cuesta gestionarlo, pero sale sin romper nada.', requiereTirada: true, dificultad: 12 },
       ],
     },
@@ -151,7 +151,7 @@ window.AJ = window.AJ || {};
     },
     {
       id: 'eco_emprendedor_solo', problematica: 'economia', fuente: 'generico',
-      situacion: 'Un pibe la rompe con su emprendimiento y quiere ayuda, pero atenderlo a él te come el tiempo de todos.',
+      situacion: 'A alguien del grupo le va muy bien con su emprendimiento y quiere ayuda, pero atender ese pedido te come el tiempo del resto.',
       opciones: [
         { id: 'a', texto: 'Le das bola full a él, que tiene potencial.', impactos: { confianza: 4, agencia: -2 },
           reaccion: 'Despega, pero el resto del equipo se siente relegado.' },

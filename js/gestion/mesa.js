@@ -27,19 +27,19 @@ AJ.Gestion.Mesa = (function () {
 
   // Arranque narrativo (viaje → Mesa → vuelta). Genérico/reskinable.
   const INTRO = [
-    { titulo: 'En viaje', texto: 'Arrancás temprano. La ruta es larga y derecha; el mate se enfría en la mano. Vas a la Mesa Provincial de Agentes Juveniles: cada tanto, los referentes de todas las localidades se juntan a poner en común lo que funciona.' },
-    { titulo: 'La Mesa', texto: 'Llegás. Hay agentes de pueblos que ni sabías que existían: del monte, del oeste seco, de las colonias del este. Cada uno trae su lío y su hallazgo. Caés en algo simple: no estás solo/a en esto.' },
-    { titulo: 'Caja de herramientas', texto: 'Te llevás cinco líneas de trabajo probadas (cultura, ferias, medios, prevención, intereses alternativos), ideas que en otros pueblos prendieron, y una sola cosa fija en la cabeza: que las juventudes que el Estado no ve, se vean.' },
+    { titulo: 'En viaje', texto: 'Arrancás temprano. La ruta es larga y derecha; el mate se enfría en la mano. Vas a la Mesa Provincial de Agentes Juveniles: cada tanto, referentes de todas las localidades se juntan a poner en común lo que funciona.' },
+    { titulo: 'La Mesa', texto: 'Llegás. Hay agentes de localidades que ni sabías que existían: del monte, del oeste seco, de las colonias del este. Cada agente trae su lío y su hallazgo. Caés en algo simple: en esto hay más gente con vos.' },
+    { titulo: 'Caja de herramientas', texto: 'Te llevás cinco líneas de trabajo probadas (cultura, ferias, medios, prevención, intereses alternativos), ideas que en otras localidades prendieron, y una sola cosa fija en la cabeza: que las juventudes que el Estado no ve, se vean.' },
     { titulo: 'Contactos y respaldo', texto: 'Anotás teléfonos, te ofrecen una mano para destrabar permisos y algo de respaldo provincial para cuando el intendente apriete. La Mesa te queda como "piso de arriba": volvés cuando lo necesites.' },
-    { titulo: 'De vuelta', texto: 'Volvés a tu localidad con la valija llena de ideas y un puñado de contactos. Tu pueblo todavía no sabe quién sos: eso se gana caminando. Empieza tu gestión.' },
+    { titulo: 'De vuelta', texto: 'Volvés a tu localidad con la valija llena de ideas y un puñado de contactos. Tu localidad todavía no sabe quién sos: eso se gana caminando. Empieza tu gestión.' },
   ];
 
   // Vista del lugar VISITABLE (cuando volvés a la Mesa).
   const HUB = {
-    intro: 'La Mesa Provincial — tu "mundo de arriba". Acá está el respaldo de la provincia: lo que te llevaste y lo que podés pedir.',
+    intro: 'La Mesa Provincial, tu "mundo de arriba". Acá está el respaldo de la provincia: lo que te llevaste y lo que podés pedir.',
     secciones: [
       { titulo: 'Líneas de trabajo', texto: 'Las cinco líneas siguen disponibles para tus actividades: cultura y turismo joven, ferias y mercado, medios y comunicación, capacitaciones y prevención, intereses alternativos.' },
-      { titulo: 'Caja de herramientas', texto: 'Ideas que prendieron en otros pueblos, encuestas, formatos de evento. Todo reskinable a lo tuyo, sin copiar y pegar.' },
+      { titulo: 'Caja de herramientas', texto: 'Ideas que prendieron en otras localidades, encuestas, formatos de evento. Todo adaptable a lo tuyo, sin copiar y pegar.' },
       { titulo: 'Contactos y respaldo', texto: 'Agentes de otras localidades y la espalda provincial para destrabar lo que el municipio traba. Volvé entre temporadas para recargar.' },
     ],
   };
@@ -78,12 +78,12 @@ AJ.Gestion.MesaUI = (function () {
     function pintar() {
       panel.innerHTML = '';
       const b = beats[i] || { titulo: 'Mesa', texto: '' };
-      panel.appendChild(_el('p', 'gestion-sub', 'Mesa Provincial  ·  ' + (i + 1) + '/' + beats.length));
+      panel.appendChild(_el('p', 'gestion-sub', 'Mesa Provincial, ' + (i + 1) + '/' + beats.length));
       panel.appendChild(_el('h2', null, b.titulo));
       panel.appendChild(_el('p', 'gestion-situacion', b.texto));
       const pie = _el('div', 'creador-fila acciones'); panel.appendChild(pie);
       const ultimo = (i >= beats.length - 1);
-      const b1 = _el('button', 'creador-btn primario', ultimo ? 'Llegar al pueblo »' : 'Seguir »'); b1.type = 'button';
+      const b1 = _el('button', 'creador-btn primario', ultimo ? 'Llegar a la localidad »' : 'Seguir »'); b1.type = 'button';
       b1.addEventListener('click', () => {
         if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} }
         if (ultimo) {
@@ -113,7 +113,7 @@ AJ.Gestion.MesaUI = (function () {
       cuerpo.appendChild(card);
     });
     const pie = _el('div', 'creador-fila acciones'); panel.appendChild(pie);
-    const bVolver = _el('button', 'creador-btn primario', 'Volver al pueblo'); bVolver.type = 'button';
+    const bVolver = _el('button', 'creador-btn primario', 'Volver a la localidad'); bVolver.type = 'button';
     bVolver.addEventListener('click', () => {
       if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} }
       cerrar();

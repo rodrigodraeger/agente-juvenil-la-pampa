@@ -29,33 +29,33 @@ AJ.VidaPrevia = (function () {
   // Cada opción suma un poco a 1-2 medidores. Sin opción "mala": cada combo
   // es otra partida. Los ids de medidor son los de AJ.Gestion.Datos.MEDIDORES.
   const CRIANZA = {
-    id: 'crianza', titulo: 'Tu infancia', icono: '🏡',
+    id: 'crianza', titulo: 'Tu infancia',
     pregunta: '¿Dónde te criaste?',
     opciones: [
-      { id: 'pueblochico', label: 'En un pueblo chico', desc: 'Donde todos se conocen y la palabra vale.', impactos: { vinculoEscolar: 10, conocimiento: 8 } },
+      { id: 'pueblochico', label: 'En una localidad chica', desc: 'Donde todo el mundo se conoce y la palabra vale.', impactos: { vinculoEscolar: 10, conocimiento: 8 } },
       { id: 'ciudad', label: 'En la ciudad', desc: 'Colectivos, cola en todos lados, mil estímulos.', impactos: { carisma: 10, confianza: 6 } },
       { id: 'campo', label: 'En el campo', desc: 'Lejos de todo; aprendiste a aguantar y a resolver.', impactos: { conviccion: 10, confianza: 6 } },
     ],
   };
   const ADOLESCENCIA = {
-    id: 'adolescencia', titulo: 'Tu adolescencia', icono: '🎒',
+    id: 'adolescencia', titulo: 'Tu adolescencia',
     pregunta: '¿Qué hacías de adolescente?',
     opciones: [
       { id: 'deporte', label: 'Deporte en el club', desc: 'Entrenamientos, equipo, tercer tiempo.', impactos: { agencia: 3, confianza: 8 } },
-      { id: 'estudio', label: 'A los libros', desc: 'Abanderada/o, olimpíadas, siempre estudiando.', impactos: { conocimiento: 12, vinculoEscolar: 6 } },
-      { id: 'militancia', label: 'Centro de estudiantes', desc: 'Asambleas, reclamos, organizar a los pibes.', impactos: { conviccion: 10, agencia: 3 } },
-      { id: 'laburo', label: 'Laburando desde pibe/a', desc: 'Changas, el negocio familiar, la calle.', impactos: { confianza: 10, carisma: 6 } },
+      { id: 'estudio', label: 'A los libros', desc: 'La bandera, olimpíadas, siempre estudiando.', impactos: { conocimiento: 12, vinculoEscolar: 6 } },
+      { id: 'militancia', label: 'Centro de estudiantes', desc: 'Asambleas, reclamos, organizar al curso.', impactos: { conviccion: 10, agencia: 3 } },
+      { id: 'laburo', label: 'Trabajando desde temprano', desc: 'Changas, el negocio familiar, la calle.', impactos: { confianza: 10, carisma: 6 } },
       { id: 'arte', label: 'Arte y música', desc: 'La banda, el taller, la murga, los escenarios.', impactos: { carisma: 12, conocimiento: 5 } },
     ],
   };
   const FORTALEZA = {
-    id: 'fortaleza', titulo: 'Tu fuerte', icono: '⭐',
+    id: 'fortaleza', titulo: 'Tu fuerte',
     pregunta: '¿Cuál es tu mayor fortaleza?',
     opciones: [
       { id: 'escuchar', label: 'Sabés escuchar', desc: 'La gente te cuenta cosas que no le cuenta a nadie.', impactos: { conocimiento: 8, vinculoEscolar: 8 } },
-      { id: 'plantarte', label: 'Te plantás', desc: 'No aflojás cuando hay que bancar una postura.', impactos: { conviccion: 10, confianza: 6 } },
-      { id: 'caerbien', label: 'Caés bien a todos', desc: 'Donde entrás, en cinco minutos sos de la casa.', impactos: { carisma: 10, agencia: 2 } },
-      { id: 'resolver', label: 'Resolvés quilombos', desc: 'Donde otros ven un lío, vos ves el cómo.', impactos: { confianza: 8, conocimiento: 8 } },
+      { id: 'plantarte', label: 'Te plantás', desc: 'No aflojás cuando hay que sostener una postura.', impactos: { conviccion: 10, confianza: 6 } },
+      { id: 'caerbien', label: 'Caés bien en todos lados', desc: 'Donde entrás, en cinco minutos sos de la casa.', impactos: { carisma: 10, agencia: 2 } },
+      { id: 'resolver', label: 'Resolvés líos', desc: 'Donde el resto ve un problema, vos ves el cómo.', impactos: { confianza: 8, conocimiento: 8 } },
     ],
   };
 
@@ -65,7 +65,7 @@ AJ.VidaPrevia = (function () {
     const D = AJ.Gestion && AJ.Gestion.Datos;
     const ors = (D && D.ORIGENES) || [];
     return {
-      id: 'llegada', titulo: 'Cómo llegaste', icono: '🚪', origen: true,
+      id: 'llegada', titulo: 'Cómo llegaste', origen: true,
       pregunta: '¿Cómo llegaste a la Agencia?',
       opciones: ors.map((o) => ({ id: o.id, label: o.nombre, desc: o.desc, origen: true })),
     };
@@ -140,7 +140,7 @@ AJ.VidaPrevia = (function () {
           .sort((a, b) => (b.v / b.m.max) - (a.v / a.m.max));
         const top = ranked.slice(0, 2).map((x) => '↑ ' + x.m.nombre);
         const low = ranked.slice(-1).map((x) => '↓ ' + x.m.nombre);
-        destacados = top.concat(low).join('   ·   ');
+        destacados = top.concat(low).join(',   ');
       }
     } catch (e) {}
     return { frase, destacados };
@@ -179,8 +179,8 @@ AJ.VidaPreviaUI = (function () {
     function pintarEje() {
       const eje = ejes[i];
       panel.innerHTML = '';
-      panel.appendChild(_el('p', 'gestion-sub', 'Tu historia  ·  paso ' + (i + 1) + '/' + (ejes.length + 1)));
-      panel.appendChild(_el('h2', null, (eje.icono ? eje.icono + ' ' : '') + eje.pregunta));
+      panel.appendChild(_el('p', 'gestion-sub', 'Tu historia, paso ' + (i + 1) + '/' + (ejes.length + 1)));
+      panel.appendChild(_el('h2', null, eje.pregunta));
       const cont = _el('div', 'gestion-cuerpo'); panel.appendChild(cont);
       (eje.opciones || []).forEach((o) => {
         const b = _el('button', 'gestion-accion'); b.type = 'button';

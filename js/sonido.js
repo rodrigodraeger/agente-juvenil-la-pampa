@@ -128,7 +128,7 @@ AJ.Sonido = (function () {
 
   function _refrescarBoton() {
     const b = document.getElementById('btn-mute');
-    if (b) { b.textContent = muteado ? '🔇' : '🔊'; b.setAttribute('aria-label', muteado ? 'Activar sonido' : 'Silenciar'); }
+    if (b) { b.textContent = muteado ? 'Sin sonido' : 'Sonido'; b.setAttribute('aria-label', muteado ? 'Activar sonido' : 'Silenciar'); }
   }
 
   // --- Init ------------------------------------------------------------

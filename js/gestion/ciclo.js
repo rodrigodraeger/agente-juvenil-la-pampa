@@ -106,26 +106,26 @@ AJ.Gestion.Ciclo = (function () {
     const solo = !!(e.onboarding && e.onboarding.referenteSolo);
     const reglas = [
       { id: 'articulador', cond: m.agencia >= 10 && m.conocimiento >= 60,
-        titulo: 'Articulador/a de la comunidad',
-        desc: 'Armaste equipo y conocés a los pibes: la agencia te sobrevive.' },
+        titulo: 'Quien articula la comunidad',
+        desc: 'Armaste equipo y conocés a la juventud: la agencia te sobrevive.' },
       { id: 'idealista', cond: m.conviccion >= 70 && m.confianza < 50,
         titulo: 'Idealista de fierro',
-        desc: 'No cediste la agenda joven, aunque te costó recursos y roscas.' },
+        desc: 'No cediste la agenda joven, aunque te costó recursos y negociaciones.' },
       { id: 'operador', cond: m.confianza >= 70 && m.conviccion < 45,
-        titulo: 'Operador/a político/a',
-        desc: 'Te ganaste al municipio y la caja; algunos dicen que de más.' },
+        titulo: 'Oficio político',
+        desc: 'Te ganaste al municipio y la caja; hay quien dice que de más.' },
       { id: 'cercano', cond: m.vinculoEscolar >= 65 && m.conocimiento >= 55,
-        titulo: 'El/la del territorio',
-        desc: 'La escuela y los pibes te abrieron la puerta; pisás fuerte abajo.' },
+        titulo: 'Referente del territorio',
+        desc: 'La escuela y la juventud te abrieron la puerta; pisás fuerte abajo.' },
       { id: 'solitario', cond: solo,
-        titulo: 'Referente solo',
+        titulo: 'Referente sin equipo',
         desc: 'Hiciste todo a pulmón. Llegaste, pero te costó el doble.' },
     ];
     const r = reglas.find((x) => x.cond);
     if (r) return { id: r.id, titulo: r.titulo, desc: r.desc };
     const prom = (m.vinculoEscolar + m.conocimiento + m.confianza + m.conviccion) / 4;
-    if (prom >= 60) return { id: 'completo', titulo: 'Gestor/a equilibrado/a', desc: 'Nadie quedó del todo conforme, pero dejaste el pueblo mejor.' };
-    return { id: 'aprendiz', titulo: 'Aprendiz de gestión', desc: 'Te llevás la experiencia; el próximo pueblo te va a salir mejor.' };
+    if (prom >= 60) return { id: 'completo', titulo: 'Gestión equilibrada', desc: 'Nadie quedó del todo conforme, pero dejaste la localidad mejor.' };
+    return { id: 'aprendiz', titulo: 'Aprendiz de gestión', desc: 'Te llevás la experiencia; la próxima localidad te va a salir mejor.' };
   }
 
   // ---- MUDANZA ----
@@ -243,10 +243,10 @@ AJ.Gestion.CicloUI = (function () {
     const panel = _el('div', 'modal-panel gestion-panel'); ov.appendChild(panel);
     panel.appendChild(_el('h2', null, 'Cómo se juega'));
     const lineas = [
-      ['Reconocimiento (días 1–5)', 'Leé el pueblo: explorá (revela comunidades), hablá con la gente y armá tu Agencia (los 4 pasos). Al cierre te ofrecen el rol según cómo te ganaste a la gente.'],
+      ['Reconocimiento (días 1–5)', 'Leé la localidad: explorá (revela comunidades), hablá con la gente y armá tu Agencia (los 4 pasos). Al cierre te ofrecen el rol según cómo te ganaste a la gente.'],
       ['Gestión (días 6–30)', 'Tenés 3 acciones por día. Cada una es un dilema (decisión con consecuencias) o una actividad de las 5 líneas. Se resuelven con un dado: cuanto mejor gestionaste, menos dependés de la suerte.'],
       ['Los 5 medidores', 'Agencia, Vínculo escolar, Conocimiento, Confianza y Convicción están en tensión: subir uno suele costar otro. Nunca quedan los cinco arriba.'],
-      ['Cierre y mudanza', 'Al día 30 sale tu perfil de gestor. Después podés mudarte a otro pueblo (más difícil) y empezar de nuevo, llevándote la experiencia.'],
+      ['Cierre y mudanza', 'Al día 30 sale tu perfil de gestión. Después podés mudarte a otra localidad (más difícil) y empezar de nuevo, llevándote la experiencia.'],
     ];
     const cuerpo = _el('div', 'gestion-cuerpo'); panel.appendChild(cuerpo);
     lineas.forEach((l) => {
@@ -322,19 +322,19 @@ AJ.Gestion.CicloUI = (function () {
     let sub;
     if (findes && e.fase === 'gestion') {
       T.asegurar(e);
-      sub = 'Finde ' + e.finde + '/' + e.totalFindes + ' · ' + (e.sub === 'ejecucion' ? 'El finde' : 'Semana de preparación');
+      sub = 'Finde ' + e.finde + '/' + e.totalFindes + ', ' + (e.sub === 'ejecucion' ? 'El finde' : 'Semana de preparación');
       // N4: con el modo anual, el subtítulo lleva la temporada del año + el clímax.
       const An = AJ.Gestion.Anio;
-      if (An && An.activo && An.activo()) {
+      if (An && An.activo && An.activo(estado)) {
         const ta = An.temporadaActual(estado);
-        sub = ta.nombre + (An.esClimax(estado) ? ' ⭐' : '') + ' · ' + sub;
-        if (An.esFaro(estado, e)) sub += ' · ' + ta.faro;
+        sub = ta.nombre + (An.esClimax(estado) ? ' (temporada alta)' : '') + ', ' + sub;
+        if (An.esFaro(estado, e)) sub += ', ' + ta.faro;
       }
     } else if (findes && e.fase === 'cerrado') {
       sub = 'Temporada cerrada';
     } else {
-      sub = 'Día ' + e.dia + '/' + C.TOTAL_DIAS + ' · ' + faseTxt;
-      if (e.fase === 'gestion') sub += '  ·  ' + C.accionesRestantes(e) + ' acciones hoy';
+      sub = 'Día ' + e.dia + '/' + C.TOTAL_DIAS + ', ' + faseTxt;
+      if (e.fase === 'gestion') sub += ', ' + C.accionesRestantes(e) + ' acciones hoy';
     }
     panel.appendChild(_el('p', 'gestion-sub', sub));
     panel.appendChild(medidoresHTML(e));
@@ -352,7 +352,7 @@ AJ.Gestion.CicloUI = (function () {
     pie.appendChild(bAyuda);
     // N2: la Mesa Provincial es visitable (el "mundo de arriba"). Aditivo, gated.
     if (AJ.Gestion.Mesa && AJ.Gestion.Mesa.activo && AJ.Gestion.Mesa.activo() && AJ.Gestion.MesaUI) {
-      const bMesa = _el('button', 'creador-btn', '↑ Mesa Provincial'); bMesa.type = 'button';
+      const bMesa = _el('button', 'creador-btn', 'Mesa Provincial'); bMesa.type = 'button';
       bMesa.addEventListener('click', () => { cerrar(); AJ.Gestion.MesaUI.abrirHub(null, estado, () => { render(); }); });
       pie.appendChild(bMesa);
     }
@@ -374,14 +374,14 @@ AJ.Gestion.CicloUI = (function () {
 
   // ---- RECON ----
   function renderRecon(cuerpo, e) {
-    cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'Reconocimiento — leé el pueblo (días 1–5)'));
+    cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'Reconocimiento: leé la localidad (días 1–5)'));
     if (C.puedeOfrecerRol(e)) {
       const conAgencia = e.onboarding.hecho && !e.onboarding.referenteSolo;
       const standing = e.medidores.vinculoEscolar + e.medidores.conocimiento;
       const txt = conAgencia
-        ? 'Cerraste el reconocimiento con una Agencia armada. La comunidad te reconoce: te ofrecen ser el/la Agente Juvenil.'
+        ? 'Cerraste el reconocimiento con una Agencia armada. La comunidad te reconoce: te ofrecen ser Agente Juvenil.'
         : (e.onboarding.hecho
-          ? 'Cerraste el reconocimiento. Te ofrecen el rol, pero vas a estar bastante solo.'
+          ? 'Cerraste el reconocimiento. Te ofrecen el rol, pero vas a estar sin equipo.'
           : 'Pasaron los 5 días sin armar Agencia. Te ofrecen el rol igual, pero todo va a costar el doble.');
       cuerpo.appendChild(_el('p', 'gestion-hint', txt + (standing >= 110 ? ' Te ganaste a la gente.' : '')));
       _btn(cuerpo, 'Aceptar el rol y empezar a gestionar', 'Pasás a los días 6–30', () => {
@@ -402,7 +402,7 @@ AJ.Gestion.CicloUI = (function () {
         });
       });
     }
-    _btn(cuerpo, 'Explorar el pueblo', '+Conocimiento, revela una comunidad (gasta un día)', () => {
+    _btn(cuerpo, 'Explorar la localidad', '+Conocimiento, revela una comunidad (gasta un día)', () => {
       C.accionRecon(estado, 'explorar'); _sonido('click'); _guardar(); render();
     });
     _btn(cuerpo, 'Hablar con la gente', '+Vínculo escolar, revela una comunidad (gasta un día)', () => {
@@ -431,7 +431,7 @@ AJ.Gestion.CicloUI = (function () {
       _btn(cuerpo, 'Cerrar el día', 'Avanza al día siguiente', () => {
         C.cerrarDia(estado); _sonido('click'); _guardar(); render();
       });
-      renderMudanza(cuerpo, 'Mudarte a otro pueblo (abandona este)');
+      renderMudanza(cuerpo, 'Mudarte a otra localidad (abandona esta)');
       return;
     }
     cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'Elegí una acción (te quedan ' + C.accionesRestantes(e) + ')'));
@@ -455,7 +455,7 @@ AJ.Gestion.CicloUI = (function () {
       const bonus = (A.bonusComunidad ? A.bonusComunidad(estado, act) : 0);
       const usarCoop = !okInfra && conComunidades; // sin infra: cooperación regional
       let sub = okInfra ? 'Tirada normal' : (usarCoop ? 'Con cooperación regional (−3 Confianza)' : 'Sin la infra: cuesta más');
-      if (bonus > 0) sub += '  ·  +' + bonus + ' por comunidad conocida';
+      if (bonus > 0) sub += ', +' + bonus + ' por comunidad conocida';
       _btn(cuerpo, 'Actividad: ' + act.nombre, sub, () => {
         C.consumirAccion(estado);
         const res = A.resolver(estado, act.id, { cooperacion: usarCoop });
@@ -485,12 +485,27 @@ AJ.Gestion.CicloUI = (function () {
     const panel = _el('div', 'modal-panel gestion-panel'); ov.appendChild(panel);
     panel.appendChild(_el('h2', null, res.actividad.nombre));
     const t = res.tirada;
-    const linea = '🎲 ' + t.dado + (t.mods >= 0 ? ' + ' + t.mods : ' − ' + Math.abs(t.mods)) +
-      ' = ' + t.total + '  vs  ' + t.dificultad + '   →   ' + (t.info ? t.info.nombre : t.resultado);
+    const linea = 'Dado ' + t.dado + (t.mods >= 0 ? ' + ' + t.mods : ' − ' + Math.abs(t.mods)) +
+      ' = ' + t.total + '  vs  ' + t.dificultad + ':  ' + (t.info ? t.info.nombre : t.resultado);
     panel.appendChild(_el('p', 'gestion-tirada gestion-res-' + t.resultado, linea));
     if (!res.infraOk) panel.appendChild(_el('p', 'gestion-hint', 'Sin la infraestructura que pedía, salió más difícil.'));
     panel.appendChild(_el('p', 'gestion-deltas', _fmtImpactos(res.impactosReales)));
     const seguir = _el('button', 'creador-btn primario', 'Seguir »'); seguir.type = 'button';
+    seguir.addEventListener('click', () => { _guardar(); render(); });
+    panel.appendChild(seguir);
+    document.body.appendChild(ov); overlay = ov;
+  }
+
+  function renderEncuesta(res) {
+    cerrar();
+    const ov = _el('div', 'modal-dom'); ov.id = 'gestion-ciclo';
+    const panel = _el('div', 'modal-panel gestion-panel'); ov.appendChild(panel);
+    panel.appendChild(_el('h2', null, 'Encuesta Joven 2026'));
+    panel.appendChild(_el('p', 'gestion-sub', 'Segunda edición. 2.956 respuestas de jóvenes de 14 a 30 años.'));
+    const cuerpo = _el('div', 'gestion-cuerpo'); panel.appendChild(cuerpo);
+    res.lineas.forEach((l) => cuerpo.appendChild(_el('p', 'gestion-ayuda-txt', l)));
+    if (res.primera) panel.appendChild(_el('p', 'gestion-deltas', _fmtImpactos(res.impactosReales)));
+    const seguir = _el('button', 'creador-btn primario', 'Volver a la semana'); seguir.type = 'button';
     seguir.addEventListener('click', () => { _guardar(); render(); });
     panel.appendChild(seguir);
     document.body.appendChild(ov); overlay = ov;
@@ -502,7 +517,7 @@ AJ.Gestion.CicloUI = (function () {
       const m = D.medidor(k); if (!m || !reales[k]) return;
       out.push(m.nombre + ' ' + (reales[k] > 0 ? '+' : '') + reales[k]);
     });
-    return out.join('  ·  ') || 'Sin cambios.';
+    return out.join(', ') || 'Sin cambios.';
   }
 
   // ---- CIERRE (día 30) ----
@@ -513,7 +528,7 @@ AJ.Gestion.CicloUI = (function () {
     card.appendChild(_el('div', 'gestion-perfil-tit', p.titulo));
     card.appendChild(_el('div', 'gestion-perfil-desc', p.desc));
     cuerpo.appendChild(card);
-    renderMudanza(cuerpo, 'Mudarte a otro pueblo y empezar de nuevo');
+    renderMudanza(cuerpo, 'Mudarte a otra localidad y empezar de nuevo');
   }
 
   function renderMudanza(cuerpo, label) {
@@ -522,7 +537,7 @@ AJ.Gestion.CicloUI = (function () {
     cuerpo.appendChild(_el('p', 'gestion-hint', label + ' (heredás experiencia: piso de Confianza + leés más rápido):'));
     lista.forEach((p) => {
       const nv = D.nivel(p.nivel);
-      _btn(cuerpo, p.nombre, 'Nivel ' + p.nivel + (nv ? ' · ' + nv.sensacion.slice(0, 40) + '…' : ''), () => {
+      _btn(cuerpo, p.nombre, 'Nivel ' + p.nivel + (nv ? ', ' + nv.sensacion.slice(0, 40) + '…' : ''), () => {
         C.mudarse(estado, p.id); _sonido('viaje'); _guardar(); render();
       });
     });
@@ -536,18 +551,26 @@ AJ.Gestion.CicloUI = (function () {
     if (e.sub !== 'ejecucion') {
       // LA SEMANA: preparación (gratis, capada) + jugar el finde.
       const rest = T.prepRestantes(e);
-      cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'Semana de preparación — Finde ' + e.finde + '/' + e.totalFindes));
+      cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'Semana de preparación, finde ' + e.finde + '/' + e.totalFindes));
       // N4: clima de la temporada del año (verano / laburo / invierno / segunda mitad).
       const An = AJ.Gestion.Anio;
-      if (An && An.activo && An.activo()) {
+      if (An && An.activo && An.activo(estado)) {
         const ta = An.temporadaActual(estado);
-        cuerpo.appendChild(_el('p', 'gestion-hint', '🗓️ ' + ta.nombre + ' (' + ta.meses + '): ' + ta.clima));
+        cuerpo.appendChild(_el('p', 'gestion-hint', ta.nombre + ' (' + ta.meses + '): ' + ta.clima));
       }
       // N5: sabor de la región (zona productiva) — qué se juega acá.
       const Rg = AJ.Gestion.Regiones;
       if (Rg && Rg.activo && Rg.activo()) {
         const z = Rg.zona(estado);
-        if (z) cuerpo.appendChild(_el('p', 'gestion-hint', '📍 ' + z.nombre + ': ' + z.sabor));
+        if (z) cuerpo.appendChild(_el('p', 'gestion-hint', z.nombre + ': ' + z.sabor));
+      }
+      const Enc = AJ.Gestion.Encuesta;
+      if (Enc && Enc.activo()) {
+        _btn(cuerpo, 'Leer la Encuesta Joven', Enc.leida(e)
+          ? 'Ya la leíste: tirás con +' + Enc.BONUS_LEIDA + ' en lo que pidieron'
+          : 'El diagnóstico de la localidad. Suma Conocimiento y no gasta gestiones', () => {
+          renderEncuesta(Enc.leer(estado));
+        });
       }
       if (rest > 0) {
         cuerpo.appendChild(_el('p', 'gestion-hint', 'Armás el finde (' + rest + ' gestiones esta semana):'));
@@ -557,19 +580,29 @@ AJ.Gestion.CicloUI = (function () {
       } else {
         cuerpo.appendChild(_el('p', 'gestion-hint', 'Ya hiciste la previa. Es hora del finde.'));
       }
-      _btn(cuerpo, 'Jugar el finde »', 'Ejecutás la actividad / resolvés lo que caiga (con el dado)', () => {
+      _btn(cuerpo, 'Jugar el finde »', 'Ejecutás la actividad o resolvés lo que caiga (con el dado)', () => {
         T.pasarAEjecucion(estado); _sonido('click'); _guardar(); render();
       });
       return;
     }
     // EL FINDE: ejecución. Resolver una actividad o un dilema AVANZA el finde.
     const An2 = AJ.Gestion.Anio;
-    if (An2 && An2.activo && An2.activo() && An2.esFaro(estado, e)) {
+    if (An2 && An2.activo && An2.activo(estado) && An2.esFaro(estado, e)) {
       const ta2 = An2.temporadaActual(estado);
-      cuerpo.appendChild(_el('p', 'gestion-paso-tit', '⭐ ' + ta2.faro + ' — el finde que define el año'));
+      cuerpo.appendChild(_el('p', 'gestion-paso-tit', ta2.faro + ': el finde que define el año'));
       cuerpo.appendChild(_el('p', 'gestion-hint', 'Acá se cobran o se lucen las decisiones de toda la temporada. Jugátela.'));
     } else {
-      cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'El finde — elegí qué se hace'));
+      cuerpo.appendChild(_el('p', 'gestion-paso-tit', 'El finde: elegí qué se hace'));
+    }
+    const Enc = AJ.Gestion.Encuesta;
+    if (Enc && Enc.activo()) {
+      const ped = Enc.pedidoDelFinde(e);
+      _btn(cuerpo, 'Lo que pidieron en la encuesta: ' + ped.titulo, ped.dato, () => {
+        const res = Enc.resolver(estado, ped.id);
+        _sonido('mision');
+        T.avanzarFinde(estado);
+        renderResultadoActividad({ actividad: { nombre: ped.titulo }, infraOk: true, tirada: res.tirada, impactosReales: res.impactosReales });
+      });
     }
     const dilemas = M ? M.elegibles(estado).slice(0, 2) : [];
     dilemas.forEach((d) => {
@@ -586,7 +619,7 @@ AJ.Gestion.CicloUI = (function () {
       const bonus = (A.bonusComunidad ? A.bonusComunidad(estado, act) : 0);
       const usarCoop = !okInfra && conComunidades;
       let sub = okInfra ? 'Tirada normal' : (usarCoop ? 'Con cooperación regional (−3 Confianza)' : 'Sin la infra: cuesta más');
-      if (bonus > 0) sub += '  ·  +' + bonus + ' por comunidad conocida';
+      if (bonus > 0) sub += ', +' + bonus + ' por comunidad conocida';
       _btn(cuerpo, 'Actividad: ' + act.nombre, sub, () => {
         const res = A.resolver(estado, act.id, { cooperacion: usarCoop });
         _sonido('mision');
@@ -617,7 +650,7 @@ AJ.Gestion.CicloUI = (function () {
     const m = R.misionDelFinde(estado, e);
     if (!m) return;
     const z = R.zona(estado);
-    _btn(cuerpo, 'Misión de la región: ' + m.titulo, (z ? z.nombre + ' · ' : '') + m.situacion.slice(0, 56) + '…', () => {
+    _btn(cuerpo, 'Misión de la región: ' + m.titulo, (z ? z.nombre + ', ' : '') + m.situacion.slice(0, 56) + '…', () => {
       if (!avanzaFinde && !C.consumirAccion(estado)) return;
       const res = R.resolverMision(estado, m.id);
       _sonido('mision');
@@ -629,29 +662,35 @@ AJ.Gestion.CicloUI = (function () {
   function renderFindeCierre(cuerpo, e) {
     const p = e.perfil || C.calcularPerfil(e);
     const An = AJ.Gestion.Anio;
-    const anual = !!(An && An.activo && An.activo());
+    const anual = !!(An && An.activo && An.activo(estado));
     let titulo = 'Cierre de la temporada (' + (e.totalFindes || 12) + ' findes)';
     if (anual) {
       const ta = An.temporadaActual(estado);
-      titulo = 'Cierre de ' + ta.nombre + (ta.climax ? ' — balance del año ⭐' : '');
+      titulo = 'Cierre de ' + ta.nombre + (ta.climax ? ': balance del año' : '');
     }
     cuerpo.appendChild(_el('p', 'gestion-paso-tit', titulo));
     const card = _el('div', 'gestion-perfil');
     card.appendChild(_el('div', 'gestion-perfil-tit', p.titulo));
     card.appendChild(_el('div', 'gestion-perfil-desc', p.desc));
     cuerpo.appendChild(card);
+    if (estado.modo === 'corta') {
+      _btn(cuerpo, 'Volver al inicio', 'Las otras dos duraciones siguen esta misma historia con más findes', () => {
+        cerrar(); AJ.Guardado.borrar(); scene.scene.start('Titulo');
+      });
+      return;
+    }
     if (anual) {
       // N4: avanzar a la temporada siguiente del año (verano→laburo→invierno→segunda→…).
       const sig = An.siguiente(estado);
-      _btn(cuerpo, 'Seguir el año → ' + sig.nombre, sig.meses + ' · ' + sig.clima.slice(0, 56) + '…', () => {
+      _btn(cuerpo, 'Seguir el año: ' + sig.nombre, sig.meses + ', ' + sig.clima.slice(0, 56) + '…', () => {
         An.avanzarTemporada(estado); _sonido('click'); _guardar(); render();
       });
     } else {
-      _btn(cuerpo, 'Seguir otra temporada acá', 'Profundizás en el mismo pueblo (conservás medidores)', () => {
+      _btn(cuerpo, 'Seguir otra temporada acá', 'Profundizás en la misma localidad (conservás medidores)', () => {
         AJ.Gestion.Temporadas.nuevaTemporada(estado); _sonido('click'); _guardar(); render();
       });
     }
-    renderMudanza(cuerpo, 'Mudarte a otro pueblo / región y empezar otra temporada');
+    renderMudanza(cuerpo, 'Mudarte a otra localidad o región y empezar otra temporada');
   }
 
   return { abrir, cerrar, abierta, render, ayuda };

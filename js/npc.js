@@ -40,7 +40,7 @@ AJ.ROSTER_D1 = [
     saludo: ['Somos cuatro gatos locos, pero el cuartel nunca cierra.', 'Si suena la sirena, salimos volando, agente.'] },
   { id: 'jubilado', nombre: 'Don Tito del Banco de la Plaza', tex: 'npc_puestero', pueblo: 1, dir: 'abajo',
     tile: { x: 21, y: 17 },
-    saludo: ['Este banco es mío de nueve a doce; después que se sienten otros.', 'Mirá cómo creció el pueblo, pibe. Yo lo vi de barro.'] },
+    saludo: ['Este banco es mío de nueve a doce; después que se sienten otros.', 'Mirá cómo creció la localidad. Yo la vi de barro.'] },
   { id: 'apicultora', nombre: 'La Flor de Miel', tex: 'npc_maestra', pueblo: 2, dir: 'abajo',
     tile: { x: 28, y: 10 },
     saludo: ['Despacito con las abejas, que ellas saben lo que hacen.', '¿Sentís ese zumbido? Es la Colonia trabajando.'] },
@@ -49,7 +49,7 @@ AJ.ROSTER_D1 = [
     saludo: ['Un buen alambre tira derecho de tranquera a tranquera.', 'Sin postes firmes no hay campo que se tenga, che.'] },
   { id: 'almacenera_rural', nombre: 'La Pochi del Boliche', tex: 'npc_abuela', pueblo: 2, dir: 'abajo',
     tile: { x: 24, y: 18 },
-    saludo: ['Pasá, que recién bajé bizcochitos del horno.', 'Acá en el boliche de ramos te fío hasta la cosecha, querido.'] },
+    saludo: ['Pasá, que recién bajé bizcochitos del horno.', 'Acá en el boliche de ramos te fío hasta la cosecha.'] },
 ];
 
 // Roster efectivo (vecinos ALCANZABLES) según flags (lo usa el Registro D3).
@@ -133,16 +133,16 @@ AJ.NPCManager = class {
         saludo: ['La Municipalidad siempre tiene la puerta abierta, che.'] },
       { id: 'maestra', nombre: 'La Maestra Rosa', tex: 'npc_maestra',
         spot: spots.juventud, dir: 'abajo',
-        saludo: ['En la Casa de la Juventud se cocina el futuro del pueblo.'] },
+        saludo: ['En la Casa de la Juventud se cocina el futuro de la localidad.'] },
       { id: 'almacenero', nombre: 'Don Pedro', tex: 'npc_almacenero',
         spot: spots.almacen, dir: 'abajo',
         saludo: ['Ramos generales: hay de todo, hasta charla.'] },
       { id: 'cura', nombre: 'El Padre Antonio', tex: 'npc_cura',
         spot: spots.iglesia, dir: 'abajo',
-        saludo: ['La campana suena para todos, hijo.'] },
+        saludo: ['La campana suena para toda la localidad.'] },
       { id: 'abuela', nombre: 'Doña Elsa', tex: 'npc_abuela',
         spot: plazaSpot, dir: 'abajo',
-        saludo: ['Tomá unos mates conmigo cuando quieras, m\'hijo.'] },
+        saludo: ['Tomá unos mates conmigo cuando quieras.'] },
       { id: 'chacarero', nombre: 'El Tano Bruno', tex: 'npc_chacarero',
         spot: huertaSpot, dir: 'arriba',
         saludo: ['La tierra da si la cuidás. Así de simple.'] },
@@ -177,7 +177,7 @@ AJ.NPCManager = class {
         saludo: ['Con el tractor andando, la chacra es otra cosa.'] },
       { id: 'partera', nombre: 'Doña Anunciación', tex: 'npc_partera',
         spot: { x: 10, y: 20 }, dir: 'abajo',
-        saludo: ['Traje al mundo a media Colonia, m\'hijo.'] },
+        saludo: ['Traje al mundo a media Colonia.'] },
     ].concat(this._defsD1(2));
   }
 

@@ -70,7 +70,7 @@ AJ.Granja = class {
       this.estado.granja[key] = { etapa: 0, seg: 0 };
       this._pintar(key, 0);
       if (AJ.Sonido) { try { AJ.Sonido.plantar(); } catch (e) {} }
-      this._flotante('🌱 ¡Plantado!', tx, ty, '#a8e063');
+      this._flotante('¡Plantado!', tx, ty, '#a8e063');
       this._guardar();
       return true;
     }
@@ -90,7 +90,7 @@ AJ.Granja = class {
         inv.items.verdura = (inv.items.verdura || 0) + this.VERDURAS_COSECHA;
       } catch (e) {}
       if (AJ.Sonido) { try { AJ.Sonido.cosecha(); } catch (e) {} }
-      this._flotante('+' + this.MONEDAS_COSECHA + ' ¢  +1 🥕', tx, ty, '#f5d020');
+      this._flotante('+' + this.MONEDAS_COSECHA + ' ¢  +1 verdura', tx, ty, '#CBDBFC');
       if (this.scene._actualizarHUD) this.scene._actualizarHUD();
       this._guardar();
       return true;
@@ -106,8 +106,8 @@ AJ.Granja = class {
     try {
       const T = AJ.CONFIG.TILE;
       const t = this.scene.add.text(tx * T + T / 2, ty * T, txt, {
-        fontFamily: 'Georgia, serif', fontSize: '14px', color: color || '#fff',
-        stroke: '#2a1f12', strokeThickness: 3,
+        fontFamily: 'Chivo', fontSize: '14px', color: color || '#fff',
+        stroke: '#222034', strokeThickness: 3,
       }).setOrigin(0.5, 1).setDepth(9500);
       this.scene.tweens.add({ targets: t, y: t.y - 22, alpha: 0, duration: 900,
         onComplete: () => t.destroy() });

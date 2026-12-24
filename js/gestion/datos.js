@@ -38,13 +38,13 @@ AJ.Gestion.Datos = (function () {
   const MEDIDORES = [
     {
       id: 'agencia', nombre: 'Agencia', abrev: 'AGE', min: 0, max: 20, inicial: 0,
-      desc: 'Tamaño y fuerza de tu equipo (0 = referente solo … 20).',
-      sube: 'Buen onboarding, cumplir con el grupo, darles protagonismo.',
-      baja: 'Decidir solo, no escucharlos, quemarlos en tareas.',
+      desc: 'Tamaño y fuerza de tu equipo (0 = sin equipo … 20).',
+      sube: 'Buen onboarding, cumplir con el grupo, darle protagonismo.',
+      baja: 'Decidir por tu cuenta, no escuchar al grupo, quemarlo en tareas.',
     },
     {
       id: 'vinculoEscolar', nombre: 'Vínculo escolar', abrev: 'ESC', min: 0, max: 100, inicial: 30,
-      desc: 'Llegada a la promo y los 6 años, docentes/directores piolas, familias.',
+      desc: 'Llegada a la promo y los 6 años, docentes y equipos directivos, familias.',
       sube: 'Charlas, encuestas, presencia en la escuela, respetar tiempos docentes.',
       baja: 'Pasar por encima de la escuela, actividades en horario de clase.',
     },
@@ -63,14 +63,14 @@ AJ.Gestion.Datos = (function () {
     {
       id: 'conviccion', nombre: 'Convicción', abrev: 'CVC', min: 0, max: 100, inicial: 60,
       desc: 'Integridad: defendés la agenda joven vs. cedés a la presión.',
-      sube: 'Plantarte por los pibes, decisiones íntegras.',
-      baja: 'Ceder al intendente/concejal/Provincia por conveniencia.',
+      sube: 'Plantarte por la juventud, decisiones íntegras.',
+      baja: 'Ceder al intendente, al concejal o a Provincia por conveniencia.',
     },
     {
       // 6º medidor (capa narrativa-temporal, GDD §2.bis). Aptitud para CONVENCER:
       // destrabar con la palabra, no con el cargo. Alimenta las tiradas de persuasión.
       id: 'carisma', nombre: 'Carisma / Persuasión', abrev: 'CAR', min: 0, max: 100, inicial: 40,
-      desc: 'Aptitud para convencer: leer al otro y construir acuerdos.',
+      desc: 'Aptitud para convencer: leer a quien tenés enfrente y construir acuerdos.',
       sube: 'Hablar bien, escuchar, ceder en lo chico para ganar en lo grande.',
       baja: 'Imponer, prometer de más, quedar en offside.',
     },
@@ -85,13 +85,13 @@ AJ.Gestion.Datos = (function () {
    * ------------------------------------------------------------------ */
   const ORIGENES = [
     {
-      id: 'merito', nombre: 'Por mérito entre los jóvenes',
-      desc: 'Te eligieron los pibes. Tenés equipo y convicción, pero el intendente te mira de reojo.',
+      id: 'merito', nombre: 'Por mérito entre jóvenes',
+      desc: 'Te eligió la juventud de la localidad. Tenés equipo y convicción, pero el intendente te mira de reojo.',
       medidores: { agencia: 8, vinculoEscolar: 35, conocimiento: 45, confianza: 25, conviccion: 80, carisma: 55 },
     },
     {
       id: 'intendente', nombre: 'Te conoce el intendente',
-      desc: 'Llegás por arriba: confianza política y recursos de sobra, pero los pibes no te registran.',
+      desc: 'Llegás por arriba: confianza política y recursos de sobra, pero la juventud no te registra.',
       medidores: { agencia: 3, vinculoEscolar: 40, conocimiento: 15, confianza: 80, conviccion: 45, carisma: 50 },
     },
     {
@@ -100,8 +100,8 @@ AJ.Gestion.Datos = (function () {
       medidores: { agencia: 5, vinculoEscolar: 40, conocimiento: 40, confianza: 45, conviccion: 55, carisma: 50 },
     },
     {
-      id: 'urgencia', nombre: 'Convocado de urgencia',
-      desc: 'El anterior se mudó o se fue a estudiar y te llamaron a las apuradas. Modo bombero: menos tiempo y todo a medias.',
+      id: 'urgencia', nombre: 'Te convocaron de urgencia',
+      desc: 'Quien estaba antes se mudó o se fue a estudiar y te llamaron a las apuradas. Modo bombero: menos tiempo y todo a medias.',
       medidores: { agencia: 2, vinculoEscolar: 30, conocimiento: 25, confianza: 35, conviccion: 45, carisma: 40 },
       findesMenos: 1,
     },
@@ -119,7 +119,7 @@ AJ.Gestion.Datos = (function () {
    * a esta comunidad (varias abreviaturas pueden caer en una comunidad).
    * ------------------------------------------------------------------ */
   const COMUNIDADES = [
-    { id: 'deportistas', nombre: 'Deportistas', rareza: 1, tags: ['Dep'], nota: 'Universal, la puerta de entrada (el deporte aparece en casi todos los pueblos).' },
+    { id: 'deportistas', nombre: 'Deportistas', rareza: 1, tags: ['Dep'], nota: 'Universal, la puerta de entrada (el deporte aparece en casi todas las localidades).' },
     { id: 'folklore', nombre: 'Folklore y Materos', rareza: 1, tags: ['Folk'], nota: 'El piso cultural; está en casi todos lados.' },
     { id: 'gamers', nombre: 'Gamers y eSports', rareza: 2, tags: ['Gam'], nota: 'Base digital, muy común.' },
     { id: 'tecnologia', nombre: 'Tecnología y Streamers', rareza: 2, tags: ['Tec'], nota: 'Base digital, muy común.' },
@@ -127,8 +127,8 @@ AJ.Gestion.Datos = (function () {
     { id: 'musica', nombre: 'Música y Trap / Rap', rareza: 5, tags: ['Rap'], nota: 'Media.' },
     { id: 'teatro', nombre: 'Teatro y Cultura', rareza: 5, tags: ['Teat'], nota: 'Media.' },
     { id: 'letras', nombre: 'Literatura y Ajedrez', rareza: 6, tags: ['Lit', 'Aje'], nota: 'Lo "intelectual"; media-baja.' },
-    { id: 'animekpop', nombre: 'Anime, Manga y K-pop', rareza: 8, tags: ['AniK'], nota: 'Rara: marca un pueblo con vida juvenil organizada.' },
-    { id: 'cienciaeco', nombre: 'Ciencia, Robótica y Activismo / Eco', rareza: 10, tags: ['Cien', 'Rob', 'Act'], nota: 'La más rara: encontrarla en un pueblo chico es un hallazgo.' },
+    { id: 'animekpop', nombre: 'Anime, Manga y K-pop', rareza: 8, tags: ['AniK'], nota: 'Rara: marca una localidad con vida juvenil organizada.' },
+    { id: 'cienciaeco', nombre: 'Ciencia, Robótica y Activismo / Eco', rareza: 10, tags: ['Cien', 'Rob', 'Act'], nota: 'La más rara: encontrarla en una localidad chica es un hallazgo.' },
   ];
 
   /* ------------------------------------------------------------------ *
@@ -143,12 +143,12 @@ AJ.Gestion.Datos = (function () {
     1: {
       nivel: 1, tamano: '< 1.000', comunidadesRango: [1, 2], presupuesto: 'mínimo', presupuestoBase: 100,
       sistema: 'Priorímetro crudo',
-      sensacion: 'Cara a cara; "si no lo hacés ahora, no se hace más". El agente cubre varios pueblos.',
+      sensacion: 'Cara a cara; "si no lo hacés ahora, no se hace más". Cada Agente cubre varias localidades.',
     },
     2: {
       nivel: 2, tamano: '1.000–3.000', comunidadesRango: [2, 3], presupuesto: 'chico', presupuestoBase: 250,
       sistema: 'Priorímetro',
-      sensacion: 'Todos se conocen; las quejas son personales.',
+      sensacion: 'Se conoce todo el mundo; las quejas son personales.',
     },
     3: {
       nivel: 3, tamano: '3.000–cabecera', comunidadesRango: [3, 7], presupuesto: 'medio', presupuestoBase: 600,
@@ -206,13 +206,13 @@ AJ.Gestion.Datos = (function () {
       id: 'caldenvilla', nombre: 'Villa del Caldén', nivel: 2, region: 'centro-oeste',
       comunidades: ['deportistas', 'folklore', 'danza', 'gamers', 'tecnologia'],
       infra: ['plaza', 'sum', 'polideportivo'],
-      nota: 'Todos se conocen; las quejas son personales.',
+      nota: 'Se conoce todo el mundo; las quejas son personales.',
     },
     {
       id: 'lomasquebracho', nombre: 'Lomas del Quebracho', nivel: 2, region: 'noreste',
       comunidades: ['folklore', 'teatro', 'animekpop', 'letras', 'tecnologia'],
       infra: ['plaza', 'sum', 'salaRadio'],
-      nota: 'Pueblo con centro cultural y una camada joven inquieta.',
+      nota: 'Localidad con centro cultural y una camada joven inquieta.',
     },
     {
       id: 'cabeceraoeste', nombre: 'Cabecera del Oeste', nivel: 3, region: 'oeste',
@@ -267,7 +267,7 @@ AJ.Gestion.Datos = (function () {
     { id: 'consumos', nombre: 'Consumos problemáticos (sustancias y apuestas digitales)', sensible: true, nota: 'La más mencionada del mapeo.' },
     { id: 'saludMental', nombre: 'Salud mental', sensible: true, nota: 'Segunda; aparece como demanda espontánea.' },
     { id: 'espacios', nombre: 'Falta de espacios y actividades', sensible: false, nota: 'Alta; admite dilemas genéricos.' },
-    { id: 'bullying', nombre: 'Bullying y ciberbullying', sensible: true, nota: 'Recurrente pueblo tras pueblo.' },
+    { id: 'bullying', nombre: 'Bullying y ciberbullying', sensible: true, nota: 'Se repite de localidad en localidad.' },
     { id: 'economia', nombre: 'Situación económica y empleo', sensible: false, nota: 'Alta; admite dilemas genéricos.' },
     { id: 'conectividad', nombre: 'Conectividad', sensible: false, nota: 'Media; logística/infra, admite dilemas genéricos.' },
     { id: 'violencias', nombre: 'Violencias (incluida la de género)', sensible: true, nota: 'Media; contenido a mano.' },
@@ -278,7 +278,7 @@ AJ.Gestion.Datos = (function () {
     { id: 'intendente', nombre: 'El intendente exige un número antes de firmar' },
     { id: 'concejal', nombre: 'El concejal quiere su logo en todo' },
     { id: 'provincia', nombre: 'Provincia manda fondos sólo para folklore tradicional' },
-    { id: 'logistica', nombre: 'La logística no alcanza (espacios/recursos)' },
+    { id: 'logistica', nombre: 'La logística no alcanza (espacios y recursos)' },
   ];
 
   /* ------------------------------------------------------------------ *

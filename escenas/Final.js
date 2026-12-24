@@ -19,36 +19,36 @@ AJ.EscenaFinal = class extends Phaser.Scene {
     // Fondo atardecer pampeano.
     const g = this.add.graphics();
     g.fillStyle(0xf6b26b, 1); g.fillRect(0, 0, W, H * 0.55);
-    g.fillStyle(0xe98a4b, 1); g.fillRect(0, 0, W, H * 0.30);
+    g.fillStyle(0xCBDBFC, 1); g.fillRect(0, 0, W, H * 0.30);
     g.fillStyle(0x5a6b34, 1); g.fillRect(0, H * 0.55, W, H * 0.45);
     g.fillStyle(0xffe08a, 1); g.fillCircle(W / 2, H * 0.5, 70);
 
     this.add.text(W / 2, H * 0.20, '¡Felicitaciones, Agente!', {
-      fontFamily: 'Georgia, serif', fontSize: '46px', color: '#3a2c10',
-      fontStyle: 'bold', stroke: '#fff3c4', strokeThickness: 5,
+      fontFamily: 'Chivo', fontSize: '46px', color: '#222034',
+      fontStyle: 'bold', stroke: '#FFFFFF', strokeThickness: 5,
     }).setOrigin(0.5);
 
     this.add.text(W / 2, H * 0.34,
-      'Cumpliste todas las misiones cívicas del pueblo.\n' +
+      'Cumpliste todas las misiones cívicas de la localidad.\n' +
       'La Pampa te lo agradece. ¡Sos un orgullo de la Casa de la Juventud!',
-      { fontFamily: 'Georgia, serif', fontSize: '20px', color: '#3a2c10',
+      { fontFamily: 'Chivo', fontSize: '20px', color: '#222034',
         align: 'center', wordWrap: { width: W * 0.8 } }
     ).setOrigin(0.5);
 
     if (this.resumen.monedas != null) {
       this.add.text(W / 2, H * 0.66,
         'Monedas reunidas: ' + this.resumen.monedas,
-        { fontFamily: 'monospace', fontSize: '18px', color: '#3a2c10' }
+        { fontFamily: 'Chivo', fontSize: '18px', color: '#222034' }
       ).setOrigin(0.5);
     }
 
     // Botón volver al título.
     const cont = this.add.container(W / 2, H * 0.82);
     const fondo = this.add.graphics();
-    fondo.fillStyle(0xa85a3a, 1); fondo.fillRoundedRect(-130, -28, 260, 56, 10);
-    fondo.lineStyle(3, 0x3a2c10, 1); fondo.strokeRoundedRect(-130, -28, 260, 56, 10);
+    fondo.fillStyle(0xAC3232, 1); fondo.fillRoundedRect(-130, -28, 260, 56, 4);
+    fondo.lineStyle(3, 0x222034, 1); fondo.strokeRoundedRect(-130, -28, 260, 56, 4);
     const t = this.add.text(0, 0, 'Volver al inicio', {
-      fontFamily: 'Georgia, serif', fontSize: '24px', color: '#fff3c4', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '24px', color: '#FFFFFF', fontStyle: 'bold',
     }).setOrigin(0.5);
     cont.add([fondo, t]);
     cont.setSize(260, 56);
@@ -61,12 +61,12 @@ AJ.EscenaFinal = class extends Phaser.Scene {
 
     // E3: acceso a créditos desde el final.
     if (AJ.CONFIG.creditos && AJ.Creditos) {
-      const cr = this.add.text(W / 2, H * 0.92, '📜 Ver créditos', {
-        fontFamily: 'Georgia, serif', fontSize: '18px', color: '#3a2c10',
-        backgroundColor: '#f4cd6088', padding: { x: 12, y: 6 },
+      const cr = this.add.text(W / 2, H * 0.92, 'Ver créditos', {
+        fontFamily: 'Chivo', fontSize: '18px', color: '#222034',
+        backgroundColor: '#FFFFFF88', padding: { x: 12, y: 6 },
       }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-      cr.on('pointerover', () => cr.setColor('#8a4a2a'));
-      cr.on('pointerout', () => cr.setColor('#3a2c10'));
+      cr.on('pointerover', () => cr.setColor('#AC3232'));
+      cr.on('pointerout', () => cr.setColor('#222034'));
       cr.on('pointerdown', () => { if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} } AJ.Creditos.abrir(this); });
     }
   }

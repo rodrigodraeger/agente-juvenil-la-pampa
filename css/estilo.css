@@ -1,13 +1,29 @@
 /* =====================================================================
- * estilo.css — Layout, fondo y controles táctiles
+ * estilo.css — Layout, paneles y controles táctiles
+ * Identidad "boleto de colectivo":
+ *   papel   #CBDBFC  celeste del boleto (fondo de paneles)
+ *   tinta   #3F3F74  azul de imprenta (bordes, botones)
+ *   noche   #222034  tinta oscura (texto largo, fondo de la página)
+ *   sello   #AC3232  rojo del sello (acción principal, lo elegido)
+ *   blanco  #FFFFFF
+ * Títulos en Saira Condensed, texto en Chivo. Radio fijo de 4 px.
  * ===================================================================== */
+
+@font-face {
+  font-family: 'Saira Condensed'; font-weight: bold;
+  src: url('../assets/fuentes/SairaCondensed-ExtraBold.ttf');
+}
+@font-face {
+  font-family: 'Chivo'; font-weight: 100 900;
+  src: url('../assets/fuentes/Chivo.ttf');
+}
 
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0; padding: 0; height: 100%;
-  background: #1c1a17;
-  font-family: Georgia, 'Times New Roman', serif;
+  background: #222034;
+  font-family: 'Chivo', sans-serif;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
   user-select: none; -webkit-user-select: none;
@@ -25,195 +41,169 @@ html, body {
   image-rendering: crisp-edges;
 }
 
-/* ---------------------- Botón de mute ------------------------------- */
-#btn-mute {
-  position: fixed;
-  top: 12px; right: 12px;
-  z-index: 60;
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  border: 2px solid rgba(255, 243, 196, 0.7);
-  background: rgba(42, 31, 18, 0.72);
-  color: #fff3c4;
-  font-size: 20px;
-  cursor: pointer;
-  align-items: center; justify-content: center;
-  padding: 0; line-height: 1;
+/* ------------- Botones fijos: sonido, menú, Modo Gestión ------------- */
+#btn-mute, #btn-menu, #btn-gestion {
+  position: fixed; top: 10px; z-index: 60;
+  height: 36px; padding: 0 12px;
+  border-radius: 4px; border: 2px solid #CBDBFC;
+  background: #222034; color: #FFFFFF;
+  font-family: 'Chivo', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; align-items: center; justify-content: center; line-height: 1;
 }
-#btn-mute:hover { background: rgba(168, 90, 58, 0.85); }
-#btn-mute:active { transform: scale(0.94); }
+#btn-mute { right: 10px; }
+#btn-menu { right: 96px; }
+#btn-gestion { right: 172px; background: #AC3232; border-color: #FFFFFF; }
+#btn-mute:hover, #btn-menu:hover, #btn-gestion:hover { background: #3F3F74; }
 
-/* Botón de menú/pausa (C2.2), al lado del de mute. */
-#btn-menu {
-  position: fixed;
-  top: 12px; right: 64px;
-  z-index: 60;
-  width: 44px; height: 44px;
-  border-radius: 10px;
-  border: 2px solid rgba(255, 243, 196, 0.7);
-  background: rgba(42, 31, 18, 0.72);
-  color: #fff3c4;
-  font-size: 20px;
-  cursor: pointer;
-  align-items: center; justify-content: center;
-  padding: 0; line-height: 1;
-}
-#btn-menu:hover { background: rgba(168, 90, 58, 0.85); }
-#btn-menu:active { transform: scale(0.94); }
-
-/* Botón de acceso al Modo Gestión (GP2), abajo a la izquierda del HUD. */
-#btn-gestion {
-  position: fixed; top: 46px; left: 10px; z-index: 60;
-  border-radius: 10px; border: 2px solid rgba(255, 243, 196, 0.7);
-  background: rgba(42, 31, 18, 0.78); color: #fff3c4;
-  font-family: Georgia, serif; font-size: 14px; padding: 6px 12px; cursor: pointer;
-}
-#btn-gestion:hover { background: rgba(168, 90, 58, 0.9); }
-#btn-gestion:active { transform: scale(0.96); }
-
-/* ---------------------- Creador de Agente (F1) ---------------------- */
+/* ---------------------- Paneles (boleto) ---------------------------- */
 .modal-dom {
   position: fixed; inset: 0; z-index: 80;
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(34, 32, 52, 0.8);
   display: flex; align-items: center; justify-content: center;
 }
 .modal-panel {
-  background: #2a1f12;
-  border: 3px solid #f3d9a0;
-  border-radius: 16px;
-  padding: 22px 26px;
+  background: #CBDBFC;
+  border: 2px solid #3F3F74;
+  border-radius: 4px;
+  padding: 20px 24px;
   width: min(380px, 88vw);
-  color: #fff7e6;
+  color: #222034;
   text-align: center;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
 }
+/* La línea de puntos es el troquel por donde se corta el boleto. */
 .modal-panel h2 {
-  margin: 0 0 14px; color: #f5d020; font-family: Georgia, serif; font-size: 24px;
+  margin: 0 0 14px; padding-bottom: 10px; border-bottom: 2px dashed #3F3F74;
+  color: #3F3F74; font-family: 'Saira Condensed', sans-serif; font-size: 28px;
+  text-transform: uppercase; text-align: left; line-height: 1;
 }
 .modal-panel label {
-  display: block; text-align: left; margin: 12px 0 5px; font-size: 14px; color: #cdbfa0;
+  display: block; text-align: left; margin: 12px 0 5px; font-size: 14px; color: #3F3F74; font-weight: 600;
 }
 .creador-input {
-  width: 100%; box-sizing: border-box; font-size: 18px; padding: 8px 10px;
-  border-radius: 8px; border: 2px solid #8a6a3a; background: #1c1a17; color: #fff7e6;
-  font-family: Georgia, serif;
+  width: 100%; font-size: 18px; padding: 8px 10px;
+  border-radius: 4px; border: 2px solid #3F3F74; background: #FFFFFF; color: #222034;
+  font-family: 'Chivo', sans-serif;
 }
 .creador-fila { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .creador-fila.acciones { margin-top: 20px; }
 .creador-opt {
-  flex: 1; min-width: 70px; padding: 9px 6px; border-radius: 8px;
-  border: 2px solid #8a6a3a; background: #3a2c10; color: #fff7e6; cursor: pointer;
-  font-family: Georgia, serif; font-size: 16px;
+  flex: 1; min-width: 70px; padding: 9px 6px; border-radius: 4px;
+  border: 2px solid #3F3F74; background: #FFFFFF; color: #222034; cursor: pointer;
+  font-family: 'Chivo', sans-serif; font-size: 16px;
 }
-.creador-opt.sel { background: #a85a3a; border-color: #f3d9a0; }
+/* Lo elegido cambia de fondo y además lleva una raya roja abajo. */
+.creador-opt.sel { background: #3F3F74; color: #FFFFFF; font-weight: 700; box-shadow: inset 0 -5px 0 #AC3232; }
 .creador-swatch {
-  width: 56px; height: 56px; border-radius: 10px; border: 4px solid #000; cursor: pointer;
+  width: 56px; height: 56px; border-radius: 4px; border: 3px solid #222034; cursor: pointer;
 }
-.creador-swatch.sel { outline: 3px solid #f5d020; outline-offset: 2px; }
+.creador-swatch.sel { outline: 4px solid #AC3232; outline-offset: 2px; }
 .creador-btn {
-  flex: 1; padding: 11px 8px; border-radius: 10px; border: 2px solid #3a2c10;
-  background: #6a5030; color: #fff3c4; cursor: pointer; font-family: Georgia, serif;
-  font-size: 18px; font-weight: bold;
+  flex: 1; padding: 11px 8px; border-radius: 4px; border: 2px solid #222034;
+  background: #3F3F74; color: #FFFFFF; cursor: pointer; font-family: 'Chivo', sans-serif;
+  font-size: 17px; font-weight: 700;
 }
-.creador-btn.primario { background: #a85a3a; }
-.creador-btn:active { transform: scale(0.96); }
+.creador-btn.primario { background: #AC3232; }
+.creador-btn:hover { background: #222034; }
 
 /* ---------------- Modo Gestión: onboarding (G2) -------------------- */
 .modal-panel.gestion-panel {
   width: min(480px, 94vw);
   max-height: 90vh; overflow-y: auto;
 }
-.gestion-sub { margin: -6px 0 12px; font-size: 13px; color: #cdbfa0; }
+.gestion-sub { margin: -6px 0 12px; font-size: 13px; color: #3F3F74; text-align: left; }
 .gestion-cuerpo { text-align: left; }
 .gestion-paso-tit {
-  margin: 4px 0 12px; font-family: Georgia, serif; font-size: 17px; color: #f5d020;
+  margin: 4px 0 12px; font-size: 17px; font-weight: 700; color: #3F3F74;
 }
 .gestion-check {
   display: flex; align-items: center; gap: 8px; margin: 7px 0;
   font-size: 15px; cursor: pointer; flex-wrap: wrap;
 }
-.gestion-check input { width: 18px; height: 18px; accent-color: #a85a3a; }
+.gestion-check input { width: 18px; height: 18px; accent-color: #AC3232; }
 .gestion-check-nom { font-weight: bold; }
-.gestion-hint { font-size: 12px; color: #b7a98a; margin: 2px 0 8px; display: block; }
+.gestion-hint { font-size: 12px; color: #3F3F74; margin: 2px 0 8px; display: block; }
 .gestion-candidatos {
-  margin-top: 12px; padding: 8px 10px; border-radius: 8px;
-  background: #1c1a17; color: #f3d9a0; font-size: 14px; font-weight: bold;
+  margin-top: 12px; padding: 8px 10px; border-radius: 4px;
+  background: #FFFFFF; color: #222034; font-size: 14px; font-weight: bold;
 }
 .gestion-rango { display: flex; align-items: center; gap: 10px; margin: 10px 0; }
-.gestion-rango input[type=range] { flex: 1; accent-color: #a85a3a; }
-.gestion-rango-val { font-size: 14px; font-weight: bold; color: #9fd6a0; min-width: 90px; }
-.gestion-rango-val.solo { color: #e0a85a; }
+.gestion-rango input[type=range] { flex: 1; accent-color: #AC3232; }
+.gestion-rango-val { font-size: 14px; font-weight: bold; color: #222034; min-width: 90px; }
+.gestion-rango-val.solo { color: #AC3232; text-decoration: underline; }
 
 /* ---------------- Modo Gestión: dilemas (G3) ---------------------- */
 .gestion-situacion {
   text-align: left; font-size: 15px; line-height: 1.45; margin: 6px 0 14px;
-  background: #1c1a17; padding: 12px 14px; border-radius: 10px; border-left: 4px solid #f3d9a0;
+  background: #FFFFFF; padding: 12px 14px; border-radius: 4px; border: 1px solid #3F3F74;
 }
 .gestion-opciones { display: flex; flex-direction: column; gap: 9px; }
 .gestion-opcion {
-  text-align: left; padding: 11px 13px; border-radius: 9px;
-  border: 2px solid #8a6a3a; background: #3a2c10; color: #fff7e6; cursor: pointer;
-  font-family: Georgia, serif; font-size: 15px; line-height: 1.35;
+  text-align: left; padding: 11px 13px; border-radius: 4px;
+  border: 2px solid #3F3F74; background: #FFFFFF; color: #222034; cursor: pointer;
+  font-family: 'Chivo', sans-serif; font-size: 15px; line-height: 1.35;
 }
-.gestion-opcion:hover { background: #4a3815; border-color: #f3d9a0; }
-.gestion-dado { color: #f5d020; }
+.gestion-opcion:hover { background: #3F3F74; color: #FFFFFF; }
+.gestion-dado { color: #AC3232; font-weight: 700; }
+.gestion-opcion:hover .gestion-dado { color: #FFFFFF; }
 .gestion-reaccion {
-  text-align: left; font-style: italic; font-size: 15px; line-height: 1.45;
-  margin: 6px 0 8px; color: #f3e7c8;
+  text-align: left; font-size: 15px; line-height: 1.45;
+  margin: 6px 0 8px; color: #222034;
 }
 .gestion-deltas {
-  text-align: left; font-family: monospace; font-size: 14px; color: #9fd6a0;
-  background: #1c1a17; padding: 8px 12px; border-radius: 8px; margin-bottom: 14px;
+  text-align: left; font-size: 14px; font-weight: 600; color: #222034;
+  background: #FFFFFF; padding: 8px 12px; border-radius: 4px; margin-bottom: 14px;
 }
-/* G4: línea de tirada del dado */
+/* G4: línea de tirada del dado. El resultado va escrito y además cambia
+   el tipo de borde, para que no dependa del color. */
 .gestion-tirada {
-  text-align: left; font-family: monospace; font-size: 15px; font-weight: bold;
-  background: #1c1a17; padding: 9px 12px; border-radius: 8px; margin: 6px 0 10px;
-  border-left: 4px solid #8a6a3a;
+  text-align: left; font-size: 15px; font-weight: 700; color: #222034;
+  background: #FFFFFF; padding: 9px 12px; border-radius: 4px; margin: 6px 0 10px;
+  border: 2px solid #3F3F74;
 }
-.gestion-res-critico { color: #9fe6a0; border-left-color: #6ad06a; }
-.gestion-res-exito   { color: #cfe6a0; border-left-color: #b8d05a; }
-.gestion-res-parcial { color: #e6cf9f; border-left-color: #e0a85a; }
-.gestion-res-fracaso { color: #e69f9f; border-left-color: #d06a6a; }
+.gestion-res-critico { border: 4px double #3F3F74; }
+.gestion-res-exito   { border: 2px solid #3F3F74; }
+.gestion-res-parcial { border: 2px dashed #3F3F74; }
+.gestion-res-fracaso { border: 2px dotted #AC3232; color: #AC3232; }
 
 /* ---------------- Modo Gestión: ciclo / menú del día (G5) ----------- */
 .gestion-medidores { margin: 4px 0 12px; }
 .gestion-med-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
-.gestion-med-nom { font-family: monospace; font-size: 12px; color: #cdbfa0; width: 34px; }
+.gestion-med-nom { font-size: 12px; font-weight: 600; color: #3F3F74; width: 34px; }
 .gestion-med-bar {
-  flex: 1; height: 12px; background: #1c1a17; border-radius: 6px; overflow: hidden;
-  border: 1px solid #3a2c10;
+  flex: 1; height: 12px; background: #FFFFFF; border-radius: 2px; overflow: hidden;
+  border: 1px solid #3F3F74;
 }
-.gestion-med-fill { height: 100%; background: linear-gradient(90deg, #7a5a2a, #d0a85a); }
-.gestion-med-val { font-family: monospace; font-size: 12px; color: #f3d9a0; width: 26px; text-align: right; }
+.gestion-med-fill { height: 100%; background: #3F3F74; }
+.gestion-med-val { font-size: 12px; font-weight: 700; color: #222034; width: 26px; text-align: right; font-variant-numeric: tabular-nums; }
 .gestion-accion {
   display: block; width: 100%; text-align: left; margin: 7px 0; padding: 10px 12px;
-  border-radius: 9px; border: 2px solid #8a6a3a; background: #3a2c10; color: #fff7e6;
-  cursor: pointer; font-family: Georgia, serif;
+  border-radius: 4px; border: 2px solid #3F3F74; background: #FFFFFF; color: #222034;
+  cursor: pointer; font-family: 'Chivo', sans-serif;
 }
-.gestion-accion:hover { background: #4a3815; border-color: #f3d9a0; }
+.gestion-accion:hover { background: #3F3F74; color: #FFFFFF; }
 .gestion-accion-tit { display: block; font-size: 15px; font-weight: bold; }
-.gestion-accion-sub { display: block; font-size: 12px; color: #b7a98a; margin-top: 2px; }
+.gestion-accion-sub { display: block; font-size: 12px; color: #3F3F74; margin-top: 2px; }
+.gestion-accion:hover .gestion-accion-sub { color: #CBDBFC; }
 .gestion-perfil {
-  background: #1c1a17; border-radius: 10px; padding: 14px; margin: 8px 0 12px;
-  border-left: 4px solid #f5d020; text-align: left;
+  background: #FFFFFF; border-radius: 4px; padding: 14px; margin: 8px 0 12px;
+  border: 2px solid #AC3232; text-align: left;
 }
-.gestion-perfil-tit { font-family: Georgia, serif; font-size: 19px; color: #f5d020; font-weight: bold; }
-.gestion-perfil-desc { font-size: 14px; color: #f3e7c8; margin-top: 6px; line-height: 1.4; }
+.gestion-perfil-tit { font-family: 'Saira Condensed', sans-serif; font-size: 26px; color: #AC3232; font-weight: bold; text-transform: uppercase; line-height: 1; }
+.gestion-perfil-desc { font-size: 14px; color: #222034; margin-top: 6px; line-height: 1.4; }
 
 /* ---------------- Modo Gestión: comunidades (G6) ------------------- */
 .gestion-comunidades { margin: 4px 0 12px; }
-.gestion-com-tit { font-size: 13px; color: #cdbfa0; margin: 0 0 6px; }
+.gestion-com-tit { font-size: 13px; color: #3F3F74; margin: 0 0 6px; }
 .gestion-com-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .gestion-com-chip {
-  font-size: 12px; padding: 3px 8px; border-radius: 10px;
-  background: #1c1a17; color: #7a6f5a; border: 1px dashed #4a3a1a;
+  font-size: 12px; padding: 3px 8px; border-radius: 4px;
+  background: transparent; color: #3F3F74; border: 1px dashed #3F3F74;
 }
-.gestion-com-chip.vista { color: #f3d9a0; border: 1px solid #8a6a3a; background: #3a2c10; }
+.gestion-com-chip.vista { color: #FFFFFF; border: 1px solid #3F3F74; background: #3F3F74; font-weight: 600; }
 
 /* Ayuda "¿cómo se juega?" (GP2) */
-.gestion-ayuda-txt { text-align: left; font-size: 14px; line-height: 1.45; color: #f3e7c8; margin: 0 0 12px; }
-.gestion-ayuda-cierre { text-align: left; font-style: italic; font-size: 14px; color: #cdbfa0; margin-top: 6px; }
+.gestion-ayuda-txt { text-align: left; font-size: 14px; line-height: 1.45; color: #222034; margin: 0 0 12px; }
+.gestion-ayuda-cierre { text-align: left; font-size: 14px; color: #3F3F74; margin-top: 6px; }
 
 /* ---------------------- Alto contraste (E2) ------------------------- */
 /* Opción de accesibilidad: botones DOM más marcados (fondo más opaco,
@@ -249,8 +239,8 @@ body.joystick-on #dpad { display: none; }
 #joystick-base {
   position: absolute; inset: 0;
   border-radius: 50%;
-  background: rgba(58, 44, 16, 0.42);
-  border: 2px solid rgba(255, 243, 196, 0.65);
+  background: rgba(34, 32, 52, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.65);
   box-shadow: 0 3px 10px rgba(0,0,0,0.35);
 }
 #joystick-knob {
@@ -259,8 +249,8 @@ body.joystick-on #dpad { display: none; }
   width: 64px; height: 64px;
   margin-left: -32px; margin-top: -32px;
   border-radius: 50%;
-  background: rgba(168, 90, 58, 0.78);
-  border: 2px solid rgba(255, 243, 196, 0.85);
+  background: rgba(172, 50, 50, 0.78);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 2px 8px rgba(0,0,0,0.4);
   transition: transform 0.04s ease-out;
   will-change: transform;
@@ -279,18 +269,18 @@ body.joystick-on #dpad { display: none; }
 .tbtn {
   pointer-events: auto;
   position: absolute;
-  background: rgba(58, 44, 16, 0.55);
-  border: 2px solid rgba(255, 243, 196, 0.7);
+  background: rgba(34, 32, 52, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.7);
   color: #fff3c4;
   font-size: 26px;
   width: 64px; height: 64px;
-  border-radius: 12px;
+  border-radius: 4px;
   display: flex; align-items: center; justify-content: center;
   touch-action: none;
   transition: background 0.05s;
 }
 
-.tbtn.presionado { background: rgba(168, 90, 58, 0.85); }
+.tbtn.presionado { background: rgba(172, 50, 50, 0.85); }
 
 /* D-pad abajo-izquierda */
 #dpad {
@@ -313,7 +303,7 @@ body.joystick-on #dpad { display: none; }
   right: 28px; bottom: 60px;
   width: 84px; height: 84px;
   font-size: 30px;
-  background: rgba(168, 90, 58, 0.65);
+  background: rgba(172, 50, 50, 0.65);
 }
 
 /* En pantallas chicas, agrandar un toque para el pulgar */
@@ -331,32 +321,27 @@ body.ui-pulida #dpad {
   width: 232px; height: 232px;
   left: 18px; bottom: 30px;
 }
-body.ui-pulida #dpad::before {
-  content: ''; position: absolute; inset: -10px;
-  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.22), rgba(0,0,0,0) 70%);
-  border-radius: 50%; pointer-events: none;
-}
 body.ui-pulida .tbtn {
   width: 78px; height: 78px; font-size: 30px;
-  border-radius: 18px;
-  background: rgba(58, 44, 16, 0.50);
-  border: 2px solid rgba(255, 243, 196, 0.78);
+  border-radius: 4px;
+  background: rgba(34, 32, 52, 0.50);
+  border: 2px solid rgba(255, 255, 255, 0.78);
   box-shadow: 0 3px 8px rgba(0,0,0,0.35);
   transition: background 0.05s, transform 0.05s;
 }
-body.ui-pulida .tbtn.presionado { background: rgba(168, 90, 58, 0.92); transform: scale(0.92); }
+body.ui-pulida .tbtn.presionado { background: rgba(172, 50, 50, 0.92); transform: scale(0.92); }
 body.ui-pulida #dpad .fila-media { top: 80px; width: 232px; }
 body.ui-pulida #btn-arriba { top: 2px; left: 78px; }
 body.ui-pulida #btn-abajo  { bottom: 2px; left: 78px; }
 body.ui-pulida .tbtn.accion {
   width: 100px; height: 100px; font-size: 34px;
   right: 26px; bottom: 64px;
-  background: rgba(168, 90, 58, 0.62);
+  background: rgba(172, 50, 50, 0.62);
 }
 
 /* Botón de mute un poco más prolijo en UI pulida. */
 body.ui-pulida #btn-mute {
-  border-radius: 12px;
+  border-radius: 4px;
   box-shadow: 0 2px 6px rgba(0,0,0,0.35);
 }
 

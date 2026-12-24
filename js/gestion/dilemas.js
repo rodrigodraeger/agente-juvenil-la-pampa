@@ -35,10 +35,10 @@ AJ.Gestion.Dilemas = (function () {
       opciones: [
         { id: 'a', texto: 'Le prometés el número y salís a llenar la plaza como sea.',
           impactos: { confianza: 10, conviccion: -8, agencia: -1 },
-          reaccion: 'Firma, pero los pibes sienten que laburan para la foto, no para ellos.' },
+          reaccion: 'Firma, pero el grupo siente que trabaja para la foto, no para sí.' },
         { id: 'b', texto: 'Le plantás que la actividad vale aunque vayan pocos.',
           impactos: { conviccion: 10, confianza: -8 },
-          reaccion: 'Se va caliente; los pibes te bancan, el municipio te mira de reojo.' },
+          reaccion: 'Se va caliente; el grupo te apoya, el municipio te mira de reojo.' },
         { id: 'c', texto: 'Negociás: número más chico, pero algo cumplís.',
           impactos: { confianza: 4, conocimiento: 2, agencia: -1 },
           reaccion: 'Quedan todos a medias conformes; al equipo lo deja medio frío tanto rosqueo.' },
@@ -51,17 +51,17 @@ AJ.Gestion.Dilemas = (function () {
         { id: 'a', texto: 'Aceptás: plata es plata.',
           impactos: { confianza: 12, conviccion: -10 },
           reaccion: 'Hay fondos, pero la feria queda con cara de campaña ajena.' },
-        { id: 'b', texto: 'Le decís que la feria es de los pibes, sin padrinos.',
+        { id: 'b', texto: 'Le decís que la feria es de la juventud, sin padrinazgos.',
           impactos: { conviccion: 10, confianza: -7 },
-          reaccion: 'Los pibes lo valoran; el concejal se lo guarda.' },
-        { id: 'c', texto: 'Logo chico en un rincón, y los pibes al frente.',
+          reaccion: 'El grupo lo valora; el concejal se lo guarda.' },
+        { id: 'c', texto: 'Logo chico en un rincón, y el grupo al frente.',
           impactos: { confianza: 5, conviccion: -2 },
-          reaccion: 'Negociación piola: entra algo de plata, pero le diste un pie igual.' },
+          reaccion: 'Buena negociación: entra algo de plata, pero le diste un pie igual.' },
       ],
     },
     {
       id: 'poder_provincia_folklore', problematica: 'provincia', fuente: 'poder',
-      situacion: 'Provincia manda fondos, pero atados: sólo para folklore tradicional. Los pibes te venían pidiendo otra cosa.',
+      situacion: 'Provincia manda fondos, pero atados: sólo para folklore tradicional. El grupo te venía pidiendo otra cosa.',
       opciones: [
         { id: 'a', texto: 'Tomás los fondos y armás folklore, aunque no era la demanda.',
           impactos: { confianza: 8, conocimiento: -6, vinculoEscolar: 2 },
@@ -85,14 +85,14 @@ AJ.Gestion.Dilemas = (function () {
         { id: 'b', texto: 'Coordinás horarios compartidos con el club.',
           impactos: { confianza: 6, conocimiento: 3, vinculoEscolar: 2 },
           reaccion: 'Cooperación: cada uno cede un poco y el SUM rinde para todos.' },
-        { id: 'c', texto: 'Pedís usar el SUM del pueblo vecino.',
+        { id: 'c', texto: 'Pedís usar el SUM de la localidad vecina.',
           impactos: { conocimiento: 4, confianza: 2, agencia: -1 },
           reaccion: 'Sumás un contacto regional; la logística del viaje cuesta.' },
       ],
     },
     {
       id: 'eco_feria_o_taller', problematica: 'economia', fuente: 'generico',
-      situacion: 'Varios pibes quieren vender lo que hacen, pero no hay dónde ni con qué herramientas. ¿Feria ya o capacitación primero?',
+      situacion: 'Hay jóvenes que quieren vender lo que hacen, pero no hay dónde ni con qué herramientas. ¿Feria ya o capacitación primero?',
       opciones: [
         { id: 'a', texto: 'Feria ya: que vendan este finde.',
           impactos: { confianza: 6, conocimiento: -2 },
@@ -117,7 +117,7 @@ AJ.Gestion.Dilemas = (function () {
           reaccion: 'La escuela se siente parte; ganás un aliado clave.' },
         { id: 'c', texto: 'Lo dejás para más adelante, priorizás otra cosa.',
           impactos: { confianza: 3, conocimiento: -3 },
-          reaccion: 'Ahorrás, pero los pibes siguen sin lugar con señal.' },
+          reaccion: 'Ahorrás, pero el grupo sigue sin lugar con señal.' },
       ],
     },
   ];
@@ -220,7 +220,7 @@ AJ.Gestion.DilemasUI = (function () {
       const m = D.medidor(k); if (!m || !reales[k]) return;
       out.push(m.nombre + ' ' + (reales[k] > 0 ? '+' : '') + reales[k]);
     });
-    return out.join('  ·  ') || 'Sin cambios.';
+    return out.join(',  ') || 'Sin cambios.';
   }
 
   // Abre un dilema. onResuelto(resultado) al cerrar tras elegir.
@@ -238,7 +238,7 @@ AJ.Gestion.DilemasUI = (function () {
 
     dilema.opciones.forEach((op) => {
       const b = _el('button', 'gestion-opcion', op.texto); b.type = 'button';
-      if (op.requiereTirada) b.appendChild(_el('span', 'gestion-dado', ' 🎲'));
+      if (op.requiereTirada) b.appendChild(_el('span', 'gestion-dado', ' (dado)'));
       b.addEventListener('click', () => {
         const res = M.resolver(estado, dilema.id, op.id);
         if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} }
@@ -246,7 +246,7 @@ AJ.Gestion.DilemasUI = (function () {
         cont.innerHTML = '';
         if (res && res.tirada) {
           const t = res.tirada;
-          const linea = '🎲 ' + t.dado + (t.mods >= 0 ? ' + ' + t.mods : ' − ' + Math.abs(t.mods)) +
+          const linea = 'Dado: ' + t.dado + (t.mods >= 0 ? ' + ' + t.mods : ' − ' + Math.abs(t.mods)) +
             ' = ' + t.total + '  vs  ' + t.dificultad + '   →   ' + (t.info ? t.info.nombre : t.resultado);
           panel.appendChild(_el('p', 'gestion-tirada gestion-res-' + t.resultado, linea));
         }

@@ -98,7 +98,7 @@ AJ.Agente = (function () {
       const lblL = document.createElement('label'); lblL.textContent = '¿De qué localidad sos?'; panel.appendChild(lblL);
       inpLoc = document.createElement('input');
       inpLoc.type = 'text'; inpLoc.maxLength = 22; inpLoc.value = data.localidad || '';
-      inpLoc.placeholder = 'Tu pueblo'; inpLoc.autocomplete = 'off'; inpLoc.className = 'creador-input';
+      inpLoc.placeholder = 'Tu localidad'; inpLoc.autocomplete = 'off'; inpLoc.className = 'creador-input';
       panel.appendChild(inpLoc);
     }
 

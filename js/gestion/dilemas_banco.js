@@ -18,7 +18,7 @@ window.AJ = window.AJ || {};
     {
       "id": "intendente_foto_inauguracion",
       "problematica": "intendente",
-      "situacion": "Venis laburando hace meses con los pibes en un mural comunitario que sale de diez. El dia que lo terminan, te llama el secretario del intendente: quiere venir a 'inaugurarlo' con prensa, cinta y discurso, y que la agencia aparezca como 'una iniciativa del municipio'. Los pibes lo bancaron a pulmon y te preguntan que onda.",
+      "situacion": "Venis trabajando hace meses con el grupo en un mural comunitario que sale de diez. El dia que lo terminan, te llama el secretario del intendente: quiere venir a 'inaugurarlo' con prensa, cinta y discurso, y que la agencia aparezca como 'una iniciativa del municipio'. El grupo lo sostuvo a pulmon y te pregunta que hacer.",
       "opciones": [
         {
           "id": "a",
@@ -35,7 +35,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "b",
-          "texto": "Le propones que venga pero que en el cartel y en la foto figuren los pibes que lo pintaron, no solo el municipio.",
+          "texto": "Le propones que venga pero que en el cartel y en la foto figure el grupo que lo pinto, no solo el municipio.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 6,
@@ -43,12 +43,12 @@ window.AJ = window.AJ || {};
             "confianza": -3,
             "conviccion": 3
           },
-          "reaccion": "El secretario acepta a regañadientes y los pibes posan orgullosos al lado del intendente, medio incomodos.",
+          "reaccion": "El secretario acepta a regañadientes y el grupo posa con orgullo al lado del intendente, con algo de incomodidad.",
           "requiereTirada": true
         },
         {
           "id": "c",
-          "texto": "Le decis que el mural lo hicieron los pibes y que la foto la sacan ellos, sin acto oficial.",
+          "texto": "Le decis que el mural lo hizo el grupo y que la foto la saca el grupo, sin acto oficial.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 10,
@@ -56,7 +56,7 @@ window.AJ = window.AJ || {};
             "confianza": -10,
             "conviccion": 8
           },
-          "reaccion": "Los pibes festejan que el mural es de ellos, pero en el municipio quedas marcado como el que dejo plantado al intendente.",
+          "reaccion": "El grupo festeja que el mural es suyo, pero en el municipio te marcan por dejar plantado al intendente.",
           "requiereTirada": false
         }
       ]
@@ -102,7 +102,7 @@ window.AJ = window.AJ || {};
             "confianza": -12,
             "conviccion": 11
           },
-          "reaccion": "Medio pueblo se entera del apriete y los pibes te bancan, pero la relacion con el municipio queda hecha pedazos.",
+          "reaccion": "Media localidad se entera del apriete y el grupo te apoya, pero la relacion con el municipio queda hecha pedazos.",
           "requiereTirada": false
         }
       ]
@@ -110,7 +110,7 @@ window.AJ = window.AJ || {};
     {
       "id": "intendente_numeros_inflados",
       "problematica": "intendente",
-      "situacion": "El intendente quiere mostrar gestion ante Provincia y te pide los numeros de pibes que pasaron por la agencia este año. Cuando le pasas la planilla real, el secretario te llama: 'esos numeros son flacos, ponele un cero atras, total nadie chequea'. Si inflas la cifra quedas bien parado para el año que viene; si no, te van a decir que no hacen falta tantos fondos.",
+      "situacion": "El intendente quiere mostrar gestion ante Provincia y te pide los numeros de jovenes que pasaron por la agencia este año. Cuando le pasas la planilla real, el secretario te llama: 'esos numeros son flacos, ponele un cero atras, total nadie chequea'. Si inflas la cifra quedas bien para el año que viene; si no, te van a decir que no hacen falta tantos fondos.",
       "opciones": [
         {
           "id": "a",
@@ -122,12 +122,12 @@ window.AJ = window.AJ || {};
             "confianza": 11,
             "conviccion": -14
           },
-          "reaccion": "Provincia felicita al intendente por la 'enorme cobertura juvenil' y vos sabes que la mitad de esos pibes no existen.",
+          "reaccion": "Provincia felicita al intendente por la 'enorme cobertura juvenil' y vos sabes que la mitad de esos jovenes no existe.",
           "requiereTirada": false
         },
         {
           "id": "b",
-          "texto": "Pasas los numeros reales pero los acompañas con fotos, testimonios y una carpeta que muestra el laburo de verdad.",
+          "texto": "Pasas los numeros reales pero los acompañas con fotos, testimonios y una carpeta que muestra el trabajo de verdad.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 4,
@@ -156,7 +156,7 @@ window.AJ = window.AJ || {};
     {
       "id": "concejal_banner_inauguracion",
       "problematica": "concejal",
-      "situacion": "Inaugurás el mural que pintaron los pibes en el paredón de la plaza. Aparece un concejal con un pasacalle gigante con su cara y se planta al lado para sacarse la foto justo cuando llega la radio. Los pibes te miran a vos.",
+      "situacion": "Inaugurás el mural que pintó el grupo en el paredón de la plaza. Aparece un concejal con un pasacalle gigante con su cara y se planta al lado para sacarse la foto justo cuando llega la radio. El grupo te mira a vos.",
       "opciones": [
         {
           "id": "a",
@@ -166,17 +166,17 @@ window.AJ = window.AJ || {};
             "conviccion": -9,
             "agencia": -1
           },
-          "reaccion": "Sale en la radio sonriente; los pibes pintores quedan corridos del cuadro."
+          "reaccion": "Sale en la radio sonriente; quienes pintaron quedan fuera del cuadro."
         },
         {
           "id": "b",
-          "texto": "Le pedís el micrófono y ponés a los pibes a contar el mural ellos mismos.",
+          "texto": "Le pedís el micrófono y hacés que el grupo cuente el mural.",
           "impactos": {
             "conviccion": 10,
             "confianza": -8,
             "vinculoEscolar": 3
           },
-          "reaccion": "Los pibes brillan en la nota; el concejal se va con el pasacalle bajo el brazo y la cara larga."
+          "reaccion": "El grupo brilla en la nota; el concejal se va con el pasacalle bajo el brazo y la cara larga."
         },
         {
           "id": "c",
@@ -186,18 +186,18 @@ window.AJ = window.AJ || {};
             "conviccion": 1,
             "vinculoEscolar": -3
           },
-          "reaccion": "Queda en la foto como uno más; los pibes te miran medio tibios por dejarlo entrar al cuadro."
+          "reaccion": "Queda en la foto como uno más; el grupo te mira con frialdad por dejarlo entrar al cuadro."
         }
       ]
     },
     {
       "id": "concejal_voto_partida_juvenil",
       "problematica": "concejal",
-      "situacion": "En el Concejo se vota la partida para la agencia juvenil. Un concejal te avisa por lo bajo: la banca para si vos llevás a los pibes a juntar firmas para un proyecto suyo el mes que viene. Sin ese voto, no hay plata.",
+      "situacion": "En el Concejo se vota la partida para la agencia juvenil. Un concejal te avisa por lo bajo: la banca para si vos llevás al grupo a juntar firmas para un proyecto suyo el mes que viene. Sin ese voto, no hay plata.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Aceptás el cambalache: votan la partida, los pibes salen a juntar firmas.",
+          "texto": "Aceptás el cambalache: votan la partida, el grupo sale a juntar firmas.",
           "impactos": {
             "confianza": 11,
             "conviccion": -10
@@ -215,7 +215,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Le ofrecés que los pibes hagan una jornada cívica abierta, sin atarla a su proyecto.",
+          "texto": "Le ofrecés que el grupo haga una jornada cívica abierta, sin atarla a su proyecto.",
           "impactos": {
             "confianza": -4,
             "conviccion": 4,
@@ -228,7 +228,7 @@ window.AJ = window.AJ || {};
     {
       "id": "provincia_fondo_cartelitos",
       "problematica": "provincia",
-      "situacion": "Cae plata de Provincia para la agencia, pero con letra chica: la mitad hay que gastarla en cartelería con el logo provincial y un acto de inauguración. Los pibes habían pedido la guita para comprar equipos de sonido y armar talleres, no para pintar carteles.",
+      "situacion": "Cae plata de Provincia para la agencia, pero con letra chica: la mitad hay que gastarla en cartelería con el logo provincial y un acto de inauguración. El grupo había pedido la plata para comprar equipos de sonido y armar talleres, no para pintar carteles.",
       "opciones": [
         {
           "id": "a",
@@ -240,7 +240,7 @@ window.AJ = window.AJ || {};
             "confianza": 10,
             "conviccion": -10
           },
-          "reaccion": "Provincia queda contenta con las fotos, pero los pibes te miran como diciendo che, esto no era lo que pedimos.",
+          "reaccion": "Provincia queda contenta con las fotos, pero el grupo te mira como diciendo che, esto no era lo que pedimos.",
           "requiereTirada": false
         },
         {
@@ -253,7 +253,7 @@ window.AJ = window.AJ || {};
             "confianza": -5,
             "conviccion": 8
           },
-          "reaccion": "El referente provincial duda un cacho, pero te dice que lo va a ver, y los pibes festejan que diste la pelea.",
+          "reaccion": "El referente provincial duda un poco, pero te dice que lo va a ver, y el grupo festeja que diste la pelea.",
           "requiereTirada": true
         },
         {
@@ -266,7 +266,7 @@ window.AJ = window.AJ || {};
             "confianza": -12,
             "conviccion": 12
           },
-          "reaccion": "Te quedás sin el envío grande pero los pibes te bancan a muerte porque no te dejaste comprar.",
+          "reaccion": "Te quedás sin el envío grande pero el grupo te apoya porque no te dejaste comprar.",
           "requiereTirada": false
         }
       ]
@@ -274,7 +274,7 @@ window.AJ = window.AJ || {};
     {
       "id": "provincia_rendicion_imposible",
       "problematica": "provincia",
-      "situacion": "El fondo que mandó Provincia exige rendir cada gasto con facturas tipo A y proveedores habilitados, cuando en el pueblo casi todo se compra con remito o de fiado al almacén de la esquina. Los pibes querían comprar materiales rápido y barato, y la burocracia te lo hace imposible.",
+      "situacion": "El fondo que mandó Provincia exige rendir cada gasto con facturas tipo A y proveedores habilitados, cuando en la localidad casi todo se compra con remito o de fiado al almacén de la esquina. El grupo quería comprar materiales rápido y barato, y la burocracia te lo hace imposible.",
       "opciones": [
         {
           "id": "a",
@@ -304,7 +304,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Comprás como podés en el pueblo y armás vos la rendición a pulmón, rezando que Provincia te apruebe los remitos.",
+          "texto": "Comprás como podés en la localidad y armás vos la rendición a pulmón, rezando que Provincia te apruebe los remitos.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 9,
@@ -312,7 +312,7 @@ window.AJ = window.AJ || {};
             "confianza": -10,
             "conviccion": 6
           },
-          "reaccion": "Los talleres arrancan al toque y los pibes contentos, pero quedás con el cagazo de que te rechacen la rendición.",
+          "reaccion": "Los talleres arrancan enseguida y el grupo queda contento, pero quedás con el miedo de que te rechacen la rendición.",
           "requiereTirada": true
         }
       ]
@@ -320,7 +320,7 @@ window.AJ = window.AJ || {};
     {
       "id": "provincia_tema_impuesto",
       "problematica": "provincia",
-      "situacion": "Provincia ofrece un fondo lindo pero atado a que la agencia se sume a una campaña sobre el tema que están bajando este año desde arriba. Los pibes venían laburando otra cosa que les importa de verdad y sienten que les imponen la agenda desde un escritorio que queda a 300 kilómetros.",
+      "situacion": "Provincia ofrece un fondo lindo pero atado a que la agencia se sume a una campaña sobre el tema que están bajando este año desde arriba. El grupo venía trabajando otra cosa que le importa de verdad y siente que le imponen la agenda desde un escritorio que queda a 300 kilómetros.",
       "opciones": [
         {
           "id": "a",
@@ -332,12 +332,12 @@ window.AJ = window.AJ || {};
             "confianza": 11,
             "conviccion": -9
           },
-          "reaccion": "Entra la guita y quedás bien parado con Provincia, pero los pibes sienten que les cambiaron el proyecto por arriba.",
+          "reaccion": "Entra la plata y quedás bien con Provincia, pero el grupo siente que le cambiaron el proyecto por arriba.",
           "requiereTirada": false
         },
         {
           "id": "b",
-          "texto": "Negociás hacer la campaña como una actividad más, sin abandonar lo que los pibes venían armando.",
+          "texto": "Negociás hacer la campaña como una actividad más, sin abandonar lo que el grupo venía armando.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 5,
@@ -345,12 +345,12 @@ window.AJ = window.AJ || {};
             "confianza": 2,
             "conviccion": 4
           },
-          "reaccion": "Te aprueban el combo a regañadientes y los pibes lo bancan porque no soltaron lo suyo, aunque ahora hay el doble de laburo y la agencia queda al límite.",
+          "reaccion": "Te aprueban el combo a regañadientes y el grupo lo acepta porque no soltó lo suyo, aunque ahora hay el doble de trabajo y la agencia queda al límite.",
           "requiereTirada": true
         },
         {
           "id": "c",
-          "texto": "Decís que no a la condición y defendés que la agenda la ponen los pibes del pueblo, no el escritorio.",
+          "texto": "Decís que no a la condición y defendés que la agenda la pone la juventud de la localidad, no el escritorio.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 12,
@@ -358,7 +358,7 @@ window.AJ = window.AJ || {};
             "confianza": -13,
             "conviccion": 13
           },
-          "reaccion": "Te quedás sin el fondo y algún funcionario te tira la oreja, pero los pibes sienten que la agencia es de ellos.",
+          "reaccion": "Te quedás sin el fondo y algún funcionario te tira la oreja, pero el grupo siente que la agencia es suya.",
           "requiereTirada": false
         }
       ]
@@ -366,7 +366,7 @@ window.AJ = window.AJ || {};
     {
       "id": "rec_micro_compartido",
       "problematica": "logistica",
-      "situacion": "Tenes el evento del finde en un paraje a 40km y el unico micro del pueblo te lo cotizan carisimo. El club te ofrece el suyo gratis, pero solo si les colgas el cartel del club en la entrada del evento y lo nombras desde el escenario toda la tarde.",
+      "situacion": "Tenes el evento del finde en un paraje a 40km y el unico micro de la localidad te lo cotizan carisimo. El club te ofrece el suyo gratis, pero solo si les colgas el cartel del club en la entrada del evento y lo nombras desde el escenario toda la tarde.",
       "opciones": [
         {
           "id": "a",
@@ -378,7 +378,7 @@ window.AJ = window.AJ || {};
             "confianza": 10,
             "conviccion": -10
           },
-          "reaccion": "El presi del club se sube al escenario antes que vos y agradece 'el laburo del club con la juventud'."
+          "reaccion": "El presi del club se sube al escenario antes que vos y agradece 'el trabajo del club con la juventud'."
         },
         {
           "id": "b",
@@ -390,11 +390,11 @@ window.AJ = window.AJ || {};
             "confianza": -12,
             "conviccion": 8
           },
-          "reaccion": "Los pibes llegan al paraje en un micro que te dejo sin plata para los choris."
+          "reaccion": "El grupo llega al paraje en un micro que te dejo sin plata para los choris."
         },
         {
           "id": "c",
-          "texto": "Pedis a las familias que lleven pibes en sus autos y armas una caravana solidaria.",
+          "texto": "Pedis a las familias que lleven jovenes en sus autos y armas una caravana solidaria.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 8,
@@ -402,7 +402,7 @@ window.AJ = window.AJ || {};
             "confianza": 3,
             "conviccion": 2
           },
-          "reaccion": "Sale lindo pero se te quedan cinco pibes esperando porque un auto no arranco."
+          "reaccion": "Sale lindo pero se te quedan cinco jovenes esperando porque un auto no arranco."
         }
       ]
     },
@@ -445,14 +445,14 @@ window.AJ = window.AJ || {};
             "confianza": -3,
             "conviccion": -4
           },
-          "reaccion": "La charla de la directora se estira a una hora y los pibes empiezan a irse antes de tu actividad."
+          "reaccion": "La charla de la directora se estira a una hora y el grupo empieza a irse antes de tu actividad."
         }
       ]
     },
     {
       "id": "rec_sonido_sillas",
       "problematica": "logistica",
-      "situacion": "Para el festival juvenil te falta sonido y sillas, y la plata alcanza para una sola cosa. El sonidista del pueblo te hace precio si despues le tocas un par de eventos privados gratis; las sillas te las presta la escuela si le firmas que se las devolves impecables aunque se rompa alguna.",
+      "situacion": "Para el festival juvenil te falta sonido y sillas, y la plata alcanza para una sola cosa. El sonidista de la localidad te hace precio si despues le tocas un par de eventos privados gratis; las sillas te las presta la escuela si le firmas que se las devolves impecables aunque se rompa alguna.",
       "opciones": [
         {
           "id": "a",
@@ -476,7 +476,7 @@ window.AJ = window.AJ || {};
             "confianza": -5,
             "conviccion": 4
           },
-          "reaccion": "El parlante se corta en pleno cierre y los pibes terminan cantando a pulmon."
+          "reaccion": "El parlante se corta en pleno cierre y todo el mundo termina cantando a pulmon."
         },
         {
           "id": "c",
@@ -488,14 +488,14 @@ window.AJ = window.AJ || {};
             "confianza": 8,
             "conviccion": 0
           },
-          "reaccion": "Sale prolijo pero la mitad de los pibes que venian se quedan afuera y se quejan."
+          "reaccion": "Sale prolijo pero la mitad de quienes venian se queda afuera y se queja."
         }
       ]
     },
     {
       "id": "esp_sum_doble_turno",
       "problematica": "espacios",
-      "situacion": "El SUM de la sociedad de fomento es el unico techo grande del barrio, pero el cura lo usa para catequesis y un grupo de jubilados lo tiene los martes para la murga. Vos necesitas un lugar fijo para los talleres con los pibes y la encargada te dice: 'Arreglate vos con los otros, yo no quiero quilombo'.",
+      "situacion": "El SUM de la sociedad de fomento es el unico techo grande del barrio, pero el cura lo usa para catequesis y un grupo de gente jubilada lo tiene los martes para la murga. Vos necesitas un lugar fijo para los talleres con jovenes y la encargada te dice: 'Arreglate vos con el resto, yo no quiero lios'.",
       "opciones": [
         {
           "id": "a",
@@ -512,7 +512,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "b",
-          "texto": "Vas directo a la encargada y le pedis que te de a vos la prioridad porque 'los pibes son el futuro', aunque desplaces a los jubilados.",
+          "texto": "Vas directo a la encargada y le pedis que te de a vos la prioridad porque 'la juventud es el futuro', aunque desplaces a la gente jubilada.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 0,
@@ -541,7 +541,7 @@ window.AJ = window.AJ || {};
     {
       "id": "esp_poli_llave_club",
       "problematica": "espacios",
-      "situacion": "El polideportivo municipal esta cerrado a la tarde porque no hay quien lo abra, y el unico que tiene una copia de la llave es el presidente del club, que te la presta 'si despues le das una mano con la cantina los findes'. Los pibes ya estan cansados de jugar en el descampado.",
+      "situacion": "El polideportivo municipal esta cerrado a la tarde porque no hay quien lo abra, y el unico que tiene una copia de la llave es el presidente del club, que te la presta 'si despues le das una mano con la cantina los findes'. El grupo ya esta cansado de jugar en el descampado.",
       "opciones": [
         {
           "id": "a",
@@ -553,7 +553,7 @@ window.AJ = window.AJ || {};
             "confianza": 6,
             "conviccion": -7
           },
-          "reaccion": "Ya tenes cancha techada, pero ahora parte de tu agencia labura gratis para la comision del club.",
+          "reaccion": "Ya tenes cancha techada, pero ahora parte de tu agencia trabaja gratis para la comision del club.",
           "requiereTirada": false
         },
         {
@@ -566,12 +566,12 @@ window.AJ = window.AJ || {};
             "confianza": -6,
             "conviccion": 7
           },
-          "reaccion": "Te plantaste con dignidad, pero hasta que aparezca el sereno los pibes siguen en el descampado.",
+          "reaccion": "Te plantaste con dignidad, pero hasta que aparezca el sereno el grupo sigue en el descampado.",
           "requiereTirada": true
         },
         {
           "id": "c",
-          "texto": "Organizas a los pibes para que ellos mismos limpien y cuiden el descampado y lo armen como cancha propia.",
+          "texto": "Organizas al grupo para que limpie y cuide el descampado y lo arme como cancha propia.",
           "impactos": {
             "agencia": 2,
             "vinculoEscolar": 2,
@@ -579,7 +579,7 @@ window.AJ = window.AJ || {};
             "confianza": -3,
             "conviccion": 5
           },
-          "reaccion": "Los pibes se coparon y se sienten duenos del lugar, aunque al primer aguacero queda un barrial.",
+          "reaccion": "El grupo se entusiasmo y siente el lugar como propio, aunque al primer aguacero queda un barrial.",
           "requiereTirada": false
         }
       ]
@@ -625,7 +625,7 @@ window.AJ = window.AJ || {};
             "confianza": -2,
             "conviccion": 3
           },
-          "reaccion": "Los pibes ya pintaron una pared, pero la escuela mira de reojo eso de ocupar un lugar que no es de nadie.",
+          "reaccion": "El grupo ya pinto una pared, pero la escuela mira de reojo eso de ocupar un lugar que no es de nadie.",
           "requiereTirada": true
         }
       ]
@@ -633,7 +633,7 @@ window.AJ = window.AJ || {};
     {
       "id": "eco_feria_consignacion",
       "problematica": "economia",
-      "situacion": "Los pibes del taller de la agencia hicieron un montón de cosas para vender (llaveros, bolsas pintadas, dulces) y no tienen dónde colocarlas. El almacenero del centro te ofrece una vitrina al lado de la caja, pero quiere quedarse con el 30% de cada venta. Mientras tanto, la feria de los sábados en la plaza es gratis pero hay que madrugar, armar el puesto y bancar que un sábado no venga nadie.",
+      "situacion": "El grupo del taller de la agencia hizo un montón de cosas para vender (llaveros, bolsas pintadas, dulces) y no tiene dónde colocarlas. El almacenero del centro te ofrece una vitrina al lado de la caja, pero quiere quedarse con el 30% de cada venta. Mientras tanto, la feria de los sábados en la plaza es gratis pero hay que madrugar, armar el puesto y bancar que un sábado no venga nadie.",
       "opciones": [
         {
           "id": "a",
@@ -645,7 +645,7 @@ window.AJ = window.AJ || {};
             "confianza": 8,
             "conviccion": -8
           },
-          "reaccion": "Las cosas se venden solas en la caja, pero los pibes ven que casi la mitad de la ganancia se la lleva otro.",
+          "reaccion": "Las cosas se venden solas en la caja, pero el grupo ve que casi la mitad de la ganancia se la lleva otro.",
           "requiereTirada": false
         },
         {
@@ -679,11 +679,11 @@ window.AJ = window.AJ || {};
     {
       "id": "eco_primer_laburo_pasantia",
       "problematica": "economia",
-      "situacion": "Una empresa de servicios del pueblo te llama: necesitan dos chicos para una changa de tres meses cargando datos en la computadora. Pagan poco y en negro, pero es el primer laburo formal-ish que se le aparece a varios de la agencia. Le pedís al dueño que los anote en blanco y te dice que así no le cierran los números, que es tomar o dejar.",
+      "situacion": "Una empresa de servicios de la localidad te llama: necesitan dos jóvenes para una changa de tres meses cargando datos en la computadora. Pagan poco y en negro, pero es el primer trabajo casi formal que se le aparece a parte de la agencia. Le pedís al dueño que los anote en blanco y te dice que así no le cierran los números, que es tomar o dejar.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Mandás a los dos pibes nomás, en negro, porque la experiencia y la plata les viene bárbaro.",
+          "texto": "Mandás a dos jóvenes nomás, en negro, porque la experiencia y la plata les vienen bien.",
           "impactos": {
             "agencia": 0,
             "vinculoEscolar": 0,
@@ -691,12 +691,12 @@ window.AJ = window.AJ || {};
             "confianza": 8,
             "conviccion": -10
           },
-          "reaccion": "Los chicos arrancan contentos con su primer sueldo, aunque vos sabés que quedaron sin ningún respaldo.",
+          "reaccion": "Arrancan con la alegría del primer sueldo, aunque vos sabés que quedaron sin ningún respaldo.",
           "requiereTirada": false
         },
         {
           "id": "b",
-          "texto": "Le decís que sin blanqueo no hay trato y se cae la changa para los pibes.",
+          "texto": "Le decís que sin blanqueo no hay trato y se cae la changa.",
           "impactos": {
             "agencia": -1,
             "vinculoEscolar": 3,
@@ -704,7 +704,7 @@ window.AJ = window.AJ || {};
             "confianza": -10,
             "conviccion": 12
           },
-          "reaccion": "El dueño corta y llama a otros; los pibes se quedan sin laburo y te miran medio caído, pero entendiendo.",
+          "reaccion": "El dueño corta y llama a otra gente; se quedan sin trabajo y te miran con desánimo, pero entienden.",
           "requiereTirada": false
         },
         {
@@ -717,7 +717,7 @@ window.AJ = window.AJ || {};
             "confianza": 3,
             "conviccion": -3
           },
-          "reaccion": "Los pibes laburan igual de informal, pero salen con un registro propio de lo que saben hacer.",
+          "reaccion": "Trabajan igual de informal, pero salen con un registro propio de lo que saben hacer.",
           "requiereTirada": true
         }
       ]
@@ -725,7 +725,7 @@ window.AJ = window.AJ || {};
     {
       "id": "eco_capacitacion_subsidio",
       "problematica": "economia",
-      "situacion": "Conseguís cupo en una capacitación paga de oficios (panadería, instalaciones, costura) que sirve un montón. Hay diez lugares y veinte pibes anotados. Un concejal te ofrece bancar la diferencia de plata que falta para sumar más cupos, pero pide que en la foto de cierre estén él y solo los chicos que él te marque en una lista.",
+      "situacion": "Conseguís cupo en una capacitación paga de oficios (panadería, instalaciones, costura) que sirve un montón. Hay diez lugares y veinte jóvenes en la lista. Un concejal te ofrece bancar la diferencia de plata que falta para sumar más cupos, pero pide que en la foto de cierre estén él y solo quienes él te marque en una lista.",
       "opciones": [
         {
           "id": "a",
@@ -737,7 +737,7 @@ window.AJ = window.AJ || {};
             "confianza": 10,
             "conviccion": -12
           },
-          "reaccion": "Entran más pibes a capacitarse, pero la mitad de los lugares los puso un dedo de afuera y se nota.",
+          "reaccion": "Entran más jóvenes a capacitarse, pero la mitad de los lugares los puso un dedo de afuera y se nota.",
           "requiereTirada": false
         },
         {
@@ -750,7 +750,7 @@ window.AJ = window.AJ || {};
             "confianza": -8,
             "conviccion": 12
           },
-          "reaccion": "El sorteo es transparente y nadie se queja, pero quedan diez pibes afuera y el concejal se ofende.",
+          "reaccion": "El sorteo es transparente y nadie se queja, pero quedan diez jóvenes afuera y el concejal se ofende.",
           "requiereTirada": false
         },
         {
@@ -771,11 +771,11 @@ window.AJ = window.AJ || {};
     {
       "id": "con_antena_paraje",
       "problematica": "conectividad",
-      "situacion": "Los pibes del paraje, a 40 km del pueblo, no tienen señal ni para mandar un mensaje. Para que lleguen a la agencia hay que resolverles la conexión, y aparecen tres caminos: una antena comunitaria que sale plata, pedirle al intendente que la ponga él, o armar una movida con el club rural que ya tiene un mástil.",
+      "situacion": "En el paraje, a 40 km de la localidad, la juventud no tiene señal ni para mandar un mensaje. Para que lleguen a la agencia hay que resolverles la conexión, y aparecen tres caminos: una antena comunitaria que sale plata, pedirle al intendente que la ponga él, o armar una movida con el club rural que ya tiene un mástil.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Bancás de tu presupuesto una antena comunitaria en el paraje para que los pibes tengan señal propia.",
+          "texto": "Bancás de tu presupuesto una antena comunitaria en el paraje para que haya señal propia.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 5,
@@ -783,7 +783,7 @@ window.AJ = window.AJ || {};
             "confianza": -12,
             "conviccion": 6
           },
-          "reaccion": "Los pibes del paraje empiezan a aparecer en los grupos y te mandan audios agradeciendo."
+          "reaccion": "La juventud del paraje empieza a aparecer en los grupos y te manda audios agradeciendo."
         },
         {
           "id": "b",
@@ -799,7 +799,7 @@ window.AJ = window.AJ || {};
         },
         {
           "id": "c",
-          "texto": "Te juntás con el club rural y compartís el mástil que ya tienen, poniendo vos el laburo de cableado.",
+          "texto": "Te juntás con el club rural y compartís el mástil que ya tienen, poniendo vos el trabajo de cableado.",
           "impactos": {
             "agencia": 1,
             "vinculoEscolar": 6,
@@ -814,11 +814,11 @@ window.AJ = window.AJ || {};
     {
       "id": "con_wifi_o_datos",
       "problematica": "conectividad",
-      "situacion": "La agencia no tiene plata para todo y hay que elegir dónde meter la conectividad. Podés poner un punto digital con WiFi libre en el local, pasarles datos a los referentes pibes para que laburen desde el celu, o cerrar un canje con la radio para difundir todo por aire y ahorrarte internet.",
+      "situacion": "La agencia no tiene plata para todo y hay que elegir dónde meter la conectividad. Podés poner un punto digital con WiFi libre en el local, pasarles datos a referentes jóvenes para que trabajen desde el celu, o cerrar un canje con la radio para difundir todo por aire y ahorrarte internet.",
       "opciones": [
         {
           "id": "a",
-          "texto": "Instalás un punto digital con WiFi libre en el local para que los pibes vengan a usarlo.",
+          "texto": "Instalás un punto digital con WiFi libre en el local para que la juventud venga a usarlo.",
           "impactos": {
             "agencia": 2,
             "vinculoEscolar": 7,
@@ -826,7 +826,7 @@ window.AJ = window.AJ || {};
             "confianza": -10,
             "conviccion": 4
           },
-          "reaccion": "El local se llena de pibes pegados al router y algunos vienen sólo por el WiFi, pero al menos vienen."
+          "reaccion": "El local se llena de jóvenes al lado del router y hay quien viene sólo por el WiFi, pero al menos vienen."
         },
         {
           "id": "b",
@@ -838,7 +838,7 @@ window.AJ = window.AJ || {};
             "confianza": -6,
             "conviccion": 2
           },
-          "reaccion": "Los referentes responden al toque desde el celu, aunque uno ya te avisó que el saldo se le vuela."
+          "reaccion": "Responden enseguida desde el celu, aunque ya te avisaron que el saldo se les vuela."
         },
         {
           "id": "c",
@@ -850,14 +850,14 @@ window.AJ = window.AJ || {};
             "confianza": 7,
             "conviccion": -2
           },
-          "reaccion": "La radio te da un espacio fijo pero los pibes que no escuchan AM se quedan afuera de la rosca."
+          "reaccion": "La radio te da un espacio fijo pero quienes no escuchan AM se quedan afuera."
         }
       ]
     },
     {
       "id": "con_caida_red_evento",
       "problematica": "conectividad",
-      "situacion": "Justo el día del evento grande se cae toda la red del pueblo y no podés cargar inscripciones ni mostrar nada online. Tenés que decidir al toque: seguir todo a papel y reírte del bajón, suspender y reprogramar para no quedar mal, o pedirle el equipo de internet satelital al concejal que justo lo tiene.",
+      "situacion": "Justo el día del evento grande se cae toda la red de la localidad y no podés cargar inscripciones ni mostrar nada online. Tenés que decidir ya: seguir todo a papel y reírte del bajón, suspender y reprogramar para no quedar mal, o pedirle el equipo de internet satelital al concejal que justo lo tiene.",
       "opciones": [
         {
           "id": "a",
@@ -869,7 +869,7 @@ window.AJ = window.AJ || {};
             "confianza": 2,
             "conviccion": 5
           },
-          "reaccion": "Los pibes se cuelgan anotándose con birome y al final queda una jornada medio analógica pero copada."
+          "reaccion": "La gente se anota con birome y al final queda una jornada medio analógica pero linda."
         },
         {
           "id": "b",
@@ -881,7 +881,7 @@ window.AJ = window.AJ || {};
             "confianza": -4,
             "conviccion": -1
           },
-          "reaccion": "Algunos pibes pegan la vuelta puteando y te cuesta convencerlos de que vuelvan otro día."
+          "reaccion": "Parte del grupo pega la vuelta protestando y te cuesta convencerla de que vuelva otro día."
         },
         {
           "id": "c",
@@ -893,7 +893,7 @@ window.AJ = window.AJ || {};
             "confianza": 6,
             "conviccion": -9
           },
-          "reaccion": "El concejal te trae el equipo enseguida y se queda todo el evento sacándose fotos con los pibes."
+          "reaccion": "El concejal te trae el equipo enseguida y se queda todo el evento sacándose fotos con el grupo."
         }
       ]
     }

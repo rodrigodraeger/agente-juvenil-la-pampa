@@ -24,16 +24,18 @@ AJ.Gestion.Anio = (function () {
   const TEMPORADAS = [
     { id: 'verano', nombre: 'Verano', meses: 'dic–feb',
       clima: 'Colonias, pileta, aire libre. La escuela no está: el vínculo escolar pesa menos y mandan los espacios abiertos.' },
-    { id: 'laburo', nombre: 'Laburo fuerte', meses: 'mar–jun',
-      clima: 'Escuela activa y Agencia a full. La temporada de fondo, donde se construye lo que después se luce.' },
+    { id: 'laburo', nombre: 'Trabajo fuerte', meses: 'mar–jun',
+      clima: 'Escuela activa y Agencia a pleno. La temporada de fondo, donde se construye lo que después se luce.' },
     { id: 'invierno', nombre: 'Receso de invierno', meses: 'jul',
       clima: 'Todo bajo techo; el ritmo baja un cambio. Buen momento para talleres y planificar lo que viene.' },
     { id: 'segunda', nombre: 'Segunda mitad', meses: 'ago–nov', climax: true, faro: 'Mes de las Juventudes',
-      clima: 'La energía sube hacia SEPTIEMBRE, el Mes de las Juventudes: el finde-faro donde se cobran o se lucen las decisiones del año.' },
+      clima: 'La energía sube hacia SEPTIEMBRE, el Mes de las Juventudes: el finde donde se cobran o se lucen las decisiones del año.' },
   ];
 
-  function activo() {
-    return !!(AJ.CONFIG && AJ.CONFIG.modoGestion && AJ.CONFIG.relojTemporadas && AJ.CONFIG.modoAnual);
+  // Con una partida (estado) el año sólo corre en el modo que lo incluye (js/modos.js).
+  function activo(estado) {
+    if (!(AJ.CONFIG && AJ.CONFIG.modoGestion && AJ.CONFIG.relojTemporadas && AJ.CONFIG.modoAnual)) return false;
+    return !estado || !AJ.Modo || AJ.Modo.de(estado).anual;
   }
 
   // Estado del año (migración defensiva). idx 0..3 = temporada del año; anio 1..

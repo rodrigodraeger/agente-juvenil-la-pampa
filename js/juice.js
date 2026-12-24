@@ -90,7 +90,7 @@ AJ.Juice = (function () {
       const n = 8;
       for (let i = 0; i < n; i++) {
         const ang = (Math.PI * 2 * i) / n;
-        const t = scene.add.text(x, y, '✨', { fontSize: '20px' })
+        const t = scene.add.text(x, y, '*', { fontSize: '20px' })
           .setOrigin(0.5).setDepth(11000).setScrollFactor(0);
         scene.tweens.add({
           targets: t, x: x + Math.cos(ang) * 60, y: y + Math.sin(ang) * 60,

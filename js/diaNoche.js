@@ -42,8 +42,8 @@ AJ.DiaNoche = class {
 
     // Reloj arriba al centro.
     this.reloj = this.scene.add.text(W / 2, 10, '', {
-      fontFamily: 'monospace', fontSize: '16px', color: '#fff7e6',
-      backgroundColor: '#2a1f12cc', padding: { x: 10, y: 5 },
+      fontFamily: 'Chivo', fontSize: '16px', color: '#FFFFFF',
+      backgroundColor: '#222034cc', padding: { x: 10, y: 5 },
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(9000);
 
     this._aplicar();
@@ -79,7 +79,7 @@ AJ.DiaNoche = class {
     if (this.reloj) {
       const hh = String(Math.floor(min / 60)).padStart(2, '0');
       const mm = String(min % 60).padStart(2, '0');
-      this.reloj.setText('Día ' + this.dia + '  ·  ' + hh + ':' + mm + '  ' + this._periodo(min));
+      this.reloj.setText('Día ' + this.dia + ', ' + hh + ':' + mm + '  ' + this._periodo(min));
     }
   }
 
