@@ -302,7 +302,7 @@ Sistema nuevo definido en `GDD_Agente_Juvenil_La_Pampa.md`, **detrás de flags**
 2. **Pendientes técnicos** en `ROADMAP.md` (p. ej. NPCs propios de la Colonia,
    joystick analógico opcional, más recetas, arreglar el solape latente Muni/aguada
    en el mapa base).
-3. **Git:** el remoto es `origin` (github.com/Juventudlapampa/agente-juvenil-la-pampa), rama `master`.
+3. **Git:** el remoto es `origin` (github.com/rodrigodraeger/agente-juvenil-la-pampa), rama `master`.
 
 ## Reglas que NO se negocian
 Sin ES modules. Sin descargas de assets. Sin apuestas/azar con plata. No romper la
