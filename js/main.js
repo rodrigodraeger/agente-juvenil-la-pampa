@@ -142,6 +142,7 @@ AJ.iniciarJuego = function () {
     };
 
     AJ.juego = new Phaser.Game(config);
+    AJ.juego.events.once('ready', function () { AJ.nitidez(AJ.juego, vista.ancho, vista.alto); });
     return AJ.juego;
   } catch (e) {
     console.error('[main] No se pudo iniciar el juego:', e);
@@ -150,6 +151,35 @@ AJ.iniciarJuego = function () {
       '<p style="color:#fff;padding:20px;font-family:sans-serif">' +
       'Ups, no se pudo iniciar el juego. Revisá la consola.</p>';
   }
+};
+
+// Texto nítido con la cámara cercana. El juego sigue trabajando en su tamaño
+// lógico (448x336), pero el lienzo se pinta K veces más grande: se agranda el
+// buffer del canvas y se multiplican por K el viewport y el scissor de WebGL
+// cuando se dibuja a pantalla. Así cámaras, coordenadas y paneles no cambian y
+// los textos (creados con resolución K) salen a definición completa.
+AJ.NITIDEZ = 1;
+AJ.nitidez = function (game, W, H) {
+  const gl = game.renderer && game.renderer.gl;
+  if (!gl) return; // renderer Canvas: queda como estaba
+  const K = Math.max(1, Math.min(4, Math.ceil(Math.min(window.innerWidth / W, window.innerHeight / H) * (window.devicePixelRatio || 1))));
+  if (K === 1) return;
+  let aPantalla = true;
+  const bind = gl.bindFramebuffer.bind(gl), vp = gl.viewport.bind(gl), sc = gl.scissor.bind(gl);
+  gl.bindFramebuffer = function (t, fb) { aPantalla = !fb; bind(t, fb); };
+  gl.viewport = function (x, y, w, h) { return aPantalla ? vp(x * K, y * K, w * K, h * K) : vp(x, y, w, h); };
+  gl.scissor = function (x, y, w, h) { return aPantalla ? sc(x * K, y * K, w * K, h * K) : sc(x, y, w, h); };
+  game.canvas.width = W * K; game.canvas.height = H * K;
+  gl.viewport(0, 0, W, H);
+  gl.scissor(0, 0, W, H); // Phaser no lo repite si su recorte no cambió
+  game.canvas.style.imageRendering = 'auto';
+  AJ.NITIDEZ = K;
+  // Los textos se rasterizan a la definición del lienzo.
+  Phaser.GameObjects.GameObjectFactory.prototype.text = function (x, y, text, style) {
+    const t = new Phaser.GameObjects.Text(this.scene, x, y, text, style);
+    t.setResolution(K);
+    return this.displayList.add(t);
+  };
 };
 
 // Los paneles del lienzo se pensaron para 800x600 y con la cámara cercana no
