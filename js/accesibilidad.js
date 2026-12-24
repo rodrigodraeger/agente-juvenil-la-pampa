@@ -82,7 +82,7 @@ AJ.Accesibilidad = (function () {
       }).setOrigin(0.5).setInteractive({ useHandCursor: true });
       const pintar = () => t.setText(etiqueta + ':  ‹ ' + valorFn() + ' ›');
       pintar();
-      t.on('pointerover', () => t.setBackgroundColor('#4a3a1f'));
+      t.on('pointerover', () => t.setBackgroundColor('#3F3F74'));
       t.on('pointerout', () => t.setBackgroundColor('#00000000'));
       t.on('pointerdown', () => { if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} } onClick(); pintar(); });
       cont.add(t); filas.push(t);

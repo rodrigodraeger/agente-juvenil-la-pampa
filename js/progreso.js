@@ -38,17 +38,17 @@ AJ.Progreso = class {
     this.fondo = this.scene.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0, 0).setInteractive();
     const pw = 480, ph = 540;
     const g = this.scene.add.graphics();
-    g.fillStyle(0x14202a, 0.98); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
-    g.lineStyle(3, 0x7bb8e0, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.fillStyle(0x222034, 0.98); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.lineStyle(3, 0xCBDBFC, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     this.titulo = this.scene.add.text(W / 2, (H - ph) / 2 + 16, 'PROGRESO Y ESTADÍSTICAS', {
-      fontFamily: 'Saira Condensed', fontSize: '20px', color: '#bfe0f5', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '20px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
     this.cuerpo = this.scene.add.text((W - pw) / 2 + 26, (H - ph) / 2 + 52, '', {
-      fontFamily: 'monospace', fontSize: '14px', color: '#FFFFFF', lineSpacing: 6,
+      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF', lineSpacing: 6,
     });
     this.btnVolver = this.scene.add.text(W / 2, (H + ph) / 2 - 26, '« Volver', {
-      fontFamily: 'Chivo', fontSize: '18px', color: '#bfe0f5',
-      backgroundColor: '#234a5a', padding: { x: 14, y: 6 },
+      fontFamily: 'Chivo', fontSize: '18px', color: '#CBDBFC',
+      backgroundColor: '#3F3F74', padding: { x: 14, y: 6 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     this.btnVolver.on('pointerdown', () => {
       if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} }
@@ -74,10 +74,10 @@ AJ.Progreso = class {
     const pct = (this.scene.registro && this.scene.registro.datos) ? this.scene.registro.datos().porcentaje : 0;
     const nombres = { 1: 'La localidad', 2: 'La Colonia', 3: 'El Puesto' };
     const lineas = [
-      'Avance global:    ' + pct + '%',
+      'Avance global: ' + pct + '%',
       'Tiempo (partida): ' + this._fmtTiempo(this.estado.tiempoJugado),
-      'Día de juego:     ' + ((this.estado.tiempo && this.estado.tiempo.dia) || 1),
-      'Monedas:          ¢ ' + ((this.estado.inventario && this.estado.inventario.monedas) || 0),
+      'Día de juego: ' + ((this.estado.tiempo && this.estado.tiempo.dia) || 1),
+      'Monedas: ¢ ' + ((this.estado.inventario && this.estado.inventario.monedas) || 0),
     ];
     // F4: estadísticas acumuladas entre todas las partidas (sólo lectura).
     if (AJ.Stats && AJ.Stats.activo()) {
@@ -96,7 +96,7 @@ AJ.Progreso = class {
     lineas.push('Misiones por localidad:');
     const mpp = this._misionesPorPueblo();
     Object.keys(mpp).forEach((pu) => {
-      lineas.push('  ' + (nombres[pu] || ('Localidad ' + pu)).padEnd(12, ' ') + mpp[pu].de + ' / ' + mpp[pu].total);
+      lineas.push('  ' + (nombres[pu] || ('Localidad ' + pu)) + ': ' + mpp[pu].de + ' / ' + mpp[pu].total);
     });
     lineas.push('');
     lineas.push('Amistad con la vecindad conocida:');
@@ -105,7 +105,7 @@ AJ.Progreso = class {
     if (conocidos.length === 0) lineas.push('  (todavía no conocés a nadie)');
     else conocidos.slice(0, 6).forEach((n) => {
       const af = (this.estado.afinidad && this.estado.afinidad[n.id]) || 0;
-      lineas.push('  ' + (n.nombre + '').slice(0, 20).padEnd(20, ' ') + ' ' + this._corazones(af));
+      lineas.push('  ' + n.nombre + ': ' + this._corazones(af));
     });
     if (conocidos.length > 6) lineas.push('  ...y ' + (conocidos.length - 6) + ' más');
     this.cuerpo.setText(lineas.join('\n'));

@@ -49,7 +49,7 @@ AJ.Menu = class {
     const W = this.scene.scale.width;
     const t = this.scene.add.text(W / 2, y, texto, {
       fontFamily: 'Chivo', fontSize: '20px', color: color || '#FFFFFF',
-      backgroundColor: '#00000000', padding: { x: 14, y: 8 },
+      backgroundColor: '#00000000', padding: { x: 14, y: 6 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     t.on('pointerover', () => t.setBackgroundColor('#3F3F74'));
     t.on('pointerout', () => t.setBackgroundColor('#00000000'));
@@ -74,7 +74,7 @@ AJ.Menu = class {
   _render() {
     this._limpiarFilas();
     const H = this.scene.scale.height;
-    const y0 = H / 2 - 70;
+    const y0 = H / 2 - 96;
     if (this.vista === 'menu') {
       this.titulo.setText('PAUSA');
       const muteTxt = (AJ.Sonido && AJ.Sonido.estaMuteado()) ? 'Sonido: apagado' : 'Sonido: encendido';
@@ -103,7 +103,7 @@ AJ.Menu = class {
         'Moverse:  flechas / WASD',
         '          o joystick / d-pad (celular)',
         'Interactuar:  Espacio / E / botón E',
-        'Pausa:  P  (o el botón ☰)',
+        'Pausa:  P  (o el botón Menú)',
         'Hablá con la vecindad para misiones',
         'y amistad. Viajá entre localidades',
         'por los carteles de salida.',
@@ -136,7 +136,7 @@ AJ.Menu = class {
       }).setOrigin(0.5, 0);
       this.filas.add(aviso);
       this._boton(H / 2 + 30, 'No, cancelar', () => { this.vista = 'menu'; this._render(); });
-      this._boton(H / 2 + 74, 'SÍ, BORRAR Y REINICIAR', () => this._reiniciar(), '#e06a4a');
+      this._boton(H / 2 + 74, 'SÍ, BORRAR Y REINICIAR', () => this._reiniciar(), '#AC3232');
     }
   }
 

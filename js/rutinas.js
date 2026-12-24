@@ -289,7 +289,7 @@ AJ.Afinidad = class {
     if (v >= 60) return 'Amistad';
     if (v >= 40) return 'Trato conocido';
     if (v >= 20) return 'Saludo y vuelta';
-    return 'Recién llegado';
+    return 'Todavía no se conocen';
   }
 
   _crearUI() {
@@ -316,13 +316,15 @@ AJ.Afinidad = class {
     const titulo = this.scene.add.text(0, -ph / 2 + 18, 'CUADERNO: Vecindad', {
       fontFamily: 'Saira Condensed', fontSize: '20px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
-    this.lista = this.scene.add.text(-pw / 2 + 24, -ph / 2 + 56, '', {
-      fontFamily: 'monospace', fontSize: '15px', color: '#FFFFFF', lineSpacing: 8,
+    // Tres columnas con el mismo interlineado: nombre, corazones y trato.
+    const col = (x) => this.scene.add.text(x, -ph / 2 + 56, '', {
+      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF', lineSpacing: 9,
     });
+    this.lista = col(-pw / 2 + 24); this.listaC = col(-pw / 2 + 230); this.listaE = col(-pw / 2 + 300);
     const ayuda = this.scene.add.text(0, ph / 2 - 22, 'Hablá con la vecindad para sumar amistad (C para cerrar)', {
       fontFamily: 'Chivo', fontSize: '12px', color: '#CBDBFC',
     }).setOrigin(0.5, 0.5);
-    this.panel.add([fondo, titulo, this.lista, ayuda]);
+    this.panel.add([fondo, titulo, this.lista, this.listaC, this.listaE, ayuda]);
     AJ.encajar(this.scene, this.panel, pw, ph);
   }
 
@@ -343,11 +345,8 @@ AJ.Afinidad = class {
     if (!this.lista) return;
     const mgr = this.scene.npcManager;
     if (!mgr) { this.lista.setText('(sin vecindad)'); return; }
-    const lineas = mgr.npcs.map((n) => {
-      const v = this.nivel(n.id);
-      const nombre = (n.nombre + '').padEnd(20, ' ').slice(0, 20);
-      return nombre + ' ' + this._corazones(v) + '  ' + this._etiqueta(v);
-    });
-    this.lista.setText(lineas.join('\n'));
+    this.lista.setText(mgr.npcs.map((n) => n.nombre).join('\n'));
+    this.listaC.setText(mgr.npcs.map((n) => this._corazones(this.nivel(n.id))).join('\n'));
+    this.listaE.setText(mgr.npcs.map((n) => this._etiqueta(this.nivel(n.id))).join('\n'));
   }
 };

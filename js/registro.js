@@ -95,17 +95,17 @@ AJ.Registro = class {
     this.fondo = this.scene.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0, 0).setInteractive();
     const pw = 460, ph = 400;
     const g = this.scene.add.graphics();
-    g.fillStyle(0x1f2a14, 0.98); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
-    g.lineStyle(3, 0xa8e063, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.fillStyle(0x222034, 0.98); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.lineStyle(3, 0xCBDBFC, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     this.titulo = this.scene.add.text(W / 2, (H - ph) / 2 + 16, 'REGISTRO DEL AGENTE', {
-      fontFamily: 'Saira Condensed', fontSize: '22px', color: '#cde9a0', fontStyle: 'bold',
+      fontFamily: 'Saira Condensed', fontSize: '22px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
     this.cuerpo = this.scene.add.text((W - pw) / 2 + 26, (H - ph) / 2 + 56, '', {
       fontFamily: 'Chivo', fontSize: '15px', color: '#FFFFFF', lineSpacing: 7,
     });
     this.btnVolver = this.scene.add.text(W / 2, (H + ph) / 2 - 28, '« Volver', {
-      fontFamily: 'Chivo', fontSize: '18px', color: '#cde9a0',
-      backgroundColor: '#3a5a1f', padding: { x: 14, y: 6 },
+      fontFamily: 'Chivo', fontSize: '18px', color: '#CBDBFC',
+      backgroundColor: '#3F3F74', padding: { x: 14, y: 6 },
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     this.btnVolver.on('pointerdown', () => {
       if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} }

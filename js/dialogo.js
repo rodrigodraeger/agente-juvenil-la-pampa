@@ -27,11 +27,11 @@ AJ.Dialogo = class {
 
     // P3: con uiPulida, el panel es un poco más alto y el texto más grande.
     const pulida = !!(AJ.CONFIG && AJ.CONFIG.uiPulida);
-    if (pulida) alto = 142;
+    if (pulida) alto = 104;
     const top = H - alto - margen;
     // E2: tamaños base (la accesibilidad los escala en _render).
-    this._fsCuerpoBase = pulida ? 18 : 17;
-    this._fsNombreBase = pulida ? 19 : 18;
+    this._fsCuerpoBase = pulida ? 13 : 17;
+    this._fsNombreBase = pulida ? 13 : 18;
     this._revelando = false;
 
     // Panel
@@ -46,28 +46,28 @@ AJ.Dialogo = class {
     if (pulida) {
       this.placa = this.scene.add.graphics();
       this.placa.fillStyle(0xAC3232, 0.95);
-      this.placa.fillRoundedRect(margen + 10, top - 14, 220, 30, 4);
+      this.placa.fillRoundedRect(margen + 10, top - 11, 170, 22, 4);
       this.placa.lineStyle(2, 0xCBDBFC, 1);
-      this.placa.strokeRoundedRect(margen + 10, top - 14, 220, 30, 4);
+      this.placa.strokeRoundedRect(margen + 10, top - 11, 170, 22, 4);
       elementos.push(this.placa);
     }
 
     // Nombre del que habla
-    this.txtNombre = this.scene.add.text(margen + (pulida ? 22 : 18), top + (pulida ? -10 : 10), '', {
-      fontFamily: 'Chivo', fontSize: pulida ? '19px' : '18px', color: '#FFFFFF',
+    this.txtNombre = this.scene.add.text(margen + (pulida ? 22 : 18), top + (pulida ? -8 : 10), '', {
+      fontFamily: 'Chivo', fontSize: pulida ? '13px' : '18px', color: '#FFFFFF',
       fontStyle: 'bold',
     });
     if (!pulida) this.txtNombre.setColor('#CBDBFC');
 
     // Cuerpo del texto
-    this.txtCuerpo = this.scene.add.text(margen + 18, top + (pulida ? 30 : 40), '', {
-      fontFamily: 'Chivo', fontSize: pulida ? '18px' : '17px', color: '#FFFFFF',
-      wordWrap: { width: W - margen * 2 - 36 }, lineSpacing: pulida ? 6 : 4,
+    this.txtCuerpo = this.scene.add.text(margen + 18, top + (pulida ? 20 : 40), '', {
+      fontFamily: 'Chivo', fontSize: pulida ? '13px' : '17px', color: '#FFFFFF',
+      wordWrap: { width: W - margen * 2 - 36 }, lineSpacing: pulida ? 5 : 4,
     });
 
     // Indicador "continuar"
-    this.txtMas = this.scene.add.text(W - margen - 34, H - margen - 28, '▼', {
-      fontFamily: 'Chivo', fontSize: '18px', color: '#CBDBFC',
+    this.txtMas = this.scene.add.text(W - margen - 24, H - margen - 22, '▼', {
+      fontFamily: 'Chivo', fontSize: '13px', color: '#CBDBFC',
     });
 
     elementos.push(this.txtNombre, this.txtCuerpo, this.txtMas);

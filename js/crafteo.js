@@ -121,12 +121,12 @@ AJ.Crafteo = class {
   _juntarLena(tx, ty) {
     const key = tx + ',' + ty, dia = this._diaActual();
     if (this.lenaPorDia[key] === dia) {
-      this._flotante('Ya juntaste acá hoy', tx, ty, '#cccccc');
+      this._flotante('Ya juntaste acá hoy', tx, ty, '#FFFFFF');
       return;
     }
     this.lenaPorDia[key] = dia;
     this._agregar('lena', 1);
-    this._flotante('+1 leña', tx, ty, '#c8a05a');
+    this._flotante('+1 leña', tx, ty, '#CBDBFC');
     this._guardar();
     if (this.menuAbierto) this._refrescarMenu();
   }
@@ -176,7 +176,7 @@ AJ.Crafteo = class {
       fontFamily: 'Saira Condensed', fontSize: '20px', color: '#CBDBFC', fontStyle: 'bold',
     }).setOrigin(0.5, 0);
     this.stock = this.scene.add.text(0, -ph / 2 + 44, '', {
-      fontFamily: 'Chivo', fontSize: '14px', color: '#cfe8a0',
+      fontFamily: 'Chivo', fontSize: '14px', color: '#CBDBFC',
     }).setOrigin(0.5, 0);
     this.menu.add([fondo, this.titulo, this.stock]);
 
@@ -185,7 +185,7 @@ AJ.Crafteo = class {
     AJ.RECETAS.forEach((rec, i) => {
       const y = -ph / 2 + 80 + i * 48;
       const fila = this.scene.add.text(-pw / 2 + 24, y, '', {
-        fontFamily: 'monospace', fontSize: '15px', color: '#FFFFFF',
+        fontFamily: 'Chivo', fontSize: '15px', color: '#FFFFFF',
         backgroundColor: '#00000000', padding: { x: 6, y: 6 }, fixedWidth: pw - 48,
       }).setInteractive({ useHandCursor: true });
       fila.on('pointerover', () => { if (this._alcanza(rec.cuesta)) fila.setBackgroundColor('#3F3F74'); });
@@ -230,9 +230,9 @@ AJ.Crafteo = class {
       const premio = [];
       if (rec.da.monedas) premio.push('+' + rec.da.monedas + '¢');
       if (rec.da.item) premio.push(rec.da.item);
-      fila.setText('[' + tecla + '] ' + rec.nombre.padEnd(20, ' ') +
+      fila.setText('[' + tecla + '] ' + rec.nombre + ':  ' +
         '  ' + costo + '  da ' + premio.join(' '));
-      fila.setColor(puede ? '#FFFFFF' : '#8a8276');
+      fila.setColor(puede ? '#FFFFFF' : '#CBDBFC');
     });
   }
 
