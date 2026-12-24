@@ -296,9 +296,9 @@ AJ.Afinidad = class {
     const W = this.scene.scale.width, H = this.scene.scale.height;
 
     // Botón "♥ Vecinos" (debajo del HUD básico).
-    this.boton = this.scene.add.text(10, 40, '♥ Vecindad', {
-      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF',
-      backgroundColor: '#AC3232cc', padding: { x: 8, y: 4 },
+    this.boton = this.scene.add.text(6, 24, 'Vecindad', {
+      fontFamily: 'Chivo', fontSize: '10px', color: '#FFFFFF', fontStyle: 'bold',
+      backgroundColor: '#AC3232', padding: { x: 5, y: 3 },
     }).setScrollFactor(0).setDepth(9000).setInteractive({ useHandCursor: true });
     this.boton.on('pointerdown', () => this.alternar());
 
@@ -323,6 +323,7 @@ AJ.Afinidad = class {
       fontFamily: 'Chivo', fontSize: '12px', color: '#CBDBFC',
     }).setOrigin(0.5, 0.5);
     this.panel.add([fondo, titulo, this.lista, ayuda]);
+    AJ.encajar(this.scene, this.panel, pw, ph);
   }
 
   alternar() { this.abierto ? this.cerrar() : this.abrir(); }

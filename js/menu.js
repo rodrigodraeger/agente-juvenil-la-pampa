@@ -41,6 +41,7 @@ AJ.Menu = class {
     this.filas = this.scene.add.container(0, 0);
 
     this.cont.add([this.fondo, this.panelG, this.titulo, this.filas]);
+    AJ.encajar(this.scene, this.cont, pw, ph, this.fondo);
   }
 
   // --- Construcción de botones de fila ---
@@ -83,7 +84,7 @@ AJ.Menu = class {
       // Sub-menú "Registro / Opciones" sólo si hay algo que mostrar ahí.
       if (this._hayExtras()) this._boton(y0 + 132, 'Registro / Opciones', () => { this.vista = 'extras'; this._render(); });
       const dy = this._hayExtras() ? 44 : 0;
-      this._boton(y0 + 132 + dy, 'Reiniciar partida', () => { this.vista = 'confirmar'; this._render(); }, '#e0a04a');
+      this._boton(y0 + 132 + dy, 'Reiniciar partida', () => { this.vista = 'confirmar'; this._render(); }, '#CBDBFC');
       this._boton(y0 + 176 + dy, 'Volver al título', () => this._volverTitulo());
     } else if (this.vista === 'extras') {
       this.titulo.setText('REGISTRO / OPCIONES');
@@ -125,7 +126,7 @@ AJ.Menu = class {
       this.filas.add(aviso);
       // Doble confirmación: primero "Sí, quiero reiniciar", luego "CONFIRMAR".
       this._boton(H / 2 + 30, 'No, volver', () => { this.vista = 'menu'; this._render(); });
-      this._boton(H / 2 + 74, 'Sí, quiero reiniciar', () => { this.vista = 'confirmar2'; this._render(); }, '#e0a04a');
+      this._boton(H / 2 + 74, 'Sí, quiero reiniciar', () => { this.vista = 'confirmar2'; this._render(); }, '#CBDBFC');
     } else if (this.vista === 'confirmar2') {
       this.titulo.setText('CONFIRMAR');
       const W = this.scene.scale.width;

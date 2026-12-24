@@ -268,7 +268,7 @@ AJ.Gestion.CicloUI = (function () {
     const cont = _el('div', 'gestion-medidores');
     D.MEDIDORES.forEach((m) => {
       const row = _el('div', 'gestion-med-row');
-      row.appendChild(_el('span', 'gestion-med-nom', m.abrev));
+      row.appendChild(_el('span', 'gestion-med-nom', m.nombre));
       const bar = _el('div', 'gestion-med-bar');
       const fill = _el('div', 'gestion-med-fill');
       const v = e.medidores[m.id], pct = Math.round((v - m.min) / (m.max - m.min) * 100);

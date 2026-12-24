@@ -190,42 +190,66 @@ AJ.Art = (function () {
 
   // Dibuja al agente mirando una dirección con un frame de paso.
   // dir: 'abajo'|'arriba'|'izq'|'der'  paso: 0 (quieto) | 1 | 2
+  // Personaje de 16x24 con contorno oscuro, para que pegue con las baldosas de
+  // Tiny Town. Cada pieza es [x, y, ancho, alto, color]: primero se pintan todas
+  // corridas un píxel hacia los cuatro lados en el color del contorno y después
+  // encima con su color. El agente usa gorra con visera; el resto lleva pelo.
+  const CONTORNO = 0x3f2832;
   function dibujarAgente(g, dir, paso) {
     g.clear();
-    const cx = 8;
-    // Sombra
-    g.fillStyle(0x000000, 0.18); g.fillEllipse(cx, 23, 11, 3);
-    // Piernas (con leve desfase de caminata)
-    const desf = paso === 1 ? 2 : paso === 2 ? -2 : 0;
-    g.fillStyle(PAL.pantalon, 1);
-    g.fillRect(cx - 3, 17, 3, 5); g.fillRect(cx, 17, 3, 5);
-    g.fillStyle(PAL.zapato, 1);
-    g.fillRect(cx - 3 - (desf > 0 ? desf : 0), 21, 3, 2);
-    g.fillRect(cx + (desf < 0 ? -desf : 0), 21, 3, 2);
-    // Cuerpo / camisa
-    g.fillStyle(PAL.camisa, 1); g.fillRect(cx - 4, 11, 8, 7);
-    g.fillStyle(PAL.camisaB, 1); g.fillRect(cx - 4, 16, 8, 2);
-    // Brazos
-    g.fillStyle(PAL.piel, 1); g.fillRect(cx - 5, 12, 1, 5); g.fillRect(cx + 4, 12, 1, 5);
-    // Cabeza
-    g.fillStyle(PAL.piel, 1); g.fillRect(cx - 3, 4, 6, 7);
-    // Gorra de agente
-    g.fillStyle(PAL.gorra, 1); g.fillRect(cx - 4, 3, 8, 3);
-    g.fillStyle(darken(PAL.gorra, 15), 1); g.fillRect(cx - 4, 5, 8, 1);
-    // Rasgos según dirección
-    g.fillStyle(0x2a2018, 1);
-    if (dir === 'abajo') {
-      g.fillRect(cx - 2, 7, 1, 1); g.fillRect(cx + 1, 7, 1, 1);
-      g.fillStyle(PAL.pelo, 1); g.fillRect(cx - 3, 6, 1, 2); g.fillRect(cx + 2, 6, 1, 2);
-    } else if (dir === 'arriba') {
-      g.fillStyle(PAL.pelo, 1); g.fillRect(cx - 3, 6, 6, 3);
-    } else if (dir === 'izq') {
-      g.fillRect(cx - 2, 7, 1, 1);
-      g.fillStyle(PAL.pelo, 1); g.fillRect(cx + 2, 6, 1, 3);
-    } else if (dir === 'der') {
-      g.fillRect(cx + 1, 7, 1, 1);
-      g.fillStyle(PAL.pelo, 1); g.fillRect(cx - 3, 6, 1, 3);
+    const lado = dir === 'izq' || dir === 'der';
+    const conGorra = PAL.gorra !== PAL.pelo;
+    const pelo = conGorra ? PAL.gorra : PAL.pelo;
+    const sombra = darken(PAL.piel, 12);
+    const P = [];
+    // Piernas: en cada paso una se levanta un píxel.
+    const izqAlta = paso === 1 ? 1 : 0, derAlta = paso === 2 ? 1 : 0;
+    if (lado) {
+      // De costado las piernas se abren al caminar.
+      const ab = paso === 0 ? 0 : 1;
+      P.push([6 - ab, 17, 2, 4 - izqAlta, PAL.pantalon], [8 + ab, 17, 2, 4 - derAlta, PAL.pantalon]);
+      P.push([6 - ab, 21 - izqAlta, 2, 2, PAL.zapato], [8 + ab, 21 - derAlta, 2, 2, PAL.zapato]);
+    } else {
+      P.push([5, 17, 3, 4 - izqAlta, PAL.pantalon], [8, 17, 3, 4 - derAlta, PAL.pantalon]);
+      P.push([5, 21 - izqAlta, 3, 2, PAL.zapato], [8, 21 - derAlta, 3, 2, PAL.zapato]);
     }
+    // Torso y brazos (manga y mano).
+    if (lado) {
+      P.push([6, 11, 4, 6, PAL.camisa], [6, 16, 4, 1, PAL.camisaB]);
+      const bx = 7 + (paso === 1 ? -1 : paso === 2 ? 1 : 0);
+      P.push([bx, 12, 2, 3, PAL.camisaB], [bx, 15, 2, 1, PAL.piel]);
+    } else {
+      P.push([5, 11, 6, 6, PAL.camisa], [5, 16, 6, 1, PAL.camisaB]);
+      P.push([4, 12, 1, 3, PAL.camisa], [11, 12, 1, 3, PAL.camisa]);
+      P.push([4, 15 - derAlta, 1, 1, PAL.piel], [11, 15 - izqAlta, 1, 1, PAL.piel]);
+    }
+    // Cabeza redondeada: un bloque angosto y otro ancho encima.
+    P.push([5, 4, 6, 7, PAL.piel], [4, 5, 8, 5, PAL.piel]);
+    P.push([5, 10, 6, 1, sombra]);
+    // Pelo o gorra.
+    if (dir === 'arriba') {
+      P.push([5, 3, 6, 2, pelo], [4, 4, 8, 6, pelo]);
+      if (conGorra) P.push([4, 8, 8, 2, PAL.pelo]);
+    } else {
+      P.push([5, 3, 6, 2, pelo], [4, 4, 8, 2, pelo]);
+      if (conGorra) {
+        const vis = darken(PAL.gorra, 18);
+        if (dir === 'abajo') P.push([4, 6, 8, 1, vis]);
+        else if (dir === 'izq') P.push([3, 6, 6, 1, vis], [10, 6, 2, 3, PAL.pelo]);
+        else P.push([7, 6, 6, 1, vis], [4, 6, 2, 3, PAL.pelo]);
+      } else if (dir === 'abajo') P.push([4, 6, 1, 2, pelo], [11, 6, 1, 2, pelo]);
+      else if (dir === 'izq') P.push([9, 6, 3, 3, pelo]);
+      else P.push([4, 6, 3, 3, pelo]);
+    }
+    g.fillStyle(0x000000, 0.2); g.fillEllipse(8, 23, 10, 2);
+    g.fillStyle(CONTORNO, 1);
+    P.forEach((r) => g.fillRect(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2));
+    P.forEach((r) => { g.fillStyle(r[4], 1); g.fillRect(r[0], r[1], r[2], r[3]); });
+    // Ojos.
+    g.fillStyle(CONTORNO, 1);
+    if (dir === 'abajo') { g.fillRect(6, 8, 1, 2); g.fillRect(9, 8, 1, 2); }
+    else if (dir === 'izq') g.fillRect(5, 8, 1, 2);
+    else if (dir === 'der') g.fillRect(10, 8, 1, 2);
   }
 
   function personaje(scene) {

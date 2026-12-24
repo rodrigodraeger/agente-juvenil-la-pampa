@@ -39,7 +39,7 @@ AJ.Creditos = (function () {
     g.lineStyle(3, 0xCBDBFC, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     const titulo = scene.add.text(W / 2, (H - ph) / 2 + 18, 'AGENTE JUVENIL', {
       fontFamily: 'Saira Condensed', fontSize: '28px', color: '#CBDBFC', fontStyle: 'bold',
-      stroke: '#1c1a17', strokeThickness: 4,
+      stroke: '#222034', strokeThickness: 4,
     }).setOrigin(0.5, 0);
     const subt = scene.add.text(W / 2, (H - ph) / 2 + 54, 'La Pampa', {
       fontFamily: 'Chivo', fontSize: '20px', color: '#CBDBFC',
@@ -54,6 +54,7 @@ AJ.Creditos = (function () {
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     volver.on('pointerdown', () => { if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} } cerrar(); });
     cont.add([fondo, g, titulo, subt, cuerpo, volver]);
+    AJ.encajar(scene, cont, pw, ph, fondo);
     actual = cont;
     if (AJ.Juice) AJ.Juice.aparecer(scene, cont);
   }

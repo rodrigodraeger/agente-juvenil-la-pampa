@@ -177,6 +177,18 @@ cargadas antes de crear el juego (`js/main.js`). Radio fijo de 4 px. Los paneles
 letra blanca. Nada se distingue solo por color: el resultado del dado cambia el tipo de borde.
 Quedan tres listas en `monospace` (crafteo, progreso, vecindad) porque alinean columnas con espacios.
 
+## Arte del mapa y HUD (diciembre 2026)
+
+- El mapa se dibuja con la hoja de Tiny Town sin recolorear (`assets/tinytown/tilemap.png`, 12 columnas
+  de 16 px) en `Pueblo._dibujarMapa`: mira a los vecinos de cada celda para elegir borde de camino,
+  cordón de plaza y pieza de techo o pared. El mapa lógico (`AJ.Mapa.tex`) no cambió. Sin la hoja
+  cae al dibujo anterior. El recoloreo a DB32 aplastaba las baldosas, por eso no se usa acá.
+- Los personajes siguen por código (`art.js`, `dibujarAgente`) pero con contorno y cabeza redondeada.
+  Falta un pack con caminata en cuatro direcciones; Tiny Town no trae.
+- El HUD fijo (monedas, Vecindad, cuaderno, reloj, estación) es texto de página (`#hud`), copiado
+  cada 250 ms desde los textos del lienzo, que quedan ocultos (`Pueblo._hudPagina`).
+- `AJ.encajar` (`js/main.js`) achica los paneles del lienzo que no entran en la vista de 448x336.
+
 ## Estructura
 
 ```

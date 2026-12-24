@@ -41,9 +41,9 @@ AJ.DiaNoche = class {
       .setOrigin(0, 0).setScrollFactor(0).setDepth(8000);
 
     // Reloj arriba al centro.
-    this.reloj = this.scene.add.text(W / 2, 10, '', {
-      fontFamily: 'Chivo', fontSize: '16px', color: '#FFFFFF',
-      backgroundColor: '#222034cc', padding: { x: 10, y: 5 },
+    this.reloj = this.scene.add.text(W / 2, 6, '', {
+      fontFamily: 'Chivo', fontSize: '11px', color: '#FFFFFF', fontStyle: 'bold',
+      backgroundColor: '#222034', padding: { x: 6, y: 3 },
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(9000);
 
     this._aplicar();

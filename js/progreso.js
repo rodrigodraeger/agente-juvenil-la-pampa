@@ -55,6 +55,7 @@ AJ.Progreso = class {
       this.cerrar();
     });
     this.cont.add([this.fondo, g, this.titulo, this.cuerpo, this.btnVolver]);
+    AJ.encajar(this.scene, this.cont, pw, ph, this.fondo);
   }
 
   _misionesPorPueblo() {

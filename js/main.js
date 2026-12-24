@@ -152,6 +152,19 @@ AJ.iniciarJuego = function () {
   }
 };
 
+// Los paneles del lienzo se pensaron para 800x600 y con la cámara cercana no
+// entran: si el panel (pw x ph) no cabe, se achica el contenedor entero. El
+// fondo que oscurece, si hay, se agranda al revés para seguir tapando todo.
+AJ.encajar = function (scene, cont, pw, ph, fondo) {
+  const W = scene.scale.width, H = scene.scale.height;
+  const k = Math.min(1, (W - 12) / pw, (H - 12) / ph);
+  if (k === 1) return;
+  const enOrigen = cont.x === 0 && cont.y === 0;
+  cont.setScale(k);
+  if (enOrigen) cont.setPosition(W * (1 - k) / 2, H * (1 - k) / 2);
+  if (fondo) fondo.setScale(1 / k).setPosition(-W * (1 / k - 1) / 2, -H * (1 / k - 1) / 2);
+};
+
 // Esperar a que el DOM y Phaser estén listos.
 window.addEventListener('load', function () {
   if (typeof Phaser === 'undefined') {

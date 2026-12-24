@@ -416,24 +416,24 @@ AJ.Misiones = class {
   _crearHUD() {
     const W = this.scene.scale.width;
     // y=62: deja lugar arriba-derecha para el botón de mute (P2).
-    this.hud = this.scene.add.text(W - 12, 62, '', {
-      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF',
-      backgroundColor: '#222034cc', padding: { x: 8, y: 6 },
-      align: 'right', wordWrap: { width: 280 },
-    }).setOrigin(1, 0).setScrollFactor(0).setDepth(9000);
+    this.hud = this.scene.add.text(6, 44, '', {
+      fontFamily: 'Chivo', fontSize: '9px', color: '#FFFFFF', lineSpacing: 2,
+      backgroundColor: '#222034', padding: { x: 5, y: 4 },
+      align: 'left', wordWrap: { width: 150 },
+    }).setOrigin(0, 0).setScrollFactor(0).setDepth(9000);
   }
 
   _actualizarHUD() {
     if (!this.hud) return;
     const m = this._misionActual();
     const total = this._totalPueblo(), hechas = this._completadas();
-    if (!m) { this.hud.setText('★ ¡Misiones cumplidas! (' + hechas + '/' + total + ')'); return; }
+    if (!m) { this.hud.setText('Misiones cumplidas ' + hechas + '/' + total); return; }
     const st = this._estadoDe(m.id);
     let estado = 'Nueva';
     if (st === 'activa') estado = 'En curso';
     else if (st === 'objetivo_ok') estado = '¡Volvé a avisar!';
-    let txt = 'CUADERNO  (' + hechas + '/' + total + ')\n';
-    txt += '▶ ' + m.titulo + '\n';
+    let txt = 'Cuaderno ' + hechas + '/' + total + '\n';
+    txt += m.titulo.toUpperCase() + '\n';
     txt += (st ? m.pista : 'Buscá a ' + this._nombreDe(m.npcInicio) + '.');
     this.hud.setText(txt);
   }

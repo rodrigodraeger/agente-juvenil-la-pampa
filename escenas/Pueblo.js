@@ -43,6 +43,9 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
     // y rellena procedural el resto.
     try { (AJ.Art.preparar || AJ.Art.generarTodo)(this); }
     catch (e) { console.error('[Pueblo] Falló la preparación de arte:', e); }
+    if (AJ.CONFIG.capaArte && !this.textures.exists('tinytown')) {
+      this.load.spritesheet('tinytown', 'assets/tinytown/tilemap.png', { frameWidth: 16, frameHeight: 16 });
+    }
   }
 
   create() {
@@ -229,6 +232,8 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
       else this.scene.start('Titulo');
     });
 
+    this._hudPagina();
+
     // Smoke-test (modo dev): correr al final del create.
     if (AJ.CONFIG.dev && AJ.SmokeTest) {
       this.time.delayedCall(50, () => { try { AJ.SmokeTest.correr(this); } catch (e) { console.error(e); } });
@@ -272,9 +277,64 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
     // Texturas que son "suelo" (siempre de fondo).
     const suelo = new Set(['pasto', 'tierra', 'vereda', 'plaza', 'agua', 'junco', 'arado']);
     this.tilesObjeto = []; // imágenes que ordenan por profundidad (árboles, edificios)
+    // Con la hoja de Tiny Town (12 columnas de 16 px) el mapa se arma mirando a
+    // los vecinos: caminos con borde de pasto, plaza con cordón, casas con techo
+    // de dos filas. El mapa lógico (M.tex) no cambia. Sin la hoja, dibuja como antes.
+    const tt = this.textures.exists('tinytown');
+    const en = (x, y) => (y >= 0 && y < M.ALTO && x >= 0 && x < M.ANCHO) ? M.tex[y][x] : null;
+    const f = (fila, col) => fila * 12 + col;
+    const azar = (x, y) => (((x * 73856093) ^ (y * 19349663)) >>> 0) % 100;
+    const poner = (x, y, frame, depth) => this.add.image(x * T + T / 2, y * T + T / 2, 'tinytown', frame)
+      .setDisplaySize(T, T).setDepth(depth);
+    // Elige la pieza de un bloque de 3x3 según qué vecinos son del mismo grupo.
+    const nueve = (x, y, es, fila0, col0) => {
+      const n = es(en(x, y - 1)), s2 = es(en(x, y + 1)), o = es(en(x - 1, y)), e = es(en(x + 1, y));
+      const fila = (!n && s2) ? 0 : (n && !s2) ? 2 : 1;
+      const col = (!o && e) ? 0 : (o && !e) ? 2 : 1;
+      return f(fila0 + fila, col0 + col);
+    };
+    const esCamino = (k) => k === null || k === 'tierra' || k === 'vereda';
+    const esPlaza = (k) => k === 'plaza' || k === 'monumento';
+    const PIEDRA = { iglesia: true, muni: true, juventud: true };
     for (let y = 0; y < M.ALTO; y++) {
       for (let x = 0; x < M.ANCHO; x++) {
         const clave = M.tex[y][x];
+        if (tt) {
+          const r = azar(x, y);
+          const pasto = () => poner(x, y, r < 10 ? f(0, 1) : r < 13 ? f(0, 2) : f(0, 0), -1000);
+          if (clave === 'pasto') { pasto(); continue; }
+          if (clave === 'tierra' || clave === 'vereda') { poner(x, y, nueve(x, y, esCamino, 1, 0), -1000); continue; }
+          if (clave === 'plaza') { poner(x, y, nueve(x, y, esPlaza, 8, 0), -1000); continue; }
+          if (clave === 'calden') {
+            pasto();
+            if (r % 5 === 0) poner(x, y, f(2, 4), y * T + T);
+            else { poner(x, y, f(1, 4), y * T + T); poner(x, y - 1, f(0, 4), y * T + T); }
+            continue;
+          }
+          const m = /^(.+)_(techo|pared|ventana|puerta)$/.exec(clave || '');
+          if (m) {
+            const pre = m[1] + '_', mio = (k) => !!k && k.indexOf(pre) === 0;
+            let fila = 0; while (mio(en(x, y - fila - 1))) fila++;
+            const izq = !mio(en(x - 1, y)), der = !mio(en(x + 1, y));
+            const piedra = !!PIEDRA[m[1]];
+            let frame;
+            if (fila < 2) {
+              // Techo: gris azulado sobre madera, rojo sobre piedra. Hastial sobre la puerta.
+              let yp = y; while (mio(en(x, yp + 1))) yp++;
+              const c0 = piedra ? 4 : 0;
+              frame = (fila === 1 && /_puerta$/.test(en(x, yp))) ? f(5, c0 + 3)
+                : f(4 + fila, c0 + (izq ? 0 : der ? 2 : 1));
+            } else {
+              const c0 = piedra ? 4 : 0;
+              frame = m[2] === 'puerta' ? f(7, c0 + 1) : m[2] === 'ventana' ? f(7, c0)
+                : f(6, c0 + (izq ? 0 : der ? 3 : 1));
+            }
+            poner(x, y, frame, y * T + T);
+            continue;
+          }
+          if (clave === 'monumento') poner(x, y, f(9, 1), -1000);
+          else if (!suelo.has(clave)) pasto();
+        }
         if (!this.textures.exists(clave)) continue;
         // Textura 16-nativa mostrada a T×T (32 px) en pantalla → ×2 nearest-neighbor.
         // setDisplaySize es robusto: cualquier tamaño de PNG real cae igual a T×T.
@@ -290,17 +350,51 @@ AJ.EscenaPueblo = class extends Phaser.Scene {
     // Carteles de landmarks (texto chico flotante).
     (M.meta.carteles || []).forEach((c) => {
       const t = this.add.text(c.x * T + T / 2, c.y * T - 4, c.texto, {
-        fontFamily: 'Chivo', fontSize: '11px', color: '#fff',
-        backgroundColor: '#000a', padding: { x: 3, y: 1 },
+        fontFamily: 'Chivo', fontSize: '10px', color: '#FFFFFF', fontStyle: 'bold',
+        backgroundColor: '#222034', padding: { x: 3, y: 1 },
       }).setOrigin(0.5, 1).setDepth(5000);
-      t.setAlpha(0.85);
+      t.setAlpha(0.9);
     });
   }
 
+  // El lienzo es pixel art estirado y la letra chica sale dentada: los textos fijos
+  // del HUD se copian a elementos de la página y los del lienzo se ocultan.
+  _hudPagina() {
+    const caja = document.getElementById('hud');
+    if (!caja) return;
+    const fuentes = {
+      'hud-monedas': () => this.hud,
+      'hud-reloj': () => this.diaNoche && this.diaNoche.reloj,
+      'hud-estacion': () => this.estaciones && this.estaciones.cartel,
+      'hud-cuaderno': () => this.misiones && this.misiones.hud,
+    };
+    const bv = document.getElementById('hud-vecindad');
+    const hayVecindad = !!(this.afinidad && this.afinidad.boton);
+    bv.style.display = hayVecindad ? '' : 'none';
+    bv.onclick = () => { bv.blur(); this.afinidad.alternar(); };
+    // Con un panel del lienzo abierto el HUD se esconde para no taparlo.
+    const paneles = () => [this.menu && this.menu.cont, this.afinidad && this.afinidad.panel, this.progreso && this.progreso.cont,
+      this.registro && this.registro.cont, this.crafteo && this.crafteo.menu];
+    const copiar = () => {
+      caja.style.visibility = paneles().some((c) => c && c.visible) ? 'hidden' : '';
+      if (hayVecindad) this.afinidad.boton.setVisible(false);
+      Object.keys(fuentes).forEach((id) => {
+        const t = fuentes[id](), d = document.getElementById(id);
+        if (t) t.setVisible(false);
+        d.textContent = t ? t.text : '';
+        d.style.display = t && t.text ? '' : 'none';
+      });
+    };
+    caja.style.display = 'block';
+    copiar();
+    this.time.addEvent({ delay: 250, loop: true, callback: copiar });
+    this.events.once('shutdown', () => { caja.style.display = 'none'; });
+  }
+
   _crearHUD() {
-    this.hud = this.add.text(10, 10, '', {
-      fontFamily: 'Chivo', fontSize: '14px', color: '#fff',
-      backgroundColor: '#000a', padding: { x: 6, y: 4 },
+    this.hud = this.add.text(6, 6, '', {
+      fontFamily: 'Chivo', fontSize: '11px', color: '#FFFFFF', fontStyle: 'bold',
+      backgroundColor: '#222034', padding: { x: 5, y: 3 },
     }).setScrollFactor(0).setDepth(9000);
     this._actualizarHUD();
   }

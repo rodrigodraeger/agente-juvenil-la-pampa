@@ -67,7 +67,7 @@ AJ.Accesibilidad = (function () {
     const fondo = scene.add.rectangle(0, 0, W, H, 0x000000, 0.6).setOrigin(0, 0).setInteractive();
     const pw = 460, ph = 320;
     const g = scene.add.graphics();
-    g.fillStyle(0x231a10, 0.99); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
+    g.fillStyle(0x222034, 0.99); g.fillRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     g.lineStyle(3, 0xCBDBFC, 1); g.strokeRoundedRect((W - pw) / 2, (H - ph) / 2, pw, ph, 4);
     const titulo = scene.add.text(W / 2, (H - ph) / 2 + 16, 'ACCESIBILIDAD', {
       fontFamily: 'Saira Condensed', fontSize: '22px', color: '#CBDBFC', fontStyle: 'bold',
@@ -107,6 +107,7 @@ AJ.Accesibilidad = (function () {
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     volver.on('pointerdown', () => { if (AJ.Sonido) { try { AJ.Sonido.click(); } catch (e) {} } _cerrarPanel(); });
     cont.add([ayuda, volver]);
+    AJ.encajar(scene, cont, pw, ph, fondo);
 
     panel = { cont, scene };
     if (AJ.Juice) AJ.Juice.aparecer(scene, cont);

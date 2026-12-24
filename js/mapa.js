@@ -137,7 +137,7 @@ AJ.Mapa = (function () {
     edificio('casa3', 'casa', 30, 23, 4, 4, 1, null);
     edificio('casa4', 'casa', 6, 23, 4, 4, 1, null);
 
-    aguada(3, 17, 5, 4);
+    aguada(3, 18, 5, 4);
 
     const gx = 23, gy = 23, gw = 5, gh = 4;
     rect(gx, gy, gw, gh, T.ARADO);

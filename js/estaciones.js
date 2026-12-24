@@ -40,9 +40,9 @@ AJ.Estaciones = class {
     this.overlay = this.scene.add.rectangle(0, 0, W, H, 0xffffff, 0)
       .setOrigin(0, 0).setScrollFactor(0).setDepth(7990);
     // Cartel de estación (arriba al centro, debajo del reloj de diaNoche).
-    this.cartel = this.scene.add.text(W / 2, 38, '', {
-      fontFamily: 'Chivo', fontSize: '14px', color: '#FFFFFF',
-      backgroundColor: '#3F3F74cc', padding: { x: 8, y: 3 },
+    this.cartel = this.scene.add.text(W / 2, 22, '', {
+      fontFamily: 'Chivo', fontSize: '9px', color: '#FFFFFF',
+      backgroundColor: '#3F3F74', padding: { x: 5, y: 2 },
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(9000);
     this._aplicar();
   }

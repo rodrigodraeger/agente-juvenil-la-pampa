@@ -354,3 +354,51 @@ body.ui-pulida #btn-mute {
   body.ui-pulida #btn-abajo  { left: 70px; }
   body.ui-pulida .tbtn.accion { width: 88px; height: 88px; }
 }
+
+/* ------------- Panel de gestión en pantallas anchas ------------------ */
+/* El boleto ocupa buena parte de la pantalla: medidores y acciones en dos
+   columnas, letra más grande y los botones de abajo siempre a la vista. */
+.modal-panel.gestion-panel { width: min(780px, 94vw); max-height: 92vh; padding: 24px 28px 0; font-size: 16px; }
+.gestion-panel h2 { font-size: 34px; }
+.gestion-sub { font-size: 15px; font-weight: 600; }
+.gestion-medidores { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; margin-bottom: 16px; }
+.gestion-med-row { margin: 0; }
+.gestion-med-nom { width: 118px; font-size: 13px; }
+.gestion-med-bar { height: 14px; }
+.gestion-med-val { font-size: 14px; }
+.gestion-cuerpo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-items: stretch; }
+.gestion-cuerpo > * { grid-column: 1 / -1; margin-top: 0; margin-bottom: 0; }
+.gestion-cuerpo > .gestion-accion { grid-column: auto; }
+.gestion-accion-tit { font-size: 16px; }
+.gestion-accion-sub { font-size: 13px; line-height: 1.35; }
+.gestion-paso-tit { font-size: 19px; }
+.gestion-panel .creador-fila.acciones {
+  position: sticky; bottom: 0; margin: 16px -28px 0; padding: 12px 28px 16px;
+  background: #CBDBFC; border-top: 2px dashed #3F3F74; flex-wrap: nowrap;
+}
+.gestion-panel .creador-btn { font-size: 15px; white-space: nowrap; padding: 10px 8px; }
+@media (max-width: 620px) {
+  .gestion-medidores, .gestion-cuerpo { grid-template-columns: 1fr; }
+  .gestion-panel .creador-fila.acciones { flex-wrap: wrap; }
+}
+
+/* ------------- HUD de la localidad (texto de página) ----------------- */
+#hud { position: fixed; inset: 0; z-index: 55; pointer-events: none; color: #FFFFFF; }
+#hud-izq { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 260px; }
+#hud-centro { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); text-align: center; }
+#hud-monedas, #hud-reloj, #hud-cuaderno { background: #222034; border: 2px solid #CBDBFC; border-radius: 4px; }
+#hud-monedas { padding: 0 12px; height: 36px; line-height: 32px; font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
+#hud-vecindad {
+  pointer-events: auto; cursor: pointer; height: 36px; padding: 0 12px; border-radius: 4px;
+  border: 2px solid #CBDBFC; background: #222034; color: #FFFFFF;
+  font-family: 'Chivo', sans-serif; font-size: 14px; font-weight: 600;
+}
+#hud-vecindad:hover { background: #3F3F74; }
+#hud-reloj { padding: 0 16px; height: 36px; line-height: 32px; font-family: 'Saira Condensed', sans-serif; font-size: 22px; letter-spacing: 0.02em; white-space: nowrap; }
+#hud-estacion { display: inline-block; margin-top: 4px; padding: 2px 10px; background: #3F3F74; border-radius: 4px; font-size: 13px; font-weight: 600; }
+#hud-cuaderno { padding: 8px 12px; font-size: 14px; line-height: 1.35; white-space: pre-line; }
+#hud-cuaderno::first-line { font-size: 12px; font-weight: 700; color: #CBDBFC; }
+@media (max-width: 620px) {
+  #hud-centro { top: 54px; }
+  #hud-izq { top: 100px; }
+}

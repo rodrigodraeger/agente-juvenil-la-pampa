@@ -203,6 +203,7 @@ AJ.Crafteo = class {
         fontFamily: 'Chivo', fontSize: '12px', color: '#CBDBFC',
       }).setOrigin(0.5, 0.5);
     this.menu.add([this.aviso, this.cerrar]);
+    AJ.encajar(this.scene, this.menu, pw, ph);
 
     // Atajos numéricos para craftear (1–5) mientras el menú está abierto.
     if (this.scene.input && this.scene.input.keyboard) {

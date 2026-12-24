@@ -21,6 +21,19 @@
     <!-- Botón del Modo Gestión (lo muestra la escena si CONFIG.cicloGestion) -->
     <button id="btn-gestion" aria-label="Modo Gestión" style="display:none">Modo Gestión</button>
 
+    <!-- HUD de la localidad: lo llena escenas/Pueblo.js con el texto de los sistemas -->
+    <div id="hud" style="display:none">
+      <div id="hud-izq">
+        <span id="hud-monedas"></span>
+        <button id="hud-vecindad" type="button">Vecindad</button>
+        <div id="hud-cuaderno"></div>
+      </div>
+      <div id="hud-centro">
+        <div id="hud-reloj"></div>
+        <div id="hud-estacion"></div>
+      </div>
+    </div>
+
     <!-- Controles táctiles (se ocultan en escritorio vía CSS/JS) -->
     <div id="tactil" aria-hidden="true">
       <div id="dpad">
