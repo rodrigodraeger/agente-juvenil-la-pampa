@@ -170,6 +170,8 @@ AJ.nitidez = function (game, W, H) {
   gl.viewport = function (x, y, w, h) { return aPantalla ? vp(x * K, y * K, w * K, h * K) : vp(x, y, w, h); };
   gl.scissor = function (x, y, w, h) { return aPantalla ? sc(x * K, y * K, w * K, h * K) : sc(x, y, w, h); };
   game.canvas.width = W * K; game.canvas.height = H * K;
+  // Phaser da vuelta el eje Y del recorte con este alto: tiene que seguir siendo el lógico.
+  Object.defineProperty(game.renderer, 'drawingBufferHeight', { get: () => H, set: () => {} });
   gl.viewport(0, 0, W, H);
   gl.scissor(0, 0, W, H); // Phaser no lo repite si su recorte no cambió
   game.canvas.style.imageRendering = 'auto';

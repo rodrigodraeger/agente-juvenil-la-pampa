@@ -91,7 +91,7 @@ AJ.Interiores = (function () {
         { x: 9, y: 2, nombre: 'Vitrina de fiambres', texto: 'Salame casero, queso de la zona y aceitunas. El olor te abre el apetito.' },
       ],
       npcs: [
-        { id: 'int_alm_pedro', nombre: 'Don Pedro', tex: 'npc_almacenero', x: 6, y: 6, dir: 'arriba',
+        { id: 'int_alm_pedro', nombre: 'Don Pedro', tex: 'npc_almacenero', x: 8, y: 5, dir: 'abajo',
           saludo: ['Pasá, agente. ¿Te fío hasta la cosecha o pagás al contado?', 'Acá me entero de todo: si querés saber qué necesita la localidad, preguntame a mí.'] },
       ],
     },

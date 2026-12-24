@@ -243,10 +243,10 @@ AJ.Gestion.CicloUI = (function () {
     const panel = _el('div', 'modal-panel gestion-panel'); ov.appendChild(panel);
     panel.appendChild(_el('h2', null, 'Cómo se juega'));
     const lineas = [
-      ['Reconocimiento (días 1–5)', 'Leé la localidad: explorá (revela comunidades), hablá con la gente y armá tu Agencia (los 4 pasos). Al cierre te ofrecen el rol según cómo te ganaste a la gente.'],
-      ['Gestión (días 6–30)', 'Tenés 3 acciones por día. Cada una es un dilema (decisión con consecuencias) o una actividad de las 5 líneas. Se resuelven con un dado: cuanto mejor gestionaste, menos dependés de la suerte.'],
-      ['Los 5 medidores', 'Agencia, Vínculo escolar, Conocimiento, Confianza y Convicción están en tensión: subir uno suele costar otro. Nunca quedan los cinco arriba.'],
-      ['Cierre y mudanza', 'Al día 30 sale tu perfil de gestión. Después podés mudarte a otra localidad (más difícil) y empezar de nuevo, llevándote la experiencia.'],
+      ['La semana de preparación', 'Antes de cada finde tenés gestiones para hacer: conseguir permisos, pasar por la escuela, juntar a la Agencia o gestionar recursos. Cada una sube un medidor y te ayuda con el dado. Leer la Encuesta Joven no gasta gestiones.'],
+      ['El finde', 'Elegís una sola cosa: lo que pidieron en la encuesta, la misión de la zona, un problema que se cruzó o una actividad de la agenda. Se tira un dado de 20 y tu gestión suma o resta.'],
+      ['Los medidores', 'Agencia, Vínculo escolar, Conocimiento juvenil, Confianza, Convicción y Carisma tiran para lados distintos: subir uno suele costar otro.'],
+      ['El cierre', 'Cuando se terminan los findes sale tu perfil de gestión, con lo que hiciste y cómo quedó la localidad. En el año entero después podés mudarte a otra localidad y llevarte la experiencia.'],
     ];
     const cuerpo = _el('div', 'gestion-cuerpo'); panel.appendChild(cuerpo);
     lineas.forEach((l) => {
